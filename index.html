@@ -99,7 +99,6 @@ body.is-home .cities{display:none}
 .ccard{flex:none;width:118px;scroll-snap-align:start;text-align:left;display:flex;flex-direction:column;gap:6px}
 .ccard .ph{position:relative;width:118px;height:150px;border-radius:18px;overflow:hidden;background:var(--surface-2);box-shadow:var(--shadow)}
 .ccard .ph img{width:100%;height:100%;object-fit:cover}
-.ccard .ph i{position:absolute;left:8px;top:8px;font-style:normal;font-family:var(--f-mono);font-size:10px;font-weight:800;color:#fff;background:rgba(0,0,0,.35);padding:2px 6px;border-radius:6px}
 .ccard b{font-size:14px;padding-left:2px}
 .ccard small{font-size:11px;color:var(--muted);padding-left:2px;margin-top:-6px}
 .ccard.on .ph{outline:3px solid var(--red);outline-offset:2px}
@@ -130,7 +129,6 @@ body.is-home .cities{display:none}
 .city-row::-webkit-scrollbar{display:none}
 .city{flex:none;display:flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);font-size:13px;font-weight:700;color:var(--muted)}
 .city.on{background:var(--red);border-color:var(--red);color:var(--red-ink)}
-.city .iata{font-family:var(--f-mono);font-size:10px;opacity:.7}
 
 /* Main */
 main{display:flex;flex-direction:column;gap:12px;padding-block:14px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -158,6 +156,7 @@ main{display:flex;flex-direction:column;gap:12px;padding-block:14px;padding-left
 .route{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
 .port{min-width:0}
 .port b{display:block;font-family:var(--f-mono);font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.port b.kr{font-family:var(--f-display);font-size:25px;letter-spacing:-.03em;line-height:1.2}
 .port span{font-size:11px;color:var(--muted)}
 .port.r{text-align:right}
 .fly{flex:1;display:flex;align-items:center;gap:6px;color:var(--red);min-width:40px}
@@ -211,6 +210,9 @@ main{display:flex;flex-direction:column;gap:12px;padding-block:14px;padding-left
 .ex .sw{padding-bottom:10px;color:var(--muted);font-weight:700}
 .ex-rate{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:11px;color:var(--muted)}
 .ex-rate input{width:76px;padding:4px 6px;border-radius:7px;border:1px solid var(--line);background:var(--surface-2);font-family:var(--f-mono);font-size:12px;font-weight:700}
+.fx-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px;font-size:11px;color:var(--muted)}
+.fx-meta .live{color:var(--jade);font-weight:700}
+.fx-meta .off{color:var(--gold);font-weight:700}
 .note{display:flex;gap:8px;font-size:12px;color:var(--muted);line-height:1.55}
 .note b{color:var(--ink)}
 
@@ -1084,7 +1086,7 @@ function heroHtml(c){
   return `
   <section class="hero" aria-label="${esc(c.name)} 대표 사진">
     <img src="${photoSrc(c.id)}" alt="${esc(c.name)} 풍경" onerror="this.remove()">
-    <div class="hero-top"><span>${K.en} TRIP</span><span>${nightsLabel(S.days)} · CJU → ${c.iata}</span></div>
+    <div class="hero-top"><span>${K.en} TRIP</span><span>${nightsLabel(S.days)} · 제주 → ${esc(c.name)}</span></div>
     <span class="vjp" aria-hidden="true">${esc(c.cn)}</span>
     <div class="hero-in">
       <span class="hcn">${K.flag} ${esc(K.name)} · ${esc(c.chineseName)}</span>
@@ -1114,7 +1116,7 @@ function cityCardsHtml(){
   <div class="citycards ${cityGrid ? "grid" : ""}" id="cityCards" tabindex="0" aria-label="도시 목록">
     ${list.map(x => `
       <button class="ccard ${x.id === S.city ? "on" : ""}" data-city="${x.id}" aria-pressed="${x.id === S.city}">
-        <span class="ph"><img src="${photoSrc(x.id)}" alt="" loading="lazy" onerror="this.remove()"><i>${(EXTRA[x.id]||{}).iata||""}</i></span>
+        <span class="ph"><img src="${photoSrc(x.id)}" alt="" loading="lazy" onerror="this.remove()"></span>
         <b>${esc(x.name)}</b><small>${COUNTRY[(EXTRA[x.id]||{}).country||"cn"].flag} ${esc(x.tag)}</small>
       </button>`).join("")}
   </div>`;
@@ -1329,14 +1331,114 @@ const store = {
 };
 const DEFAULT_RATES = {}; Object.keys(COUNTRY).forEach(k => DEFAULT_RATES[k] = COUNTRY[k].cur.rate);
 const S = Object.assign(
-  { city:"taipei", tab:"home", days:4, custom:false, arr:690, dep:780, start:"", rates:{}, checks:{}, pcat:"전체", cf:"전체" },
+  { city:"taipei", tab:"home", days:4, custom:false, arr:690, dep:780, start:"", rates:{}, manual:{}, checks:{}, pcat:"전체", cf:"전체" },
   store.get("jejuTripGuide", {})
 );
-S.rates = Object.assign({}, DEFAULT_RATES, S.rates || {});
+/* 예전 버전에서 손으로 고쳐 둔 환율이 있으면 '직접 입력한 환율'로 옮겨 둡니다 */
+S.manual = S.manual || {};
+Object.keys(COUNTRY).forEach(k => {
+  const old = (S.rates || {})[k];
+  if (S.manual[k] == null && old > 0 && Math.abs(old - DEFAULT_RATES[k]) > 0.005) S.manual[k] = old;
+});
+delete S.rates;
 if (!GROUPS.includes(S.cf)) S.cf = "전체";
 S.tab = "home";
 function save(){
-  store.set("jejuTripGuide", { city:S.city, days:S.days, custom:S.custom, arr:S.arr, dep:S.dep, start:S.start, rates:S.rates, checks:S.checks, pcat:S.pcat, cf:S.cf });
+  store.set("jejuTripGuide", { city:S.city, days:S.days, custom:S.custom, arr:S.arr, dep:S.dep, start:S.start, manual:S.manual, checks:S.checks, pcat:S.pcat, cf:S.cf });
+}
+
+/* =====================================================================
+   실시간 환율 (1 현지 통화 = ? 원)
+   - 페이지를 열 때와 새로고침 버튼을 누를 때 무료 API에서 받아 와요.
+   - 1순위 open.er-api.com(KRW 기준) → 2순위 jsDelivr currency-api → 마지막은 저장값·기본값
+   - 통화 코드는 COUNTRY 의 cur.code 와 짝을 맞춭니다 (TWD·HKD·MOP·SGD·CNY·JPY).
+   ===================================================================== */
+const FX_KEY = "jejuTripFx";
+const FX_TTL = 60 * 60 * 1000;              /* 1시간 안의 저장값은 그대로 쓰고, 넘었으면 새로 받아요 */
+const FX_CODE = {}; Object.keys(COUNTRY).forEach(k => FX_CODE[k] = COUNTRY[k].cur.code);
+let FX = { per:{}, at:0, date:"", source:"" };
+
+function fxRound(n){ return Math.round(n * 100) / 100; }
+function fxDateStr(ts){ const d = new Date(ts); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; }
+function fxTimeStr(ts){ const d = new Date(ts); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; }
+function fxRate(k){ return S.manual[k] != null ? S.manual[k] : (FX.per[k] != null ? FX.per[k] : DEFAULT_RATES[k]); }
+function fxSet(per, source){
+  FX = { per:per, at:Date.now(), date:fxDateStr(Date.now()), source:source };
+  store.set(FX_KEY, { per:FX.per, at:FX.at });
+}
+function fxCached(){ const c = store.get(FX_KEY, null); return (c && c.per && c.at) ? c : null; }
+function fxFromCache(c){
+  if (!Object.keys(COUNTRY).every(k => typeof c.per[k] === "number" && c.per[k] > 0)) return false;
+  FX = { per:c.per, at:c.at, date:fxDateStr(c.at), source:"cache" };
+  return true;
+}
+function fxParseEr(d){
+  if (!d || d.result !== "success" || !d.rates) return null;
+  const per = {};
+  for (const k of Object.keys(FX_CODE)) {
+    const v = d.rates[FX_CODE[k]];            /* 1원 = v 외화 → 1 외화 = 1/v 원 */
+    if (!(v > 0)) return null;
+    per[k] = fxRound(1 / v);
+  }
+  return per;
+}
+function fxParseJsd(d){
+  const r = d && d.krw; if (!r) return null;
+  const per = {};
+  for (const k of Object.keys(FX_CODE)) {
+    const v = r[FX_CODE[k].toLowerCase()];
+    if (!(v > 0)) return null;
+    per[k] = fxRound(1 / v);
+  }
+  return per;
+}
+async function fxFetchJson(url){
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 8000);
+  try {
+    const r = await fetch(url, { cache:"no-store", signal:ctl.signal });
+    if (!r.ok) return null;
+    return await r.json();
+  } catch(e){ return null; }
+  finally { clearTimeout(timer); }
+}
+async function fxLoad(force){
+  const c = fxCached();
+  if (c && !force && Date.now() - c.at < FX_TTL) { fxFromCache(c); return "cache"; }
+  let per = fxParseEr(await fxFetchJson("https://open.er-api.com/v6/latest/KRW"));
+  if (per) { fxSet(per, "live"); return "live"; }
+  per = fxParseJsd(await fxFetchJson("https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/krw.json"));
+  if (per) { fxSet(per, "live"); return "live"; }
+  if (c) { fxFromCache(c); return "cache"; }
+  FX = { per:{}, at:0, date:"", source:"" };
+  return "base";
+}
+function fxMetaHtml(){
+  const btn = `<button class="link" data-act="fxReload">${S.manual[cc()] != null ? "↻ 실시간 환율로" : "↻ 새로고침"}</button>`;
+  if (S.manual[cc()] != null) return `<span class="off">직접 입력한 환율</span>${btn}`;
+  if (FX.source === "live") return `<span class="live">${FX.date} 실시간 환율 적용</span>${btn}`;
+  if (FX.source === "cache") return `<span>${FX.date} 저장된 환율 (${fxTimeStr(FX.at)} 조회)</span>${btn}`;
+  return `<span class="off">기본 환율 (오프라인)</span>${btn}`;
+}
+function fxRepaint(){
+  if (!$("exBox")) return;
+  const rate = fxRate(cc()), ae = document.activeElement;
+  const exR = $("exR"), exC = $("exC"), exK = $("exK");
+  if (exR && ae !== exR) exR.value = rate;
+  if (exC && exK && ae !== exC && ae !== exK) {
+    const n = parseFloat(String(exC.value).replace(/,/g, "")) || 0;
+    exK.value = Math.round(n * rate).toLocaleString("ko-KR");
+  }
+  const m = $("fxMeta"); if (m) m.innerHTML = fxMetaHtml();
+}
+async function fxReload(){
+  delete S.manual[cc()]; save();
+  const m = $("fxMeta"); if (m) m.innerHTML = `<span>환율 불러오는 중…</span>`;
+  const r = await fxLoad(true);
+  fxRepaint();
+  toast(r === "live" ? `${FX.date} 실시간 환율을 불러왔어요`
+      : r === "cache" ? "지금은 실시간 환율을 못 받아 저장된 환율을 보여 드려요"
+      : "실시간 환율을 못 받아 기본 환율을 씁니다");
 }
 function city(){
   const c = CITIES_DATA.find(x => x.id === S.city) || CITIES_DATA[0];
@@ -1458,7 +1560,7 @@ function renderChrome(){
   $("prov").textContent = `${C().name} · ${c.tag}`;
   $("cityRow").innerHTML = CITIES_DATA.map(x => `
     <button class="city ${x.id === S.city ? "on" : ""}" data-city="${x.id}">
-      <span>${x.icon}</span><span>${esc(x.name)}</span><span class="iata">${(EXTRA[x.id]||{}).iata||""}</span>
+      <span>${x.icon}</span><span>${esc(x.name)}</span>
     </button>`).join("");
   document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.tab === S.tab));
   document.querySelectorAll("[data-app]").forEach(a => a.setAttribute("href", appHref(a.dataset.app)));
@@ -1620,7 +1722,7 @@ function openMoTaxi(){
 function viewHome(c, plan){
   const ft = flightTimes();
   const arr = fmt(ft.arr);
-  const K = C(), rate = S.rates[cc()];
+  const K = C(), rate = fxRate(cc());
   return `
   ${heroHtml(c)}
   ${cityCardsHtml()}
@@ -1629,9 +1731,9 @@ function viewHome(c, plan){
     <div class="pass-main">
       <div class="pass-top"><span class="tag">BOARDING PASS</span><span>${nightsLabel(S.days)}${S.start ? " · " + esc(dateOfDay(0)) + " 출발" : ""}</span></div>
       <div class="route">
-        <div class="port"><b>CJU</b><span>제주</span></div>
+        <div class="port"><b class="kr">제주</b><span>CJU</span></div>
         <div class="fly"><i></i><span aria-hidden="true">✈</span><i></i></div>
-        <div class="port r"><b>${c.iata}</b><span class="cn">${esc(c.cn)}</span></div>
+        <div class="port r"><b class="kr">${esc(c.name)}</b><span class="cn">${esc(c.iata)} · ${esc(c.cn)}</span></div>
       </div>
     </div>
     <div class="perf"></div>
@@ -1674,14 +1776,15 @@ function viewHome(c, plan){
     <span class="chev">›</span>
   </section>
 
-  <section class="card">
-    <div class="apps-head"><h3>환율 계산기</h3><span class="label">직접 입력한 환율 기준</span></div>
+  <section class="card" id="exBox">
+    <div class="apps-head"><h3>환율 계산기</h3><span class="label">원화 환산</span></div>
     <div class="ex">
       <div><label for="exC">${esc(K.cur.label)}</label><input id="exC" inputmode="decimal" value="${K.cur.sample}"></div>
       <span class="sw">⇄</span>
       <div><label for="exK">원 (KRW ₩)</label><input id="exK" inputmode="numeric" value="${Math.round(K.cur.sample * rate).toLocaleString("ko-KR")}"></div>
     </div>
-    <div class="ex-rate"><label for="exR">1${esc(K.cur.unit)} =</label><input id="exR" inputmode="decimal" value="${rate}"><span>원 (오늘 환율로 고쳐 쓰세요)</span></div>
+    <div class="ex-rate"><label for="exR">1${esc(K.cur.unit)} =</label><input id="exR" inputmode="decimal" value="${rate}"><span>원</span></div>
+    <div class="fx-meta" id="fxMeta">${fxMetaHtml()}</div>
   </section>
 
   <section class="card note"><span>🚇</span><p><b>${esc(c.name)} 교통:</b> ${esc(c.transit)}</p></section>`;
@@ -1888,7 +1991,7 @@ function openFlight(){
       </div>
       <div class="field"><b>제주 출발 시각만 안다면?</b>
         <div class="inline"><input type="time" id="fKor" value="09:00"><button class="btn sm gold" data-act="kor">도착 시각 계산</button></div>
-        <small>제주→${c.iata} 약 ${Math.floor(c.fly/60) ? Math.floor(c.fly/60) + "시간 " : ""}${c.fly%60 ? (c.fly%60)+"분" : ""} · ${esc(C().tzText)} (대략 값)</small>
+        <small>제주→${esc(c.name)} 약 ${Math.floor(c.fly/60) ? Math.floor(c.fly/60) + "시간 " : ""}${c.fly%60 ? (c.fly%60)+"분" : ""} · ${esc(C().tzText)} (대략 값)</small>
       </div>
     </div>
     <div class="box">
@@ -2249,6 +2352,7 @@ document.addEventListener("click", e => {
     case "closeShow": $("show").hidden = true; break;
     case "show": openShow(b.dataset.kind, t, b.dataset.label || "", b.dataset.sub || ""); break;
     case "applyFlight": applyFlight(); break;
+    case "fxReload": fxReload(); break;
     case "resetFlight": S.custom = false; save(); closeSheet(); render(); toast("도시 기본 시간으로 되돌렸어요"); break;
     case "days":
       tmpDays = +t;
@@ -2293,10 +2397,11 @@ document.addEventListener("input", e => {
   if (id !== "exC" && id !== "exK" && id !== "exR") return;
   const num = v => parseFloat(String(v).replace(/,/g, "")) || 0;
   const k = cc();
-  if (id === "exR") { S.rates[k] = num(e.target.value) || S.rates[k]; save(); }
-  const rate = S.rates[k];
+  if (id === "exR") { const v = num(e.target.value); if (v > 0) S.manual[k] = v; save(); }
+  const rate = fxRate(k);
   if (id === "exC" || id === "exR") $("exK").value = Math.round(num($("exC").value) * rate).toLocaleString("ko-KR");
   else $("exC").value = (Math.round(num($("exK").value) / rate * 100) / 100).toString();
+  const fxM = $("fxMeta"); if (fxM) fxM.innerHTML = fxMetaHtml();
 });
 document.addEventListener("keydown", e => {
   if (e.key === "Escape") { closeSheet(); $("show").hidden = true; }
@@ -2306,7 +2411,9 @@ document.addEventListener("keydown", e => {
   if ((e.key === "Enter" || e.key === " ") && e.target.matches(".banner[data-tab]")) { e.preventDefault(); e.target.click(); }
 });
 
+if (fxCached()) fxFromCache(fxCached());
 render();
+fxLoad().then(() => fxRepaint());
 setInterval(() => { if (S.tab === "home" || S.tab === "schedule") { if ($("sheet").hidden && $("show").hidden && !document.activeElement.matches("input")) render(); } }, 60000);
 
 </script>
