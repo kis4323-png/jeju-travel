@@ -1369,7 +1369,7 @@ function fxSet(per, source){
 function fxCached(){ const c = store.get(FX_KEY, null); return (c && c.per && c.at) ? c : null; }
 function fxFromCache(c){
   if (!Object.keys(COUNTRY).every(k => typeof c.per[k] === "number" && c.per[k] > 0)) return false;
-  FX = { per:c.per, at:c.at, date:fxDateStr(c.at), source:"cache" };
+  FX = { per:c.per, at:c.at, date:fxDateStr(c.at), source:"cache", fresh:(Date.now() - c.at) < FX_TTL };
   return true;
 }
 function fxParseEr(d){
@@ -1416,7 +1416,7 @@ async function fxLoad(force){
 function fxMetaHtml(){
   const btn = `<button class="link" data-act="fxReload">${S.manual[cc()] != null ? "↻ 실시간 환율로" : "↻ 새로고침"}</button>`;
   if (S.manual[cc()] != null) return `<span class="off">직접 입력한 환율</span>${btn}`;
-  if (FX.source === "live") return `<span class="live">${FX.date} 실시간 환율 적용</span>${btn}`;
+  if (FX.source === "live" || FX.fresh) return `<span class="live">${FX.date} 실시간 환율 적용</span>${btn}`;
   if (FX.source === "cache") return `<span>${FX.date} 저장된 환율 (${fxTimeStr(FX.at)} 조회)</span>${btn}`;
   return `<span class="off">기본 환율 (오프라인)</span>${btn}`;
 }
