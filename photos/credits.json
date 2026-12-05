@@ -1,0 +1,52 @@
+{
+ "shanghai": {
+  "artist": "钉钉",
+  "license": "CC BY-SA 4.0",
+  "file": "The_Bund_2.jpg"
+ },
+ "tokyo": {
+  "artist": "Kakidai",
+  "license": "CC BY-SA 4.0",
+  "file": "Tokyo Tower at night 7.JPG"
+ },
+ "fukuoka": {
+  "artist": "STA3816",
+  "license": "CC BY-SA 3.0",
+  "file": "Nakasu01.jpg"
+ },
+ "taipei": {
+  "artist": "CEphoto, Uwe Aranas",
+  "license": "CC BY-SA 3.0",
+  "file": "Taipei Taiwan Taipei-101-Tower-01.jpg"
+ },
+ "kaohsiung": {
+  "artist": "CEphoto, Uwe Aranas",
+  "license": "CC BY-SA 3.0",
+  "file": "Kaohsiung Taiwan Dragon-and-Tiger-Pagodas-01.jpg"
+ },
+ "taichung": {
+  "artist": "AngMoKio",
+  "license": "CC BY-SA 3.0",
+  "file": "Taichung 2013 nightmarket 2 amk.jpg"
+ },
+ "hongkong": {
+  "artist": "Base64, retouched by CarolSpears",
+  "license": "CC BY-SA 3.0",
+  "file": "Hong Kong Night Skyline.jpg"
+ },
+ "macau": {
+  "artist": "Diego Delso",
+  "license": "CC BY-SA 3.0",
+  "file": "Restos de la Catedral de San Pablo, Macao, 2013-08-08, DD 41.jpg"
+ },
+ "singapore": {
+  "artist": "Basile Morin",
+  "license": "CC BY-SA 4.0",
+  "file": "Marina Bay Sands and illuminated polyhedral building Louis Vuitton over the water at blue hour with pink clouds in Singapore.jpg"
+ },
+ "hangzhou": {
+  "artist": "DXR",
+  "license": "CC BY-SA 3.0",
+  "file": "West Lake Pavilion and Water Lilies, Hangzhou 120529 1.jpg"
+ }
+}
