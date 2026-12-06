@@ -354,6 +354,9 @@ main{display:flex;flex-direction:column;gap:12px;padding-block:14px;padding-left
 .ic.card{background:var(--gold)}.ic.vjw{background:var(--red)}
 button.app-t{font:inherit;color:inherit;cursor:pointer}
 .banner .e{font-family:var(--f-mincho)}
+.book-a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px;font-weight:700}
+.book-a b{flex:none;color:var(--red);font-size:13px}
+.book-note{margin-top:6px;font-size:11.5px;color:var(--muted)}
 @media (max-width:360px){.apps,.tiles{grid-template-columns:repeat(2,1fr)}.port b{font-size:26px}}
 </style>
 
@@ -962,6 +965,29 @@ const PHRASES_JP = [
       { category:"숙소 & 생활", icon:"💊", kr:"두통약(감기약) 있나요?", cn:"頭痛薬（風邪薬）はありますか？", pinyin:"Zutsūyaku (kazegusuri) wa arimasu ka?", pron:"[즈츠-야쿠 (카제구스리) 와 아리마스 카?]", tip:"드럭스토어 약사에게 이 문장을 보여주세요." },
       { category:"숙소 & 생활", icon:"🆘", kr:"도와주세요! 경찰(구급차)을 불러 주세요.", cn:"助けてください！警察（救急車）を呼んでください。", pinyin:"Tasukete kudasai! Keisatsu (kyūkyūsha) o yonde kudasai.", pron:"[타스케테 쿠다사이! 케-사츠 (큐-큐-샤) 오 욘데 쿠다사이]", tip:"경찰 110, 구급·화재 119. 주변 사람에게 화면을 크게 보여주세요." }
     ];
+
+/* =====================================================================
+   예약 링크 (네이버 브랜드 커넥트 제휴) — 도시마다 여러 개 넣을 수 있어요
+   t: 버튼에 보일 이름 / url: 브랜드 커넥트에서 "링크 발급"으로 받은 주소
+   링크가 없는 도시는 예약 칸이 자동으로 숨겨져요
+   ===================================================================== */
+const BOOK = {
+  taipei: [], kaohsiung: [], taichung: [], hongkong: [], macau: [],
+  singapore: [], shanghai: [], hangzhou: [], tokyo: [],
+  fukuoka: [
+    { t:"후쿠오카 온천 2박 3일 패키지", url:"https://naver.me/FmG7Xqmm" }
+  ]
+};
+function bookHtml(c){
+  const list = (BOOK[c.id] || []).filter(x => x && x.url);
+  if (!list.length) return "";
+  return `
+  <section class="card book" aria-label="${esc(c.name)} 여행 상품">
+    <div class="apps-head"><h3>✈ ${esc(c.name)} 여행 상품</h3><span class="label">네이버 여행</span></div>
+    ${list.map(x => `<a class="book-a" href="${esc(x.url)}" target="_blank" rel="noopener sponsored"><span>${esc(x.t)}</span><b>보기 ›</b></a>`).join("")}
+    <p class="book-note">출발 공항은 상품마다 달라요. 제주 출발인지 상품 페이지에서 꼭 확인하세요.<br>제휴 링크예요. 이 링크로 예약하시면 앱 운영자가 수수료를 받을 수 있어요. 가격은 같아요.</p>
+  </section>`;
+}
 
 /* =====================================================================
    도시별 추가 정보 (나라 · 공항 코드 · 현지어 지명 · 제주 출발 비행시간 · 기본 도착/이륙 시각)
@@ -1762,6 +1788,8 @@ function viewHome(c, plan){
     </div>
     <button class="btn red" data-act="show" data-kind="place" data-text="${esc(c.hotelCn)}" data-label="${esc(c.hotel)}">🚕 택시카드</button>
   </section>
+
+  ${bookHtml(c)}
 
   <div class="tiles">
     <button class="tile" data-act="prep"><span class="e">🧳</span>준비물</button>
