@@ -303,6 +303,12 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
   </div>
 </section>
 
+<section class="band" id="guideBand" hidden style="background:linear-gradient(135deg,#27467f,#152a55);color:#fff">
+  <div class="in" style="display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between">
+    <div><p style="font-size:13px;opacity:.8;margin:0">예전에 만든 도시 가이드 앱</p><h2 id="guideTitle" style="font-size:28px;margin:2px 0 4px"></h2><p id="guideSub" style="font-size:14px;opacity:.85;margin:0"></p></div>
+    <a class="btn" id="guideLink" href="#" target="_blank" rel="noopener" style="background:#fff;color:#152a55;border-color:#fff;min-height:52px;font-size:16px;padding:0 22px">코스 보러 가기 ↗</a>
+  </div>
+</section>
 <section class="band" style="background:var(--bg)">
   <div class="in notes" id="notes"></div>
 </section>
@@ -450,6 +456,14 @@ const DESTS={
   {id:'cebu',name:'세부',cc:'PH',c:[123.95,10.31],span:.3,gate:{name:'막탄 세부 국제공항',lat:10.3075,lng:123.9794},trans:'taxi'}
  ]
 };
+/* 예전에 만든 도시 가이드 앱 연결 (실제 있는 도시만) */
+const GB='https://kis4323-png.github.io/';
+const GUIDES={
+ qingdao:['china-travel/?city=qingdao','중국 스마트 여행 가이드'],yantai:['china-travel/?city=yantai','중국 스마트 여행 가이드'],weihai:['china-travel/?city=weihai','중국 스마트 여행 가이드'],
+ shanghai:['china-travel/?city=shanghai','중국 스마트 여행 가이드'],beijing:['china-travel/?city=beijing','중국 스마트 여행 가이드'],zhangjiajie:['china-travel/?city=zhangjiajie','중국 스마트 여행 가이드'],
+ fukuoka:['japan-travel/?city=fukuoka','일본 여행 가이드'],osaka:['japan-travel/?city=osaka','일본 여행 가이드'],tokyo:['japan-travel/?city=tokyo','일본 여행 가이드'],okinawa:['japan-travel/?city=okinawa','일본 여행 가이드'],
+ taipei:['jeju-travel/?city=taipei','제주 출발 해외여행 가이드'],hongkong:['jeju-travel/?city=hongkong','제주 출발 해외여행 가이드'],singapore:['jeju-travel/?city=singapore','제주 출발 해외여행 가이드'],
+ 'jeju-east':['jeju-travel/east-planner/','제주 동쪽 2박3일 지도 플래너']};
 const CAT={t:'관광지',f:'맛집',c:'카페',s:'숙소'};
 const DAYC=['#ef6a1c','#0a8ea0','#c8344f','#2e8b3a','#7b4fd0','#b07800','#2457c5','#d2452c','#0b7f4f','#8a3ab9'];
 const DAYC_INTL=['#d2452c','#0b7f4f','#2457c5','#b07800','#be185d','#0a8ea0','#c8344f','#2e8b3a','#ef6a1c','#8a3ab9'];
@@ -1145,7 +1159,9 @@ function routes(){
   nv.href=u+'&appname=family.trip.planner';
   gg.href=`https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=${a.lat},${a.lng}&destination=${b.lat},${b.lng}`+(mid.length?'&waypoints='+mid.slice(0,9).map(p=>p.lat+','+p.lng).join('|'):'');
 }
-function renderNotes(){
+function renderGuide(){const d=presetFor(T),g=d&&GUIDES[d.id];$('guideBand').hidden=!g;if(!g)return;
+  $('guideTitle').textContent=`제주소셜농부 추천 ${d.name} 코스`;$('guideSub').textContent=`${g[1]}에서 ${d.name} 일정표·맛집·필수 앱·회화를 볼 수 있어요.`;$('guideLink').href=GB+g[0]}
+function renderNotes(){renderGuide();
   const c=T.cc&&COUNTRY[T.cc];
   const rate=isDom()?`<p>국내는 네이버 플레이스 별점 기준이에요. 네이버는 2026년 7월부터 별점을 다시 보여주지만 업주가 숨길 수 있고, 이 화면에서는 네이버 페이지를 직접 열어 확인하지 못해 별점을 <b>추정</b>으로 표시했어요. 별점을 눌러 네이버에서 본 숫자로 바꾸면 <b>네이버 확인</b>으로 바뀌고 이 휴대폰에 저장돼요.</p>`
     :`<p>해외는 구글 지도 평점 기준이에요. 이 화면에서는 구글 지도 페이지를 직접 열어 확인하지 못해 별점을 <b>추정</b>으로 표시했어요. 별점을 눌러 구글 지도에서 본 숫자로 바꾸면 <b>구글 확인</b>으로 바뀌어요.</p>`;
@@ -1316,7 +1332,7 @@ $('kCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('kmlText'
 $('kClose').onclick=()=>$('kdlg').close();
 
 /* ---- 새 버전 확인: 휴대폰 브라우저에 옛 화면이 남아 있으면 새로 불러오기 ---- */
-const APP_VER='202612081346';
+const APP_VER='202612081352';
 (async()=>{try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();
   if(j.v&&j.v!==APP_VER){const k='ver-reload-'+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+j.v+location.hash)}}catch(e){}})();
 /* ---- 초기화 ---- */
