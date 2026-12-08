@@ -220,7 +220,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:14px;display:none;gap:12px;align-items:center;font-size:14px;z-index:9;max-width:calc(100% - 24px)}
 .toast button{background:transparent;border:1px solid currentColor;border-radius:8px;padding:4px 10px;color:inherit;font-weight:700}
 @media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.mapbox{position:relative;top:0}.fig{height:56vh;min-height:330px}}
-@media(max-width:600px){.hd h1{font-size:28px}.pc{grid-template-columns:minmax(0,1fr)}#acts{width:100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}#acts .btn{min-height:40px;padding:0 6px;font-size:13px;grid-column:span 2}#acts .nv,#acts .gg{grid-column:span 3}body.intl #acts .gg{grid-column:span 6}.dlg .acts .btn{flex:1 1 auto}#acts .add{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:8;min-height:52px;padding:0 20px;border-radius:999px;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.25)}.toast{bottom:calc(84px + env(safe-area-inset-bottom))}.side{padding-bottom:60px}.legend{font-size:12px}.pass{grid-template-columns:minmax(0,1fr)}.pass .ps{border-left:0;border-top:2px dashed var(--line);grid-template-columns:1fr 1fr}.kinds button b{font-size:22px}}
+@media(max-width:600px){.hd h1{font-size:28px}.pc{grid-template-columns:minmax(0,1fr)}#acts{width:100%;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}#acts .btn{min-height:40px;padding:0 4px;font-size:13px;grid-column:span 3}#acts .nv,#acts .gg{grid-column:span 6}body.intl #acts .gg{grid-column:span 12}.dlg .acts .btn{flex:1 1 auto}#acts .add{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:8;min-height:52px;padding:0 20px;border-radius:999px;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.25)}.toast{bottom:calc(84px + env(safe-area-inset-bottom))}.side{padding-bottom:60px}.legend{font-size:12px}.pass{grid-template-columns:minmax(0,1fr)}.pass .ps{border-left:0;border-top:2px dashed var(--line);grid-template-columns:1fr 1fr}.kinds button b{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.card,.trip{transition:none}}
 </style>
 </head>
@@ -236,6 +236,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
     </div>
   </header>
   <main class="trips" id="trips"></main>
+  <div class="home-in" style="padding:0 max(4vw,16px) 8px;display:flex;justify-content:flex-end;max-width:1100px;margin:0 auto"><button class="btn sm" id="resetBtn">처음으로 초기화</button></div>
   <section class="home-notes">
     <div><h3>국내 여행</h3><p>장소 카드 별점은 네이버 플레이스 기준이에요. 경로는 네이버 지도 앱으로 열고, 구글 지도와 KML 저장도 함께 쓸 수 있어요.</p></div>
     <div><h3>해외 여행</h3><p>별점은 구글 지도 기준이에요. 항공 도착·출발 시간을 넣으면 첫날 시작과 마지막 날 공항 도착 시각이 맞춰지고, ‘여행 준비’ 탭에 입국·비자, 환율 계산기, 유심·eSIM, 필수 앱이 모여 있어요.</p></div>
@@ -257,6 +258,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
       <a class="btn gg" id="ggRoute" href="#" target="_blank" rel="noopener">구글 지도 경로</a>
       <button class="btn" id="kmlBtn">KML 저장</button>
       <button class="btn" id="undoBtn" aria-disabled="true">↶ 되돌리기</button>
+      <button class="btn" id="shareBtn">링크 공유</button>
       <button class="btn" id="setBtn">여행 정보</button>
       <button class="btn add" id="addBtn">+ 장소 추가</button>
     </div>
@@ -382,6 +384,17 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
   <div class="acts"><button class="btn pri" value="ok">저장</button><button class="btn" value="cancel" formnovalidate>닫기</button><button class="btn" type="button" id="sDel" style="margin-left:auto;color:#c8344f">여행 삭제</button></div>
 </form></dialog>
 
+<dialog id="rDlg"><form class="dlg" method="dialog" id="rForm">
+  <h2>처음으로 초기화</h2>
+  <p class="hint">이 휴대폰에 저장된 내 여행을 모두 지우고 제주 동쪽·칭다오 샘플 2개만 남겨요. 지우기 전에 남길 여행은 ‘링크 공유’로 링크를 받아 두세요.</p>
+  <div class="acts"><button class="btn add" value="ok" style="background:#c8344f;border-color:#c8344f">초기화</button><button class="btn" value="cancel">취소</button></div>
+</form></dialog>
+<dialog id="shDlg"><div class="dlg">
+  <h2 id="shTitle">여행 링크 공유</h2>
+  <p class="hint" id="shHint"></p>
+  <textarea id="shText" readonly style="min-height:90px"></textarea>
+  <div class="acts" id="shActs"></div>
+</div></dialog>
 <dialog id="kdlg"><div class="dlg">
   <h2>KML 저장</h2>
   <p class="hint">파일 저장이 막힌 환경이면 아래 내용을 복사해 메모장에 붙여 넣고 <b id="kName">trip.kml</b>로 저장하세요. Google 내 지도에서 ‘가져오기’로 올리면 일자별 레이어로 보여요.</p>
@@ -765,8 +778,8 @@ const PRESET_SEED={yantai:YT_SEED,
   qingdao:{days:{1:'구시가지',2:'맥주·팔대관',3:'동쪽 해변'},places:QD_SEED}};
 Object.entries(RAW_SEEDS).forEach(([k,v])=>{PRESET_SEED[k]=expandSeed(k,v)});
 
-function sampleTrips(){
-  const old=k=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v&&Array.isArray(v.places)?v:null}catch(e){return null}};
+function sampleTrips(fresh){
+  const old=k=>{if(fresh)return null;try{const v=JSON.parse(localStorage.getItem(k)||'null');return v&&Array.isArray(v.places)?v:null}catch(e){return null}};
   const oj=old('jeju-east-planner-v1'),oq=old('qingdao-planner-v1');
   const jd=DESTS.dom[0],qd=DESTS.intl[0];
   const j={id:'sample-jeju',sample:true,kind:'dom',title:'제주 동쪽 2박 3일',dest:jd.name,destId:jd.id,cc:null,frame:BASES.jeju.frame,base:'jeju',gate:jd.gate,transport:'car',date:'',nDays:3,
@@ -1303,12 +1316,50 @@ $('kCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('kmlText'
 $('kClose').onclick=()=>$('kdlg').close();
 
 /* ---- 새 버전 확인: 휴대폰 브라우저에 옛 화면이 남아 있으면 새로 불러오기 ---- */
-const APP_VER='202612081257';
+const APP_VER='202612081346';
 (async()=>{try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();
   if(j.v&&j.v!==APP_VER){const k='ver-reload-'+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+j.v+location.hash)}}catch(e){}})();
+/* ---- 초기화 ---- */
+$('resetBtn').onclick=()=>{try{$('rDlg').showModal()}catch(e){$('rDlg').setAttribute('open','')}};
+$('rForm').addEventListener('submit',e=>{e.preventDefault();const sub=e.submitter&&e.submitter.value;$('rDlg').close();if(sub!=='ok')return;
+  const backup=JSON.stringify(DB);DB={trips:sampleTrips(true),cur:null,filter:'all',lastParty:DB.lastParty};save();renderHome();
+  $('tMsg').textContent='처음 상태로 되돌렸어요';$('tUndo').style.display='';$('toast').style.display='flex';clearTimeout(tt);tt=setTimeout(()=>$('toast').style.display='none',8000);
+  $('tUndo').onclick=()=>{DB=JSON.parse(backup);save();renderHome();$('toast').style.display='none';$('tUndo').onclick=doUndo}});
+
+/* ---- 링크 공유 (서버 없이 주소 안에 여행을 압축해 담기) ---- */
+const b64u=u8=>{let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const ub64u=t=>{t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';const s=atob(t);const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u};
+async function pack(obj){const raw=new TextEncoder().encode(JSON.stringify(obj));
+  if(window.CompressionStream){const cs=new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'));return 'z'+b64u(new Uint8Array(await new Response(cs).arrayBuffer()))}
+  return 'j'+b64u(raw)}
+async function unpack(t){const k=t[0],u=ub64u(t.slice(1));let raw=u;
+  if(k==='z'){const ds=new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'));raw=new Uint8Array(await new Response(ds).arrayBuffer())}
+  return JSON.parse(new TextDecoder().decode(raw))}
+$('shareBtn').onclick=async()=>{
+  const o={...T};delete o.id;delete o.day;delete o.check;delete o.sample;o.v=1;
+  const url=location.origin+location.pathname+'#share='+(await pack(o));
+  $('shTitle').textContent='여행 링크 공유';$('shText').value=url;
+  $('shHint').textContent=`받은 사람이 링크를 열면 ‘${T.title}’ 일정이 그 사람의 내 여행 목록에 복사돼요. 서로 고친 내용은 따로 저장돼요. (링크 길이 ${url.length.toLocaleString()}자)`;
+  $('shActs').innerHTML=(navigator.share?'<button class="btn add" id="shNative">카톡·문자로 보내기</button>':'')+'<button class="btn pri" id="shCopy">링크 복사</button><button class="btn" id="shClose">닫기</button>';
+  if($('shNative'))$('shNative').onclick=async()=>{try{await navigator.share({title:T.title,text:`${T.title} 여행 일정`,url})}catch(e){}};
+  $('shCopy').onclick=async()=>{try{await navigator.clipboard.writeText(url);toast('링크를 복사했어요')}catch(e){$('shText').select();toast('링크를 선택했어요. 길게 눌러 복사하세요')}};
+  $('shClose').onclick=()=>$('shDlg').close();
+  try{$('shDlg').showModal()}catch(e){$('shDlg').setAttribute('open','')}};
+async function importShared(code){
+  let o;try{o=await unpack(code)}catch(e){toast('공유 링크를 읽지 못했어요. 링크가 잘렸는지 확인해 주세요');return false}
+  if(!o||!Array.isArray(o.places)||!o.frame){toast('공유 링크 형식이 맞지 않아요');return false}
+  $('shTitle').textContent='공유받은 여행';$('shText').value='';$('shText').hidden=true;
+  $('shHint').textContent=`‘${o.title}’ (${o.kind==='dom'?'국내':'해외'} · ${nightsLabel(o.nDays)} · 장소 ${o.places.filter(p=>p.day>0).length}곳) 일정을 내 여행에 추가할까요?`;
+  $('shActs').innerHTML='<button class="btn add" id="shAdd">내 여행에 추가</button><button class="btn" id="shClose">취소</button>';
+  $('shAdd').onclick=()=>{const t={...o,id:uid(),day:1,check:{}};delete t.v;DB.trips.unshift(t);save();$('shDlg').close();$('shText').hidden=false;openTrip(t.id);toast('공유받은 여행을 추가했어요')};
+  $('shClose').onclick=()=>{$('shDlg').close();$('shText').hidden=false};
+  try{$('shDlg').showModal()}catch(e){$('shDlg').setAttribute('open','')}
+  return true}
+
 /* ---- 시작 ---- */
 const h0=location.hash.slice(1);
-if(h0&&DB.trips.some(t=>t.id===h0)){history.replaceState({id:h0},'','#'+h0);openTrip(h0)}else renderHome();
+if(h0.startsWith('share=')){history.replaceState(null,'',location.pathname);renderHome();importShared(h0.slice(6))}
+else if(h0&&DB.trips.some(t=>t.id===h0)){history.replaceState({id:h0},'','#'+h0);openTrip(h0)}else renderHome();
 }
 </script>
 </body>
