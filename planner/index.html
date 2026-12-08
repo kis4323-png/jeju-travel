@@ -143,7 +143,7 @@ body.intl .top{background:linear-gradient(180deg,color-mix(in srgb,#b9c9ec 80%,v
 .cf .ad{flex:1 1 12em}
 .cf select{min-height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:14px;padding:0 6px}
 .cf a{font-weight:700;text-decoration:none;white-space:nowrap;min-height:36px;display:inline-flex;align-items:center}
-.cf a.nv{color:#03a14b}.cf a.gm{color:#2a6fdb}
+.cf a.nv{color:#03a14b}.cf a.yt{color:#d92b2b}.cf a.gm{color:#2a6fdb}
 .leg{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);padding:8px 0 8px 14px;margin-left:14px;border-left:2px dashed var(--line)}
 .empty{padding:28px;text-align:center;color:var(--mute);border:2px dashed var(--line);border-radius:18px}
 .dayh{font-size:22px;margin:18px 0 8px;display:flex;align-items:center;gap:8px}
@@ -505,17 +505,22 @@ sources:'펑라이각·팔선과해·해양극지세계 요금과 비수기 시�
 {id:'y1',day:1,cat:'t',name:'펑라이각',lat:37.8256,lng:120.7457,r:4.5,stay:120,hrs:'비수기(10/11~4/30) 08:00–17:00 · 입장 16:00 마감 · 성인 100위안, 학생 할인 · 2일 재입장',desc:'바다 절벽 위 누각과 사당이 이어진 “신선의 섬” 전설의 명소예요. 공항에서 30분 거리라 도착 날 들르기 좋아요.',kid:'성벽과 누각 사이를 탐험하듯 걷고, 바다 위 신기루 전설 이야기를 들려주기 좋아요.',con:'계단이 많아 유모차는 어렵고, 오후 늦게 가면 입장이 막혀요. 바닷바람이 아주 차요.',addr:'蓬莱区 迎宾路 蓬莱阁'},
 {id:'y2',day:1,cat:'f',name:'덩저우 시장 해산물 거리',lat:37.8105,lng:120.7590,r:4.0,stay:70,hrs:'점심·저녁 · 가게별 확인',desc:'펑라이 시내의 해산물·면 식당이 모인 곳이에요. 산둥식 해물만두와 바지락국수로 점심을 먹어요.',kid:'만두와 국수라 아이 메뉴 걱정이 적어요.',con:'무게로 파는 해산물은 주문 전에 근(斤)당 가격을 꼭 확인하세요.',addr:'蓬莱区 登州市场 일대'},
 {id:'y3',day:1,cat:'t',name:'펑라이 해양극지세계',lat:37.8168,lng:120.7905,r:4.4,stay:150,hrs:'대략 09:00–17:00 · 입장 16:30 마감 · 성인 약 150~190위안, 키 1.2m 미만 무료(현장 확인)',desc:'북극곰·펭귄·벨루가와 바다사자 공연이 있는 실내 해양관이에요.',kid:'실내라 추운 날에도 아이들이 오래 즐겨요. 공연 시간표를 먼저 보고 움직이세요.',con:'입장료가 비싸고 시설이 조금 낡았다는 후기가 있어요. 2~4시간 걸려요.',addr:'蓬莱区 海滨路 海洋极地世界'},
+{id:'y17',day:2,cat:'f',name:'커잉치 우육면 (客迎齐)',lat:37.5428,lng:121.3896,r:4.2,stay:40,hrs:'07:00–21:00 (겨울엔 30분 일찍 마감) · 우육잡면 약 26위안',desc:'차오양가 입구 맞은편 국숫집이에요. 아침으로 진한 소고기 국수를 먹고 하루를 시작해요.',kid:'사진 메뉴판이 있고 면 리필이 무료예요. 아이 것은 마라 빼고 주문하세요.',con:'기본이 마라 향이라 맵지 않게 해 달라고 해야 해요(不要辣 부야오라).',addr:'芝罘区 朝阳街 입구 맞은편',src:'여행 후기(트하의 여행일기·트립닷컴) 추천'},
 {id:'y4',day:2,cat:'t',name:'옌타이산 공원',lat:37.5473,lng:121.3925,r:4.5,stay:90,hrs:'대략 08:00–17:00 · 소액 입장료 또는 무료(현장 확인)',desc:'옛 봉수대와 영사관 건물들이 있는 바닷가 언덕 공원이에요. 도시 이름이 여기서 나왔어요.',kid:'언덕 꼭대기 등대와 봉수대에서 바다를 내려다보며 사진 찍기 좋아요.',con:'경사로와 계단이 있어 천천히 걸어야 해요.',addr:'芝罘区 历新路7号'},
 {id:'y5',day:2,cat:'t',name:'차오양가 옛거리',lat:37.5440,lng:121.3888,r:4.3,stay:60,hrs:'거리 상시 개방 · 상점 10:00 전후 ~ 밤',desc:'100년 된 서양식 건물이 늘어선 보행 거리예요. 카페와 간식 가게가 많아요.',kid:'차가 없는 거리라 아이들이 편하게 걷고, 길거리 간식 골라 먹는 재미가 있어요.',con:'주말 저녁엔 붐비고 관광지 가격이에요.',addr:'芝罘区 朝阳街'},
-{id:'y6',day:2,cat:'f',name:'푸산 다몐(福山大面)',lat:37.5402,lng:121.3880,r:4.0,stay:50,hrs:'점심·저녁 · 매장별 확인',desc:'옌타이 대표 향토 음식인 쫄깃한 수타 국수예요. 시내 곳곳에 전문점이 있어요.',kid:'맵지 않은 고기·해물 국물 국수라 아이들도 잘 먹어요.',con:'가게마다 맛 차이가 커요. 리뷰 많은 곳을 고르세요.',addr:'芝罘区 시내 (매장 확인)'},
+{id:'y6',day:-1,cat:'f',name:'푸산 다몐(福山大面)',lat:37.5402,lng:121.3880,r:4.0,stay:50,hrs:'점심·저녁 · 매장별 확인',desc:'옌타이 대표 향토 음식인 쫄깃한 수타 국수예요. 시내 곳곳에 전문점이 있어요.',kid:'맵지 않은 고기·해물 국물 국수라 아이들도 잘 먹어요.',con:'가게마다 맛 차이가 커요. 리뷰 많은 곳을 고르세요.',addr:'芝罘区 시내 (매장 확인)'},
 {id:'y7',day:2,cat:'t',name:'쒀청리 옛 성곽마을',lat:37.5338,lng:121.3968,r:4.2,stay:60,hrs:'상시 개방 · 무료',desc:'명나라 때 성곽 마을을 복원한 골목이에요. 전통 가옥 사이로 작은 박물관과 공방이 있어요.',kid:'골목 탐험과 전통 간식 체험이 재미있어요.',con:'복원된 거리라 상업적이라는 평도 있어요.',addr:'芝罘区 所城里'},
+{id:'y18',day:2,cat:'c',name:'쒀투 커피 (所图咖啡)',lat:37.5341,lng:121.3972,r:4.5,stay:40,hrs:'09:30–21:00 · 커피 약 30~40위안',desc:'쒀청리 옛 도서관 건물을 고친 조용한 북카페예요. 골목 구경 뒤 쉬어 가기 좋아요.',kid:'책이 많아 아이들이 그림책을 보며 쉬기 좋아요.',con:'좌석이 많지 않아 주말 오후엔 자리가 없을 수 있어요.',addr:'芝罘区 所城里',src:'여행 후기(트하의 여행일기·트립닷컴) 추천'},
 {id:'y8',day:2,cat:'f',name:'위런마터우 (어인부두)',lat:37.5436,lng:121.4105,r:4.3,stay:90,hrs:'저녁 영업 중심 · 야경',desc:'바다 위 산책로와 해산물 식당이 모인 부두예요. 해 지면 조명이 켜져 저녁 먹기 좋아요.',kid:'바다 위 데크를 걸으며 갈매기와 배를 구경해요.',con:'겨울 저녁 바닷바람이 매우 차고, 해산물 가격을 미리 확인해야 해요.',addr:'芝罘区 滨海广场 渔人码头'},
 {id:'y9',day:3,cat:'t',name:'하이창 고래상어 해양공원',lat:37.4645,lng:121.4560,r:4.4,stay:180,hrs:'대략 09:00–17:00 · 입장료·공연 시간 온라인 확인',desc:'고래상어 대형 수조와 돌고래·바다사자 공연이 있는 옌타이 시내 해양공원이에요.',kid:'거대한 고래상어 수조 앞에서 아이들이 가장 오래 머물러요.',con:'주말엔 공연장이 붐비고, 펑라이 해양극지세계와 겹치니 하나만 가도 돼요.',addr:'莱山区 滨海中路 海昌鲸鲨馆'},
 {id:'y10',day:3,cat:'t',name:'웨량완 (달맞이 만)',lat:37.4735,lng:121.4440,r:4.3,stay:40,hrs:'상시 개방 · 무료',desc:'초승달 모양 작은 만과 해변 산책로예요. 바다 위 바위와 다리가 사진 명소예요.',kid:'둥근 자갈 해변에서 돌멩이 줍기를 해요.',con:'볼거리는 짧고 바람이 세요.',addr:'莱山区 滨海路 月亮湾'},
-{id:'y11',day:3,cat:'f',name:'촨거 위수이자오',lat:37.4680,lng:121.4380,r:4.2,stay:60,hrs:'점심·저녁 · 매장 확인',desc:'산둥식 생선 물만두 체인이에요. 라이산 쪽 매장에서 점심을 먹어요.',kid:'새우·옥수수 같은 순한 만두가 있어요.',con:'메뉴판이 중국어라 사진 메뉴로 골라야 해요.',addr:'船歌鱼水饺 莱山区 (매장 확인)'},
+{id:'y19',day:3,cat:'f',name:'옌다 먹자골목 (烟大小吃街)',lat:37.4790,lng:121.4498,r:4.2,stay:70,hrs:'07:00–22:30 · 휴무 없음',desc:'옌타이대학 북문 맞은편 실내 먹자골목이에요. 가게 200곳에서 철판 오징어, 굴·가리비 구이, 전병을 골라 먹어요.',kid:'조금씩 여러 가지를 골라 먹을 수 있어 입 짧은 아이에게도 좋아요.',con:'점심부터 붐벼요. 아침이나 점심 시작 직후가 한산해요.',addr:'莱山区 烟台大学 北门 맞은편',src:'여행 후기(트하의 여행일기·트립닷컴) 추천'},
+{id:'y11',day:-1,cat:'f',name:'촨거 위수이자오',lat:37.4680,lng:121.4380,r:4.2,stay:60,hrs:'점심·저녁 · 매장 확인',desc:'산둥식 생선 물만두 체인이에요. 라이산 쪽 매장에서 점심을 먹어요.',kid:'새우·옥수수 같은 순한 만두가 있어요.',con:'메뉴판이 중국어라 사진 메뉴로 골라야 해요.',addr:'船歌鱼水饺 莱山区 (매장 확인)'},
 {id:'y12',day:3,cat:'t',name:'옌타이 빈하이 해변 산책로',lat:37.4890,lng:121.4300,r:4.3,stay:50,hrs:'상시 개방',desc:'라이산에서 즈푸까지 이어지는 해안 산책로예요. 해 질 무렵 걷기 좋아요.',kid:'자전거·킥보드를 빌려 타기 좋은 넓은 길이에요.',con:'겨울엔 짧게 걷는 게 좋아요.',addr:'莱山区 滨海路'},
 {id:'y13',day:4,cat:'t',name:'양마도',lat:37.4520,lng:121.6080,r:4.4,stay:180,hrs:'섬 상시 개방 · 일부 시설 유료',desc:'다리로 이어진 섬이에요. 해안 드라이브, 말 목장, 해변이 있어 하루 느긋하게 보내기 좋아요.',kid:'말 구경과 해변 놀이, 섬 한 바퀴 드라이브를 아이들이 좋아해요.',con:'겨울엔 문 닫은 가게가 많고, 섬 안 이동은 택시를 대절하는 게 편해요.',addr:'牟平区 养马岛'},
 {id:'y14',day:4,cat:'f',name:'양마도 어촌 해산물 식당',lat:37.4560,lng:121.6000,r:4.0,stay:70,hrs:'점심 · 가게별 확인',desc:'섬 어촌의 가정식 해산물 식당에서 점심을 먹어요.',kid:'볶음밥·만두도 함께 주문하면 아이들도 잘 먹어요.',con:'싯가 메뉴는 미리 가격을 물어보세요.',addr:'牟平区 养马岛 (현장 선택)'},
+{id:'y20',day:4,cat:'f',name:'하오자이라이 동북요리 (好再来东北菜馆)',lat:37.5462,lng:121.3815,r:4.4,stay:80,hrs:'10:00–21:30',desc:'현지인도 줄 서는 동북요리 식당이에요. 바삭한 꿔바로우와 감자요리가 대표예요.',kid:'새콤달콤한 꿔바로우는 아이들이 제일 좋아하는 중국 요리예요.',con:'점심엔 줄이 있고 음식이 천천히 나와요. 저녁은 조금 일찍 가세요.',addr:'芝罘区 烟台火车站 부근 골목',src:'트립닷컴 여행 후기 추천'},
+{id:'y21',day:5,cat:'f',name:'젠빙 인샹 (煎饼印象)',lat:37.5395,lng:121.4310,r:4.3,stay:40,hrs:'07:00–20:30 · 기본 젠빙 약 15위안',desc:'산둥식 전병(젠빙) 가게예요. 마지막 날 아침을 가볍게 먹고 완다 광장으로 이어 가요.',kid:'달걀·소시지 넣은 전병이라 아이 아침으로 좋아요.',con:'양이 많아요. 4명이면 2~3개로 나눠 먹어도 돼요.',addr:'芝罘区 万达广场 옆 상가',src:'여행 후기(트하의 여행일기·트립닷컴) 추천'},
 {id:'y15',day:5,cat:'t',name:'옌타이 박물관',lat:37.5345,lng:121.3990,r:4.5,stay:80,hrs:'보통 09:00–17:00 · 월요일 휴관 · 무료(여권 지참)',desc:'옌타이의 바다와 역사를 보여주는 박물관이에요. 마지막 날 오전에 가볍게 들르기 좋아요.',kid:'배·바다 생활 전시가 있어 아이들이 보기 쉬워요.',con:'여권 확인이 필요하고 단체 관람객이 많을 때가 있어요.',addr:'芝罘区 南大街 (박물관 확인)'},
 {id:'y16',day:5,cat:'f',name:'완다 광장 쇼핑몰',lat:37.5390,lng:121.4300,r:4.2,stay:100,hrs:'보통 10:00–22:00',desc:'점심, 마트, 기념품 쇼핑을 한 번에 해결하는 쇼핑몰이에요. 공항 가기 전 쉬어 가요.',kid:'키즈 매장과 실내 놀이 공간이 있어요.',con:'공항까지 택시로 1시간 정도라 15:30 전에는 출발하세요.',addr:'芝罘区 万达广场 (지점 확인)'},
 {id:'yh1',day:0,cat:'s',name:'옌타이 진하이완 호텔',lat:37.5385,lng:121.4040,r:4.3,stay:0,hrs:'제1해수욕장 앞 · 어인부두 도보권',desc:'즈푸 해변 한가운데라 구시가지와 라이산 모두 가까워요.',kid:'호텔 앞이 바로 해변이라 아침 산책이 편해요.',con:'오래된 호텔이라 객실 상태 후기를 확인하고, 4인 객실 조건을 꼭 물어보세요.',addr:'芝罘区 海岸路34号 (金海湾酒店)'}
@@ -676,7 +681,7 @@ function applySeed(t,keep){
   const S0=seedFor(t);if(!S0)return false;const P=S0.P;
   if(!t.gate&&S0.d.gate)t.gate=S0.d.gate;if(!t.cc&&S0.d.cc)t.cc=S0.d.cc;
   const n=t.nDays;const used=new Set(t.places.map(p=>p.id));
-  P.places.forEach(p=>{if(used.has(p.id))return;const q={...p};if(q.day>n)q.day=0;t.places.push(q)});
+  P.places.forEach(p=>{if(used.has(p.id)||p.day<0)return;const q={...p};if(q.day>n)q.day=0;t.places.push(q)});
   Object.entries(P.days).forEach(([d,sub])=>{d=+d;if(d<=n&&t.days[d]&&!t.days[d].sub)t.days[d].sub=sub});
   if(!t.stayNote)t.stayNote=P.stayNote;if(!t.sources)t.sources=P.sources;return true;
 }
@@ -819,7 +824,7 @@ let lastW=0;new ResizeObserver(()=>{if(!T)return;const w=fig.clientWidth,h=fig.c
 function mapLink(p){
   if(isDom()){const q=p.name.includes(T.dest.split(' ')[0])?p.name:`${T.dest.split(' ')[0]} ${p.name}`;return `<a class="nv" href="https://map.naver.com/p/search/${encodeURIComponent(q)}" target="_blank" rel="noopener">네이버 지도 ↗</a>`}
   const q=p.addr&&!/확인|직접/.test(p.addr)?`${p.name} ${T.dest}`:`${p.name} ${T.dest}`;
-  return `<a class="gm" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}" target="_blank" rel="noopener">구글 지도 ↗</a>`;
+  return `<a class="yt" href="https://www.youtube.com/results?search_query=${encodeURIComponent(p.name.replace(/\s*\(.*\)/,'')+' '+T.dest+' 여행')}" target="_blank" rel="noopener">유튜브 영상 ↗</a><a class="gm" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}" target="_blank" rel="noopener">구글 지도 ↗</a>`;
 }
 function card(p,arr,i){
   const c=color(p.day);const ok=p.ok?' ok':'';
@@ -830,6 +835,7 @@ function card(p,arr,i){
   <div class="ops">${p.day?`<button data-act="up" aria-label="위로">↑</button><button data-act="down" aria-label="아래로">↓</button>`:''}<button data-act="del" aria-label="삭제">✕</button></div></div>
   <h3>${esc(p.name)}</h3>
   <p class="hrs">${p.stay?`머무름 ${p.stay}분 · `:''}${esc(p.hrs)}</p>
+  ${p.src?`<p class="hrs" style="margin-top:-2px">출처: ${esc(p.src)}</p>`:''}
   ${p.desc?`<p class="desc">${esc(p.desc)}</p>`:''}
   ${(p.kid||p.con)?`<div class="pc"><div class="pro"><b>아이랑 좋은 점</b>${esc(p.kid||'–')}</div><div class="con"><b>최근 후기 단점</b>${esc(p.con||'–')}</div></div>`:''}
   <div class="cf"><span class="ad">${esc(p.addr||'')}</span><select data-act="move" aria-label="일자 이동">${opts}</select>${mapLink(p)}</div>
@@ -983,7 +989,7 @@ $('recList').addEventListener('click',e=>{const b=e.target.closest('[data-rec]')
   snap();const q={...p};q.day=+$('fDay').value;T.places.push(q);sel=q.id;if(q.day)T.day=q.day;$('dlg').close();save();render();fit();toast(`‘${q.name}’을(를) ${q.day?q.day+'일차에':(q.cat==='s'?'숙소 후보에':'보관함에')} 넣었어요`,true);focusCard(q.id,true)});
 $('addBtn').onclick=()=>{found=null;$('addForm').reset();$('fRes').innerHTML='';$('fMore').open=false;$('fStayHint').hidden=true;
   const pool=recPool(),CATL={t:'관광지',f:'맛집',c:'카페',s:'숙소'};$('recWrap').hidden=!pool.length;
-  $('recList').innerHTML=pool.map(p=>`<button type="button" data-rec="${esc(p.id)}">${esc(p.name)} <small>${CATL[p.cat]} · ★${p.r} 추정 · ${esc(p.desc.slice(0,40))}…</small></button>`).join('');
+  $('recList').innerHTML=pool.map(p=>`<button type="button" data-rec="${esc(p.id)}">${esc(p.name)} <small>${CATL[p.cat]} · ★${p.r} 추정${p.src?' · 후기 추천':''} · ${esc(p.desc.slice(0,40))}…</small></button>`).join('');
   const ex=isDom()?(T.dest.startsWith('제주')?'성산 해녀의집':`${T.dest.split(' ')[0]} 맛집 이름`):`${T.dest} 가고 싶은 곳 (한글·현지어 모두 가능)`;$('fName').placeholder='예: '+ex;$('fFindMsg').textContent='못 찾으면 지도에서 직접 찍어요';
   $('fDay').innerHTML=dayNums().map(d=>`<option value="${d}">${d}일차</option>`).join('')+'<option value="0">일자 없이 (숙소 후보·보관함)</option>';$('fDay').value=String(T.day>0?T.day:1);
   $('fRateL').firstChild.textContent=`${RS()} 평점`;$('fOk').textContent='추가하고 위치 찍기';
@@ -1038,7 +1044,7 @@ $('kCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('kmlText'
 $('kClose').onclick=()=>$('kdlg').close();
 
 /* ---- 새 버전 확인: 휴대폰 브라우저에 옛 화면이 남아 있으면 새로 불러오기 ---- */
-const APP_VER='202612081222';
+const APP_VER='202612081231';
 (async()=>{try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();
   if(j.v&&j.v!==APP_VER){const k='ver-reload-'+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+j.v+location.hash)}}catch(e){}})();
 /* ---- 시작 ---- */
