@@ -280,7 +280,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
       </svg>
       <div class="zm"><button id="zin" aria-label="확대">+</button><button id="zout" aria-label="축소">−</button><button id="zfit" aria-label="동선에 맞추기" style="font-size:14px">맞춤</button><button id="zmode" class="mode" aria-label="지도 종류 바꾸기"></button></div>
       <div class="legend" id="legend"></div>
-      <div class="attr">© OpenStreetMap · © CARTO</div>
+      <div class="attr">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit">OpenStreetMap</a> 기여자</div>
       <div class="pickmsg">지도에서 위치를 눌러 주세요 (Esc 취소)</div>
     </div>
   </section>
@@ -430,7 +430,7 @@ const DESTS={
 };
 const CAT={t:'관광지',f:'맛집',c:'카페',s:'숙소'};
 const DAYC=['#ef6a1c','#0a8ea0','#c8344f','#2e8b3a','#7b4fd0','#b07800','#2457c5','#d2452c','#0b7f4f','#8a3ab9'];
-const DAYC_INTL=['#d2452c','#0b7f4f','#2457c5','#b07800','#7b4fd0','#0a8ea0','#c8344f','#2e8b3a','#ef6a1c','#8a3ab9'];
+const DAYC_INTL=['#d2452c','#0b7f4f','#2457c5','#b07800','#be185d','#0a8ea0','#c8344f','#2e8b3a','#ef6a1c','#8a3ab9'];
 const TRANS={car:'렌터카',taxi:'택시',transit:'대중교통'};
 
 /* ---- 일러스트 지도 바탕 (기존 두 플래너에서 그대로 가져옴) ---- */
@@ -493,6 +493,28 @@ const QD_SEED=[
 {id:'h1',day:0,cat:'s',name:'샹그릴라 호텔 칭다오',lat:36.0655,lng:120.3885,r:4.5,stay:0,hrs:'5·4광장 도보권',desc:'구시가지와 동쪽 해변 사이 한가운데라 2박 동선이 가장 편해요.',kid:'실내 수영장과 넓은 객실, 주변에 믹스씨·식당이 많아요.',con:'가격대가 높아요. 4인 객실(엑스트라 베드) 조건을 꼭 확인하세요.',addr:'市南区香港中路9号'},
 {id:'h2',day:0,cat:'s',name:'칭다오 하이톈 호텔',lat:36.0572,lng:120.4005,r:4.6,stay:0,hrs:'요트센터 옆 바다 전망',desc:'바다 전망이 좋은 고층 호텔이에요. 올림픽 요트센터 야경까지 걸어가요.',kid:'오션뷰 객실과 수영장, 조식 만족도가 높다는 후기가 많아요.',con:'5·4광장보다 동쪽이라 구시가지까지 택시로 20분 정도 걸려요.',addr:'市南区香港西路48号'}
 ];
+const YT_SEED={days:{1:'펑라이',2:'즈푸 구시가지',3:'라이산 바다',4:'양마도',5:'시내 · 공항'},stayNote:'즈푸 해변(제1해수욕장·옌타이산) 근처에 4박을 두면 구시가지와 라이산이 모두 택시 20분 안이에요. 공항은 서쪽 펑라이라 첫날·마지막 날만 길게 이동해요.',
+sources:'펑라이각·팔선과해·해양극지세계 요금과 비수기 시간은 2026년 여행 후기 모음(트립닷컴)을 참고했어요. 겨울에는 운영 시간이 짧고 바람이 강하면 케이블카·배가 멈추니 출발 전 현지 앱(大众点评·携程)에서 한 번 더 확인하세요.',places:[
+{id:'y1',day:1,cat:'t',name:'펑라이각',lat:37.8256,lng:120.7457,r:4.5,stay:120,hrs:'비수기(10/11~4/30) 08:00–17:00 · 입장 16:00 마감 · 성인 100위안, 학생 할인 · 2일 재입장',desc:'바다 절벽 위 누각과 사당이 이어진 “신선의 섬” 전설의 명소예요. 공항에서 30분 거리라 도착 날 들르기 좋아요.',kid:'성벽과 누각 사이를 탐험하듯 걷고, 바다 위 신기루 전설 이야기를 들려주기 좋아요.',con:'계단이 많아 유모차는 어렵고, 오후 늦게 가면 입장이 막혀요. 바닷바람이 아주 차요.',addr:'蓬莱区 迎宾路 蓬莱阁'},
+{id:'y2',day:1,cat:'f',name:'덩저우 시장 해산물 거리',lat:37.8105,lng:120.7590,r:4.0,stay:70,hrs:'점심·저녁 · 가게별 확인',desc:'펑라이 시내의 해산물·면 식당이 모인 곳이에요. 산둥식 해물만두와 바지락국수로 점심을 먹어요.',kid:'만두와 국수라 아이 메뉴 걱정이 적어요.',con:'무게로 파는 해산물은 주문 전에 근(斤)당 가격을 꼭 확인하세요.',addr:'蓬莱区 登州市场 일대'},
+{id:'y3',day:1,cat:'t',name:'펑라이 해양극지세계',lat:37.8168,lng:120.7905,r:4.4,stay:150,hrs:'대략 09:00–17:00 · 입장 16:30 마감 · 성인 약 150~190위안, 키 1.2m 미만 무료(현장 확인)',desc:'북극곰·펭귄·벨루가와 바다사자 공연이 있는 실내 해양관이에요.',kid:'실내라 추운 날에도 아이들이 오래 즐겨요. 공연 시간표를 먼저 보고 움직이세요.',con:'입장료가 비싸고 시설이 조금 낡았다는 후기가 있어요. 2~4시간 걸려요.',addr:'蓬莱区 海滨路 海洋极地世界'},
+{id:'y4',day:2,cat:'t',name:'옌타이산 공원',lat:37.5473,lng:121.3925,r:4.5,stay:90,hrs:'대략 08:00–17:00 · 소액 입장료 또는 무료(현장 확인)',desc:'옛 봉수대와 영사관 건물들이 있는 바닷가 언덕 공원이에요. 도시 이름이 여기서 나왔어요.',kid:'언덕 꼭대기 등대와 봉수대에서 바다를 내려다보며 사진 찍기 좋아요.',con:'경사로와 계단이 있어 천천히 걸어야 해요.',addr:'芝罘区 历新路7号'},
+{id:'y5',day:2,cat:'t',name:'차오양가 옛거리',lat:37.5440,lng:121.3888,r:4.3,stay:60,hrs:'거리 상시 개방 · 상점 10:00 전후 ~ 밤',desc:'100년 된 서양식 건물이 늘어선 보행 거리예요. 카페와 간식 가게가 많아요.',kid:'차가 없는 거리라 아이들이 편하게 걷고, 길거리 간식 골라 먹는 재미가 있어요.',con:'주말 저녁엔 붐비고 관광지 가격이에요.',addr:'芝罘区 朝阳街'},
+{id:'y6',day:2,cat:'f',name:'푸산 다몐(福山大面)',lat:37.5402,lng:121.3880,r:4.0,stay:50,hrs:'점심·저녁 · 매장별 확인',desc:'옌타이 대표 향토 음식인 쫄깃한 수타 국수예요. 시내 곳곳에 전문점이 있어요.',kid:'맵지 않은 고기·해물 국물 국수라 아이들도 잘 먹어요.',con:'가게마다 맛 차이가 커요. 리뷰 많은 곳을 고르세요.',addr:'芝罘区 시내 (매장 확인)'},
+{id:'y7',day:2,cat:'t',name:'쒀청리 옛 성곽마을',lat:37.5338,lng:121.3968,r:4.2,stay:60,hrs:'상시 개방 · 무료',desc:'명나라 때 성곽 마을을 복원한 골목이에요. 전통 가옥 사이로 작은 박물관과 공방이 있어요.',kid:'골목 탐험과 전통 간식 체험이 재미있어요.',con:'복원된 거리라 상업적이라는 평도 있어요.',addr:'芝罘区 所城里'},
+{id:'y8',day:2,cat:'f',name:'위런마터우 (어인부두)',lat:37.5436,lng:121.4105,r:4.3,stay:90,hrs:'저녁 영업 중심 · 야경',desc:'바다 위 산책로와 해산물 식당이 모인 부두예요. 해 지면 조명이 켜져 저녁 먹기 좋아요.',kid:'바다 위 데크를 걸으며 갈매기와 배를 구경해요.',con:'겨울 저녁 바닷바람이 매우 차고, 해산물 가격을 미리 확인해야 해요.',addr:'芝罘区 滨海广场 渔人码头'},
+{id:'y9',day:3,cat:'t',name:'하이창 고래상어 해양공원',lat:37.4645,lng:121.4560,r:4.4,stay:180,hrs:'대략 09:00–17:00 · 입장료·공연 시간 온라인 확인',desc:'고래상어 대형 수조와 돌고래·바다사자 공연이 있는 옌타이 시내 해양공원이에요.',kid:'거대한 고래상어 수조 앞에서 아이들이 가장 오래 머물러요.',con:'주말엔 공연장이 붐비고, 펑라이 해양극지세계와 겹치니 하나만 가도 돼요.',addr:'莱山区 滨海中路 海昌鲸鲨馆'},
+{id:'y10',day:3,cat:'t',name:'웨량완 (달맞이 만)',lat:37.4735,lng:121.4440,r:4.3,stay:40,hrs:'상시 개방 · 무료',desc:'초승달 모양 작은 만과 해변 산책로예요. 바다 위 바위와 다리가 사진 명소예요.',kid:'둥근 자갈 해변에서 돌멩이 줍기를 해요.',con:'볼거리는 짧고 바람이 세요.',addr:'莱山区 滨海路 月亮湾'},
+{id:'y11',day:3,cat:'f',name:'촨거 위수이자오',lat:37.4680,lng:121.4380,r:4.2,stay:60,hrs:'점심·저녁 · 매장 확인',desc:'산둥식 생선 물만두 체인이에요. 라이산 쪽 매장에서 점심을 먹어요.',kid:'새우·옥수수 같은 순한 만두가 있어요.',con:'메뉴판이 중국어라 사진 메뉴로 골라야 해요.',addr:'船歌鱼水饺 莱山区 (매장 확인)'},
+{id:'y12',day:3,cat:'t',name:'옌타이 빈하이 해변 산책로',lat:37.4890,lng:121.4300,r:4.3,stay:50,hrs:'상시 개방',desc:'라이산에서 즈푸까지 이어지는 해안 산책로예요. 해 질 무렵 걷기 좋아요.',kid:'자전거·킥보드를 빌려 타기 좋은 넓은 길이에요.',con:'겨울엔 짧게 걷는 게 좋아요.',addr:'莱山区 滨海路'},
+{id:'y13',day:4,cat:'t',name:'양마도',lat:37.4520,lng:121.6080,r:4.4,stay:180,hrs:'섬 상시 개방 · 일부 시설 유료',desc:'다리로 이어진 섬이에요. 해안 드라이브, 말 목장, 해변이 있어 하루 느긋하게 보내기 좋아요.',kid:'말 구경과 해변 놀이, 섬 한 바퀴 드라이브를 아이들이 좋아해요.',con:'겨울엔 문 닫은 가게가 많고, 섬 안 이동은 택시를 대절하는 게 편해요.',addr:'牟平区 养马岛'},
+{id:'y14',day:4,cat:'f',name:'양마도 어촌 해산물 식당',lat:37.4560,lng:121.6000,r:4.0,stay:70,hrs:'점심 · 가게별 확인',desc:'섬 어촌의 가정식 해산물 식당에서 점심을 먹어요.',kid:'볶음밥·만두도 함께 주문하면 아이들도 잘 먹어요.',con:'싯가 메뉴는 미리 가격을 물어보세요.',addr:'牟平区 养马岛 (현장 선택)'},
+{id:'y15',day:5,cat:'t',name:'옌타이 박물관',lat:37.5345,lng:121.3990,r:4.5,stay:80,hrs:'보통 09:00–17:00 · 월요일 휴관 · 무료(여권 지참)',desc:'옌타이의 바다와 역사를 보여주는 박물관이에요. 마지막 날 오전에 가볍게 들르기 좋아요.',kid:'배·바다 생활 전시가 있어 아이들이 보기 쉬워요.',con:'여권 확인이 필요하고 단체 관람객이 많을 때가 있어요.',addr:'芝罘区 南大街 (박물관 확인)'},
+{id:'y16',day:5,cat:'f',name:'완다 광장 쇼핑몰',lat:37.5390,lng:121.4300,r:4.2,stay:100,hrs:'보통 10:00–22:00',desc:'점심, 마트, 기념품 쇼핑을 한 번에 해결하는 쇼핑몰이에요. 공항 가기 전 쉬어 가요.',kid:'키즈 매장과 실내 놀이 공간이 있어요.',con:'공항까지 택시로 1시간 정도라 15:30 전에는 출발하세요.',addr:'芝罘区 万达广场 (지점 확인)'},
+{id:'yh1',day:0,cat:'s',name:'옌타이 진하이완 호텔',lat:37.5385,lng:121.4040,r:4.3,stay:0,hrs:'제1해수욕장 앞 · 어인부두 도보권',desc:'즈푸 해변 한가운데라 구시가지와 라이산 모두 가까워요.',kid:'호텔 앞이 바로 해변이라 아침 산책이 편해요.',con:'오래된 호텔이라 객실 상태 후기를 확인하고, 4인 객실 조건을 꼭 물어보세요.',addr:'芝罘区 海岸路34号 (金海湾酒店)'}
+]};
+const PRESET_SEED={yantai:YT_SEED};
+
 function sampleTrips(){
   const old=k=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v&&Array.isArray(v.places)?v:null}catch(e){return null}};
   const oj=old('jeju-east-planner-v1'),oq=old('qingdao-planner-v1');
@@ -612,7 +634,8 @@ $('newForm').addEventListener('submit',e=>{e.preventDefault();const sub=e.submit
   const t={id:uid(),kind:NW.kind,title:$('nTitle').value.trim()||name,dest:name,destId:d.id,cc,frame,base:d.base||null,gate,transport:$('nTrans').value,date:$('nDate').value,nDays:n,days,
     flight:intl?{from:$('nFrom').value.trim()||'인천',arr:$('nArr').value||'09:00',dep:$('nDep').value||'19:00'}:null,places:[],day:1,mode:d.base?'ill':'real',check:{}};
   if(intl)days[1].start=hm(toM(t.flight.arr)+60);
-  DB.trips.unshift(t);save();$('newDlg').close();openTrip(t.id);toast('새 여행을 만들었어요. ‘+ 장소 추가’로 장소를 넣어 보세요');
+  applySeed(t,false);
+  DB.trips.unshift(t);save();$('newDlg').close();openTrip(t.id);toast(t.places.length?`${t.dest} 추천 일정으로 채웠어요. 순서·일자는 자유롭게 바꾸세요`:'새 여행을 만들었어요. ‘+ 장소 추가’로 장소를 넣어 보세요');
 });
 
 /* =====================================================================
@@ -633,6 +656,13 @@ function plan(d){
   L.forEach(p=>{let leg=null;if(prev){const k=km(prev,p);leg={k,m:mins(k)};t+=leg.m;tot+=k}out.push({p,leg,arr:t});t+=p.stay||0;prev=p});
   let end=null;const to=dayTo(d);if(to&&prev){const k=km(prev,to);end={k,m:mins(k)};t+=end.m;tot+=k}
   return{rows:out,endT:t,tot,end};
+}
+function applySeed(t,keep){
+  const P=PRESET_SEED[t.destId];if(!P)return false;
+  const n=t.nDays;const used=new Set(t.places.map(p=>p.id));
+  P.places.forEach(p=>{if(used.has(p.id))return;const q={...p};if(q.day>n)q.day=0;t.places.push(q)});
+  Object.entries(P.days).forEach(([d,sub])=>{d=+d;if(d<=n&&t.days[d]&&!t.days[d].sub)t.days[d].sub=sub});
+  if(!t.stayNote)t.stayNote=P.stayNote;if(!t.sources)t.sources=P.sources;return true;
 }
 function openTrip(id){
   T=DB.trips.find(t=>t.id===id);if(!T){renderHome();return}
@@ -701,9 +731,10 @@ function drawTiles(){
   const x0=(-V.x)/V.k,x1=(W-V.x)/V.k,y0=(-V.y)/V.k,y1=(H-V.y)/V.k;
   const i0=Math.floor((x0/PJ.S+PJ.ox)*n),i1=Math.floor((x1/PJ.S+PJ.ox)*n),j0=Math.max(0,Math.floor((y0/PJ.S+PJ.oy)*n)),j1=Math.min(n-1,Math.floor((y1/PJ.S+PJ.oy)*n));
   if((i1-i0+1)*(j1-j0+1)>120){g.innerHTML='';return}
-  let s='';const ov=.6/V.k,r=DPR>1?'@2x':'';
-  for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++){const ii=((i%n)+n)%n;const sub='abcd'[(ii+j)%4];
-    s+=`<image href="https://${sub}.basemaps.cartocdn.com/rastertiles/voyager/${z}/${ii}/${j}${r}.png" x="${((i/n-PJ.ox)*PJ.S).toFixed(3)}" y="${((j/n-PJ.oy)*PJ.S).toFixed(3)}" width="${(tu+ov).toFixed(3)}" height="${(tu+ov).toFixed(3)}" preserveAspectRatio="none"/>`}
+  let s='';const ov=.6/V.k;
+  for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++){const ii=((i%n)+n)%n;
+    const main=`https://tile.openstreetmap.org/${z}/${ii}/${j}.png`,alt=`https://${'abc'[(ii+j)%3]}.tile.openstreetmap.fr/hot/${z}/${ii}/${j}.png`;
+    s+=`<image href="${main}" data-alt="${alt}" onerror="if(this.dataset.alt){this.setAttribute('href',this.dataset.alt);this.dataset.alt=''}" x="${((i/n-PJ.ox)*PJ.S).toFixed(3)}" y="${((j/n-PJ.oy)*PJ.S).toFixed(3)}" width="${(tu+ov).toFixed(3)}" height="${(tu+ov).toFixed(3)}" preserveAspectRatio="none"/>`}
   if(g._k!==s){g.innerHTML=s;g._k=s}
 }
 function fit(){
@@ -750,7 +781,7 @@ function local(e){const r=svg.getBoundingClientRect();return{x:e.clientX-r.left,
 function zoomAt(f,cx,cy){const k=Math.max(.05,Math.min(kMax(),V.k*f));f=k/V.k;V.x=cx-(cx-V.x)*f;V.y=cy-(cy-V.y)*f;V.k=k;view()}
 fig.addEventListener('wheel',e=>{e.preventDefault();const p=local(e);zoomAt(e.deltaY<0?1.2:1/1.2,p.x,p.y)},{passive:false});
 const ptrs=new Map();let drag=null,pinch=null;
-fig.addEventListener('pointerdown',e=>{if(e.target.closest('.zm,.legend'))return;fig.setPointerCapture(e.pointerId);const p=local(e);ptrs.set(e.pointerId,p);
+fig.addEventListener('pointerdown',e=>{if(e.target.closest('.zm,.legend,.attr'))return;fig.setPointerCapture(e.pointerId);const p=local(e);ptrs.set(e.pointerId,p);
   if(ptrs.size===1)drag={sx:p.x,sy:p.y,vx:V.x,vy:V.y,moved:0,target:e.target};
   else if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),k:V.k};drag=null}});
 fig.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;const p=local(e);ptrs.set(e.pointerId,p);
@@ -794,7 +825,7 @@ function renderList(){
   days.forEach(d=>{
     const P=plan(d);stops+=P.rows.length;tot+=P.tot;lastEnd=P.endT;
     if(T.day<=0)h+=`<h2 class="dayh" style="--c:${color(d)}">${d}일차${T.days[d].sub?' · '+esc(T.days[d].sub):''}${T.date?` <small style="font-size:15px;color:var(--mute)">${dayDate(T,d)}</small>`:''}</h2>`;
-    if(!P.rows.length){h+=`<div class="empty">이 날은 아직 장소가 없어요. ‘+ 장소 추가’로 넣거나 다른 날 카드의 일자 선택으로 옮겨 오세요.</div>`;return}
+    if(!P.rows.length){const can=PRESET_SEED[T.destId]&&!T.places.some(p=>PRESET_SEED[T.destId].places.some(q=>q.id===p.id));h+=`<div class="empty">이 날은 아직 장소가 없어요. ‘+ 장소 추가’로 넣거나 다른 날 카드의 일자 선택으로 옮겨 오세요.${can?`<br><button class="btn add" data-seed="1" style="margin-top:12px">${esc(T.dest)} 추천 일정 넣기</button>`:T.places.length?'':`<br><span style="font-size:13px">이 여행지는 아직 추천 일정이 준비되지 않았어요.</span>`}</div>`;return}
     const f=dayFrom(d);if(f&&T.day>0)h+=`<div class="leg">${esc(f.name)}에서 ${hm(toM(T.days[d].start))} 출발</div>`;
     P.rows.forEach((r,i)=>{h+=legHtml(r.leg)+card(r.p,r.arr,i)});
     if(P.end)h+=`<div class="leg">${esc(dayTo(d).name.replace(/ \(.*\)$/,''))}까지 ${modeWord()} 약 ${P.end.m}분 · ${hm(P.endT)} 도착 예정</div>`;
@@ -917,7 +948,7 @@ function removeDay(){
   save();render();fit();toast(`${d}일차를 뺐어요. 그날 장소는 보관함으로 옮겼어요`,true);
 }
 document.addEventListener('click',e=>{
-  if(!T)return;const c=e.target.closest('.card[data-id]');if(!c)return;const id=c.dataset.id;const p=T.places.find(q=>q.id===id);if(!p)return;
+  if(!T)return;if(e.target.closest('[data-seed]')){snap();applySeed(T,true);save();render();fit();toast(`${T.dest} 추천 일정을 넣었어요`,true);return}const c=e.target.closest('.card[data-id]');if(!c)return;const id=c.dataset.id;const p=T.places.find(q=>q.id===id);if(!p)return;
   const a=e.target.closest('[data-act]');const act=a&&a.dataset.act;
   if(act==='up'||act==='down'){const L=dayList(p.day),i=L.indexOf(p),j=act==='up'?i-1:i+1;if(j<0||j>=L.length)return;snap();const gi=T.places.indexOf(L[i]),gj=T.places.indexOf(L[j]);[T.places[gi],T.places[gj]]=[T.places[gj],T.places[gi]];sel=id;save();render();toast('순서를 바꾸고 이동시간을 다시 계산했어요',true);return}
   if(act==='del'){snap();T.places=T.places.filter(q=>q.id!==id);save();render();toast(`‘${p.name}’을(를) 뺐어요`,true);return}
