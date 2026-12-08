@@ -231,7 +231,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
   <header class="home-top">
     <div class="home-in">
       <h1>우리 가족 여행 플래너</h1>
-      <p class="meta">어른 2 · 초등학생 2 · 국내는 네이버 평점과 네이버 지도, 해외는 구글 평점과 구글 지도 · 이 휴대폰에 자동 저장</p>
+      <p class="meta">인원은 여행마다 정해요 · 국내는 네이버 평점과 네이버 지도, 해외는 구글 평점과 구글 지도 · 이 휴대폰에 자동 저장</p>
       <div class="seg" role="group" aria-label="여행 구분" id="seg"></div>
     </div>
   </header>
@@ -327,6 +327,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
       <label>출발일<input id="nDate" type="date"></label>
       <label>일정<select id="nDays"></select></label>
     </div>
+    <div class="row3" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px"><label>어른<select id="nAd"></select></label><label>아이<select id="nCh"></select></label><label>아이 나이대<select id="nAge"><option value="infant">유아(0~6세)</option><option value="elem" selected>초등학생</option><option value="teen">중고등학생</option></select></label></div>
     <div class="row2">
       <label>현지 이동<select id="nTrans"><option value="car">렌터카</option><option value="taxi">택시</option><option value="transit">대중교통</option></select></label>
       <label id="nFromL">출발 공항<input id="nFrom" value="인천"></label>
@@ -370,6 +371,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
     <label>출발일<input id="sDate" type="date"></label>
     <label>현지 이동<select id="sTrans"><option value="car">렌터카</option><option value="taxi">택시</option><option value="transit">대중교통</option></select></label>
   </div>
+  <div class="row3" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px"><label>어른<select id="sAd"></select></label><label>아이<select id="sCh"></select></label><label>아이 나이대<select id="sAge"><option value="infant">유아(0~6세)</option><option value="elem" selected>초등학생</option><option value="teen">중고등학생</option></select></label></div>
   <div class="row2" id="sFlight">
     <label>출발 공항<input id="sFrom"></label>
     <label>현지 도착 / 귀국 출발<span style="display:flex;gap:6px"><input id="sArr" type="time"><input id="sDep" type="time"></span></label>
@@ -552,6 +554,10 @@ const toM=t=>{const [h,m]=String(t||'09:00').split(':').map(Number);return (h||0
 const uid=()=>'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const WD=['일','월','화','수','목','금','토'];
 function dayDate(T,d){if(!T.date)return '';const t=new Date(T.date+'T00:00:00');if(isNaN(t))return '';t.setDate(t.getDate()+d-1);return `${t.getMonth()+1}/${t.getDate()}(${WD[t.getDay()]})`}
+const AGEL={infant:'유아',elem:'초등학생',teen:'중고등학생'};
+function partyLabel(t){const P=t.party||{a:2,c:2,age:'elem'};return `어른 ${P.a}`+(P.c?` · ${AGEL[P.age]||'아이'} ${P.c}`:'')}
+function fillParty(pre,P){P=P||{a:2,c:2,age:'elem'};document.getElementById(pre+'Ad').innerHTML=Array.from({length:10},(_,i)=>`<option value="${i+1}" ${P.a===i+1?'selected':''}>${i+1}명</option>`).join('');document.getElementById(pre+'Ch').innerHTML=Array.from({length:9},(_,i)=>`<option value="${i}" ${P.c===i?'selected':''}>${i}명</option>`).join('');document.getElementById(pre+'Age').value=P.age||'elem'}
+const readParty=pre=>({a:+document.getElementById(pre+'Ad').value,c:+document.getElementById(pre+'Ch').value,age:document.getElementById(pre+'Age').value});
 function nightsLabel(n){return n<=1?'당일':`${n-1}박 ${n}일`}
 let T=null;          // 지금 열린 여행
 let sel=null,picking=null,undoStack=[];
@@ -571,7 +577,7 @@ function renderHome(){
     const when=t.date?`${dayDate(t,1)} 출발 · `:'';
     const extra=t.kind==='intl'&&t.flight?`${esc(t.flight.from||'')} → ${esc(t.dest)} · ${t.flight.arr} 도착 / ${t.flight.dep} 출발`:`${esc(t.gate?t.gate.name+' 기준':'')} · ${TRANS[t.transport]}`;
     return `<button class="trip ${t.kind}" data-open="${esc(t.id)}"><div class="cv">${t.kind==='dom'?ICON_DOM:ICON_INTL}<span class="kd">${t.kind==='dom'?'국내 · 네이버 평점':'해외 · '+esc(c?c.name:'')+' · 구글 평점'}</span><h2>${esc(t.dest)}</h2>${t.sample?'<span class="tag">샘플</span>':''}</div>
-    <div class="perf"></div><div class="bd"><b>${esc(t.title)}</b><span>${when}${nightsLabel(t.nDays)} · 장소 ${stops}곳</span><span>${extra}</span></div></button>`}).join('')+
+    <div class="perf"></div><div class="bd"><b>${esc(t.title)}</b><span>${when}${nightsLabel(t.nDays)} · ${partyLabel(t)} · 장소 ${stops}곳</span><span>${extra}</span></div></button>`}).join('')+
     `<button class="trip new" id="newTrip"><span class="plus">+</span><b>새 여행 만들기</b><span>국내·해외를 고르면 맞는 지도와 평점 기준으로 시작해요</span></button>`;
 }
 $('seg').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;DB.filter=b.dataset.f;save();renderHome()});
@@ -585,7 +591,7 @@ function openNew(){
   NW.kind=null;NW.dest=null;NW.custom=null;$('newForm').reset();
   $('destWrap').hidden=true;$('newMore').hidden=true;$('nOk').disabled=true;$('cRes').innerHTML='';
   $('nDays').innerHTML=Array.from({length:10},(_,i)=>`<option value="${i+1}" ${i===2?'selected':''}>${nightsLabel(i+1)}</option>`).join('');
-  paintNew();try{$('newDlg').showModal()}catch(e){$('newDlg').setAttribute('open','')}
+  fillParty('n',DB.lastParty);paintNew();try{$('newDlg').showModal()}catch(e){$('newDlg').setAttribute('open','')}
 }
 function paintNew(){
   document.querySelectorAll('#kinds button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.kind===NW.kind));
@@ -637,10 +643,10 @@ $('newForm').addEventListener('submit',e=>{e.preventDefault();const sub=e.submit
   else{name=d.name;frame=d.base?BASES[d.base].frame:[d.c[0]-d.span/2,d.c[0]+d.span/2,d.c[1]-d.span/2,d.c[1]+d.span/2];gate=d.gate;cc=d.cc||null}
   const n=+$('nDays').value,days={};for(let i=1;i<=n;i++)days[i]={sub:'',start:'09:00'};
   const t={id:uid(),kind:NW.kind,title:$('nTitle').value.trim()||name,dest:name,destId:d.id,cc,frame,base:d.base||null,gate,transport:$('nTrans').value,date:$('nDate').value,nDays:n,days,
-    flight:intl?{from:$('nFrom').value.trim()||'인천',arr:$('nArr').value||'09:00',dep:$('nDep').value||'19:00'}:null,places:[],day:1,mode:d.base?'ill':'real',check:{}};
+    party:readParty('n'),flight:intl?{from:$('nFrom').value.trim()||'인천',arr:$('nArr').value||'09:00',dep:$('nDep').value||'19:00'}:null,places:[],day:1,mode:d.base?'ill':'real',check:{}};
   if(intl)days[1].start=hm(toM(t.flight.arr)+60);
   applySeed(t,false);
-  DB.trips.unshift(t);save();$('newDlg').close();openTrip(t.id);toast(t.places.length?`${t.dest} 추천 일정으로 채웠어요. 순서·일자는 자유롭게 바꾸세요`:'새 여행을 만들었어요. ‘+ 장소 추가’로 장소를 넣어 보세요');
+  DB.lastParty=t.party;DB.trips.unshift(t);save();$('newDlg').close();openTrip(t.id);toast(t.places.length?`${t.dest} 추천 일정으로 채웠어요. 순서·일자는 자유롭게 바꾸세요`:'새 여행을 만들었어요. ‘+ 장소 추가’로 장소를 넣어 보세요');
 });
 
 /* =====================================================================
@@ -866,7 +872,7 @@ function renderHead(){
   const c=T.cc&&COUNTRY[T.cc];
   $('tTitle').textContent=T.title;
   $('tKind').textContent=isDom()?'국내':'해외'+(c?' · '+c.name:'');
-  const bits=[T.date?`${dayDate(T,1)} 출발`:'',nightsLabel(T.nDays),'어른 2 · 초등학생 2',TRANS[T.transport]+' 이동',T.flight?`${T.flight.from} 출발 · 현지 ${T.flight.arr} 도착 → 귀국 ${T.flight.dep} 출발`:'',`${RS()} 평점 기준`].filter(Boolean);
+  const bits=[T.date?`${dayDate(T,1)} 출발`:'',nightsLabel(T.nDays),partyLabel(T),TRANS[T.transport]+' 이동',T.flight?`${T.flight.from} 출발 · 현지 ${T.flight.arr} 도착 → 귀국 ${T.flight.dep} 출발`:'',`${RS()} 평점 기준`].filter(Boolean);
   $('tMeta').textContent=bits.join(' · ');
   $('nvRoute').hidden=!isDom();
   document.title=T.title+' · 가족 여행 플래너';
@@ -922,7 +928,7 @@ function renderPrep(){
       <p style="margin-top:8px">1일차는 기준점에서 출발하고, 마지막 날은 기준점으로 돌아오는 시간까지 계산해요. 바꾸려면 ‘여행 정보’를 누르세요.</p>
       <p><a href="https://m.search.naver.com/search.naver?query=${encodeURIComponent(T.dest.split(' ')[0]+' 날씨')}" target="_blank" rel="noopener">네이버 날씨 보기 ↗</a></p></section>`;
   }
-  const pack=[...PACK_BASE,...(isDom()?PACK_DOM:PACK_INTL)];const done=pack.filter(([k])=>T.check[k]).length;
+  const PP=T.party||{a:2,c:2};const pack=[...PACK_BASE,...(isDom()?PACK_DOM:PACK_INTL)].map(([k,l])=>[k,l.replace('여권 4개',`여권 ${PP.a+PP.c}개`)]);const done=pack.filter(([k])=>T.check[k]).length;
   h+=`<section class="card"><h2>준비물 체크</h2><p>${done} / ${pack.length} 챙김</p><div class="prog"><i style="width:${Math.round(done/pack.length*100)}%"></i></div><ul class="chk">${pack.map(([k,l])=>`<li><label><input type="checkbox" data-chk="${k}" ${T.check[k]?'checked':''}><span>${esc(l)}</span></label></li>`).join('')}</ul></section>`;
   $('prepView').innerHTML=h;
   const pa=$('pArr'),pd=$('pDep');
@@ -1002,11 +1008,11 @@ function placePicked(lat,lng){snap();picking.lat=lat;picking.lng=lng;T.places.pu
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&picking){picking=null;fig.classList.remove('pick')}});
 
 /* ---- 여행 정보 ---- */
-$('setBtn').onclick=()=>{$('sTitle').value=T.title;$('sDate').value=T.date||'';$('sTrans').value=T.transport;$('sFlight').hidden=isDom();
+$('setBtn').onclick=()=>{fillParty('s',T.party);$('sTitle').value=T.title;$('sDate').value=T.date||'';$('sTrans').value=T.transport;$('sFlight').hidden=isDom();
   if(T.flight){$('sFrom').value=T.flight.from;$('sArr').value=T.flight.arr;$('sDep').value=T.flight.dep}
   try{$('setDlg').showModal()}catch(e){$('setDlg').setAttribute('open','')}};
 $('setForm').addEventListener('submit',e=>{e.preventDefault();const sub=e.submitter&&e.submitter.value;if(sub==='cancel'){$('setDlg').close();return}
-  T.title=$('sTitle').value.trim()||T.title;T.date=$('sDate').value;T.transport=$('sTrans').value;
+  T.title=$('sTitle').value.trim()||T.title;T.party=readParty('s');T.date=$('sDate').value;T.transport=$('sTrans').value;
   if(!isDom()){const old=T.flight?T.flight.arr:null;T.flight={from:$('sFrom').value.trim()||'인천',arr:$('sArr').value||'09:00',dep:$('sDep').value||'19:00'};if(old!==T.flight.arr)T.days[1].start=hm(toM(T.flight.arr)+60)}
   save();$('setDlg').close();render();toast('여행 정보를 저장하고 시간을 다시 계산했어요')});
 $('sDel').onclick=()=>{const t=T,i=DB.trips.indexOf(t);$('setDlg').close();DB.trips.splice(i,1);save();history.replaceState(null,'',location.pathname);closeTrip();
@@ -1032,7 +1038,7 @@ $('kCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('kmlText'
 $('kClose').onclick=()=>$('kdlg').close();
 
 /* ---- 새 버전 확인: 휴대폰 브라우저에 옛 화면이 남아 있으면 새로 불러오기 ---- */
-const APP_VER='202612081210';
+const APP_VER='202612081222';
 (async()=>{try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();
   if(j.v&&j.v!==APP_VER){const k='ver-reload-'+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+j.v+location.hash)}}catch(e){}})();
 /* ---- 시작 ---- */
