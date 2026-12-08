@@ -220,7 +220,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:14px;display:none;gap:12px;align-items:center;font-size:14px;z-index:9;max-width:calc(100% - 24px)}
 .toast button{background:transparent;border:1px solid currentColor;border-radius:8px;padding:4px 10px;color:inherit;font-weight:700}
 @media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.mapbox{position:relative;top:0}.fig{height:56vh;min-height:330px}}
-@media(max-width:600px){.hd h1{font-size:28px}.pc{grid-template-columns:minmax(0,1fr)}.acts{width:100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.acts .btn{min-height:40px;padding:0 6px;font-size:13px;grid-column:span 2}.acts .nv,.acts .gg{grid-column:span 3}body.intl .acts .gg{grid-column:span 6}.acts .add{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:8;min-height:52px;padding:0 20px;border-radius:999px;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.25)}.toast{bottom:calc(84px + env(safe-area-inset-bottom))}.side{padding-bottom:60px}.legend{font-size:12px}.pass{grid-template-columns:minmax(0,1fr)}.pass .ps{border-left:0;border-top:2px dashed var(--line);grid-template-columns:1fr 1fr}.kinds button b{font-size:22px}}
+@media(max-width:600px){.hd h1{font-size:28px}.pc{grid-template-columns:minmax(0,1fr)}#acts{width:100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}#acts .btn{min-height:40px;padding:0 6px;font-size:13px;grid-column:span 2}#acts .nv,#acts .gg{grid-column:span 3}body.intl #acts .gg{grid-column:span 6}.dlg .acts .btn{flex:1 1 auto}#acts .add{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:8;min-height:52px;padding:0 20px;border-radius:999px;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.25)}.toast{bottom:calc(84px + env(safe-area-inset-bottom))}.side{padding-bottom:60px}.legend{font-size:12px}.pass{grid-template-columns:minmax(0,1fr)}.pass .ps{border-left:0;border-top:2px dashed var(--line);grid-template-columns:1fr 1fr}.kinds button b{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.card,.trip{transition:none}}
 </style>
 </head>
@@ -317,7 +317,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
     <label style="margin-bottom:6px">여행지</label>
     <div class="dests" id="dests"></div>
     <div id="customWrap" hidden style="margin-top:8px;display:grid;gap:6px">
-      <div class="srch"><input id="cQ" placeholder="도시·지역 이름 (예: 통영, 하노이)"><button type="button" class="btn sm" id="cGo">찾기</button></div>
+      <div class="srch"><input id="cQ" placeholder="도시 이름 (예: 연태, 대련, 하노이, 통영)"><button type="button" class="btn sm" id="cGo">찾기</button></div>
       <div class="res" id="cRes"></div>
     </div>
   </div>
@@ -410,8 +410,12 @@ const DESTS={
   {id:'seoul',name:'서울',c:[126.98,37.55],span:.3,gate:{name:'서울역',lat:37.5547,lng:126.9707},trans:'transit'}
  ],
  intl:[
-  {id:'qingdao',name:'칭다오',cc:'CN',c:[120.39,36.07],span:.22,gate:{name:'칭다오 자오둥 국제공항',lat:36.3618,lng:120.0880},trans:'taxi',base:'qingdao'},
-  {id:'shanghai',name:'상하이',cc:'CN',c:[121.47,31.23],span:.3,gate:{name:'상하이 푸둥 국제공항',lat:31.1443,lng:121.8083},trans:'taxi'},
+  {id:'qingdao',name:'칭다오',sub:'청도',alias:'청도 칭다오 青岛 qingdao',cc:'CN',c:[120.39,36.07],span:.22,gate:{name:'칭다오 자오둥 국제공항',lat:36.3618,lng:120.0880},trans:'taxi',base:'qingdao'},
+  {id:'yantai',name:'옌타이',sub:'연태',alias:'연태 엔타이 옌타이 烟台 yantai',cc:'CN',c:[121.40,37.50],span:.35,gate:{name:'옌타이 펑라이 국제공항',lat:37.6572,lng:120.9878},trans:'taxi'},
+  {id:'weihai',name:'웨이하이',sub:'위해',alias:'위해 웨이하이 威海 weihai',cc:'CN',c:[122.12,37.48],span:.35,gate:{name:'웨이하이 다수이보 국제공항',lat:37.1871,lng:122.2290},trans:'taxi'},
+  {id:'beijing',name:'베이징',sub:'북경',alias:'북경 베이징 北京 beijing',cc:'CN',c:[116.40,39.92],span:.4,gate:{name:'베이징 서우두 국제공항',lat:40.0799,lng:116.6031},trans:'taxi'},
+  {id:'zhangjiajie',name:'장가계',alias:'장가계 장자제 张家界 zhangjiajie',cc:'CN',c:[110.50,29.25],span:.6,gate:{name:'장자제 허화 국제공항',lat:29.1028,lng:110.4430},trans:'taxi'},
+  {id:'shanghai',name:'상하이',sub:'상해',alias:'상해 상하이 上海 shanghai',cc:'CN',c:[121.47,31.23],span:.3,gate:{name:'상하이 푸둥 국제공항',lat:31.1443,lng:121.8083},trans:'taxi'},
   {id:'fukuoka',name:'후쿠오카',cc:'JP',c:[130.40,33.59],span:.2,gate:{name:'후쿠오카 공항',lat:33.5859,lng:130.4510},trans:'transit'},
   {id:'osaka',name:'오사카',cc:'JP',c:[135.50,34.68],span:.3,gate:{name:'간사이 국제공항',lat:34.4347,lng:135.2440},trans:'transit'},
   {id:'tokyo',name:'도쿄',cc:'JP',c:[139.74,35.68],span:.3,gate:{name:'하네다 공항',lat:35.5494,lng:139.7798},trans:'transit'},
@@ -560,7 +564,7 @@ function paintNew(){
   document.querySelectorAll('#kinds button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.kind===NW.kind));
   if(!NW.kind)return;
   $('destWrap').hidden=false;
-  $('dests').innerHTML=DESTS[NW.kind].map(d=>`<button type="button" data-dest="${d.id}" aria-pressed="${NW.dest&&NW.dest.id===d.id}">${esc(d.name)}${d.cc?`<small>${COUNTRY[d.cc].name}</small>`:d.sub?`<small>${esc(d.sub)}</small>`:''}</button>`).join('')+`<button type="button" data-dest="custom" aria-pressed="${!!(NW.dest&&NW.dest.id==='custom')}">직접 찾기</button>`;
+  $('dests').innerHTML=DESTS[NW.kind].map(d=>`<button type="button" data-dest="${d.id}" aria-pressed="${NW.dest&&NW.dest.id===d.id}">${esc(d.name)}${d.sub?`<small>${esc(d.sub)}</small>`:d.cc?`<small>${COUNTRY[d.cc].name}</small>`:''}</button>`).join('')+`<button type="button" data-dest="custom" aria-pressed="${!!(NW.dest&&NW.dest.id==='custom')}">직접 찾기</button>`;
   $('customWrap').hidden=!(NW.dest&&NW.dest.id==='custom');
   const intl=NW.kind==='intl';$('nFlight').hidden=!intl;$('nFromL').hidden=!intl;
   const ready=NW.dest&&(NW.dest.id!=='custom'||NW.custom);
@@ -572,14 +576,29 @@ $('dests').addEventListener('click',e=>{const b=e.target.closest('[data-dest]');
   NW.dest=DESTS[NW.kind].find(d=>d.id===b.dataset.dest);paintNew();
   $('nTitle').value=`${NW.dest.name} ${nightsLabel(+$('nDays').value)}`;$('nTrans').value=NW.dest.trans;});
 $('nDays').addEventListener('change',()=>{const nm=NW.dest&&(NW.dest.id==='custom'?NW.custom&&NW.custom.name:NW.dest.name);if(nm)$('nTitle').value=`${nm} ${nightsLabel(+$('nDays').value)}`});
+const ALIAS={'연태':'烟台','엔타이':'烟台','앤타이':'烟台','위해':'威海','청도':'青岛','대련':'大连','다롄':'大连','상해':'上海','북경':'北京','천진':'天津','톈진':'天津','장가계':'张家界','장자제':'张家界','서안':'西安','시안':'西安','성도':'成都','청두':'成都','중경':'重庆','충칭':'重庆','항주':'杭州','항저우':'杭州','소주':'苏州','쑤저우':'苏州','계림':'桂林','구이린':'桂林','곤명':'昆明','쿤밍':'昆明','하문':'厦门','샤먼':'厦门','하얼빈':'哈尔滨','심양':'沈阳','선양':'沈阳','연길':'延吉','옌지':'延吉','광주':'广州','광저우':'广州','심천':'深圳','선전':'深圳','황산':'黄山','삼아':'三亚','싼야':'三亚','하이난':'海南','해남':'海南','남경':'南京','난징':'南京','무한':'武汉','우한':'武汉','석가장':'石家庄','제남':'济南','지난':'济南','대북':'台北','고웅':'高雄','가오슝':'高雄','대중':'台中','타이중':'台中','동경':'東京','대판':'大阪','복강':'福岡','경도':'京都','명고옥':'名古屋','찰황':'札幌'};
+const norm=q=>q.replace(/\s+/g,'').replace(/(시|성)$/,'');
+function presetHits(kind,q){const n=norm(q).toLowerCase();if(!n)return [];return DESTS[kind].filter(d=>(d.name+' '+(d.sub||'')+' '+(d.alias||'')).toLowerCase().replace(/\s+/g,' ').split(' ').some(w=>w&&(w.includes(n)||n.includes(w)&&w.length>1)))}
+async function geoSmart(q,near){
+  const a=ALIAS[norm(q)];let R=[];
+  if(a)R=await geo(a,near);
+  if(!R.length)R=await geo(q,near);
+  if(!R.length&&/[가-힣]/.test(q)){const r2=await geo(q.replace(/\s+/g,''),near);R=r2}
+  return R;
+}
 async function geo(q,near){
   let u=`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&accept-language=ko&q=${encodeURIComponent(q)}`;
   if(near){const [a,b,c,d]=near;u+=`&viewbox=${a},${d},${b},${c}`}
-  const r=await fetch(u,{headers:{'Accept':'application/json'}});if(!r.ok)throw new Error('geo');
+  let r=null;try{r=await fetch(u,{headers:{'Accept':'application/json'}})}catch(e){r=null}
+  if(!r||!r.ok){/* 예비 검색: Photon */let pu=`https://photon.komoot.io/api/?limit=6&q=${encodeURIComponent(q)}`;if(near){const [a,b,c,d]=near;pu+=`&lon=${(a+b)/2}&lat=${(c+d)/2}`}
+    const pr=await fetch(pu);if(!pr.ok)throw new Error('geo');const j=await pr.json();
+    return (j.features||[]).map(f=>{const P=f.properties||{},[lng,lat]=f.geometry.coordinates;const e=P.extent;return{name:P.name||q,full:[P.name,P.city,P.state,P.country].filter(Boolean).join(', '),lat,lng,bb:e?[e[3],e[1],e[0],e[2]]:null,cc:(P.countrycode||'').toLowerCase()}})}
   return (await r.json()).map(x=>({name:(x.name||x.display_name.split(',')[0]),full:x.display_name,lat:+x.lat,lng:+x.lon,bb:x.boundingbox&&x.boundingbox.map(Number),cc:(x.address&&x.address.country_code)||''}));
 }
-$('cGo').onclick=async()=>{const q=$('cQ').value.trim();if(!q)return;$('cRes').innerHTML='<span class="hint">찾는 중…</span>';
-  try{const R=await geo(q);$('cRes').innerHTML=R.length?R.map((r,i)=>`<button type="button" data-i="${i}">${esc(r.name)}<small>${esc(r.full)}</small></button>`).join(''):'<span class="hint">결과가 없어요. 다른 이름으로 찾아보세요.</span>';$('cRes')._R=R}
+$('cGo').onclick=async()=>{const q=$('cQ').value.trim();if(!q)return;
+  const hit=presetHits(NW.kind,q);if(hit.length){NW.dest=hit[0];paintNew();$('nTitle').value=`${hit[0].name} ${nightsLabel(+$('nDays').value)}`;$('nTrans').value=hit[0].trans;$('cRes').innerHTML=`<span class="hint">‘${esc(hit[0].name)}’은(는) 목록에 있어서 바로 골랐어요</span>`;return}
+  $('cRes').innerHTML='<span class="hint">찾는 중…</span>';
+  try{const R=await geoSmart(q);$('cRes').innerHTML=R.length?R.map((r,i)=>`<button type="button" data-i="${i}">${esc(r.name)}<small>${esc(r.full)}</small></button>`).join(''):'<span class="hint">결과가 없어요. 다른 이름으로 찾아보세요.</span>';$('cRes')._R=R}
   catch(e){$('cRes').innerHTML='<span class="hint">지금은 검색이 안 돼요. 잠시 뒤 다시 해 보세요.</span>'}};
 $('cQ').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('cGo').click()}});
 $('cRes').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const r=$('cRes')._R[+b.dataset.i];NW.custom=r;
@@ -916,7 +935,7 @@ $('addBtn').onclick=()=>{found=null;$('addForm').reset();$('fRes').innerHTML='';
   $('fRateL').firstChild.textContent=`${RS()} 평점`;$('fOk').textContent='추가하고 위치 찍기';
   try{$('dlg').showModal()}catch(e){$('dlg').setAttribute('open','')}};
 $('fFind').onclick=async()=>{const q=$('fName').value.trim();if(!q){$('fName').focus();return}$('fFindMsg').textContent='찾는 중…';
-  try{const f=T.frame,pad=.3;let R=await geo(q,[f[0]-pad,f[1]+pad,f[3]+pad,f[2]-pad]);if(!R.length)R=await geo(`${q} ${T.dest.split(' ')[0]}`);
+  try{const f=T.frame,pad=.3;let R=await geoSmart(q,[f[0]-pad,f[1]+pad,f[3]+pad,f[2]-pad]);if(!R.length)R=await geo(`${q} ${T.dest.split(' ')[0]}`);
     $('fRes')._R=R;$('fRes').innerHTML=R.map((r,i)=>`<button type="button" data-i="${i}">${esc(r.name)}<small>${esc(r.full)}</small></button>`).join('');
     $('fFindMsg').textContent=R.length?'맞는 곳을 눌러 고르세요':'못 찾았어요. 추가 후 지도에서 직접 찍어요'}
   catch(e){$('fFindMsg').textContent='지금은 검색이 안 돼요. 지도에서 직접 찍어요'}};
