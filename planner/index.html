@@ -9,6 +9,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="가족여행">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700&display=swap">
@@ -232,7 +235,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
     <div class="home-in">
       <h1>우리 가족 여행 플래너</h1>
       <p class="meta">인원은 여행마다 정해요 · 국내는 네이버 평점과 네이버 지도, 해외는 구글 평점과 구글 지도 · 이 휴대폰에 자동 저장</p>
-      <div class="seg" role="group" aria-label="여행 구분" id="seg"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;justify-content:space-between"><div class="seg" role="group" aria-label="여행 구분" id="seg"></div><button class="btn sm" id="installBtn">📲 홈 화면에 추가</button></div>
     </div>
   </header>
   <main class="trips" id="trips"></main>
@@ -390,6 +393,12 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
   <div class="acts"><button class="btn pri" value="ok">저장</button><button class="btn" value="cancel" formnovalidate>닫기</button><button class="btn" type="button" id="sDel" style="margin-left:auto;color:#c8344f">여행 삭제</button></div>
 </form></dialog>
 
+<dialog id="iDlg"><div class="dlg">
+  <h2>홈 화면에 앱 아이콘 추가</h2>
+  <div style="display:flex;gap:14px;align-items:center"><img src="icon-192.png" alt="" width="64" height="64" style="border-radius:16px;flex:none"><p class="hint">추가하면 휴대폰 홈 화면에 ‘가족여행’ 아이콘이 생기고, 누르면 주소창 없이 앱처럼 열려요.</p></div>
+  <div id="iSteps" style="font-size:15px;line-height:1.7"></div>
+  <div class="acts"><button class="btn pri" id="iClose">확인</button></div>
+</div></dialog>
 <dialog id="rDlg"><form class="dlg" method="dialog" id="rForm">
   <h2>처음으로 초기화</h2>
   <p class="hint">이 휴대폰에 저장된 내 여행을 모두 지우고 제주 동쪽·칭다오 샘플 2개만 남겨요. 지우기 전에 남길 여행은 ‘링크 공유’로 링크를 받아 두세요.</p>
@@ -1332,9 +1341,25 @@ $('kCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('kmlText'
 $('kClose').onclick=()=>$('kdlg').close();
 
 /* ---- 새 버전 확인: 휴대폰 브라우저에 옛 화면이 남아 있으면 새로 불러오기 ---- */
-const APP_VER='202612081352';
+const APP_VER='202612081424';
 (async()=>{try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();
   if(j.v&&j.v!==APP_VER){const k='ver-reload-'+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+j.v+location.hash)}}catch(e){}})();
+/* ---- 홈 화면에 추가 ---- */
+let deferredInstall=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e});
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(standalone())$('installBtn').hidden=true;
+$('installBtn').onclick=async()=>{
+  if(deferredInstall){deferredInstall.prompt();try{const r=await deferredInstall.userChoice;if(r.outcome==='accepted')toast('홈 화면에 추가했어요')}catch(e){}deferredInstall=null;return}
+  const ua=navigator.userAgent;const ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const inApp=/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//i.test(ua);
+  let h='';
+  if(inApp)h='<p><b>카카오톡·네이버 앱 안에서 열려 있어요.</b> 오른쪽 아래(또는 위) <b>⋯</b> 메뉴에서 <b>다른 브라우저로 열기</b>를 누른 뒤 아래 방법을 따라 주세요.</p>';
+  if(ios)h+='<ol style="padding-left:20px;margin:6px 0"><li><b>사파리</b>에서 이 페이지를 열어요.</li><li>아래쪽 <b>공유 버튼(□↑)</b>을 눌러요.</li><li><b>홈 화면에 추가</b>를 누르고 <b>추가</b>를 눌러요.</li></ol>';
+  else h+='<ol style="padding-left:20px;margin:6px 0"><li><b>크롬</b>이나 <b>삼성 인터넷</b>에서 이 페이지를 열어요.</li><li>오른쪽 위 <b>⋮</b>(삼성 인터넷은 아래 <b>≡</b>) 메뉴를 눌러요.</li><li><b>홈 화면에 추가</b> 또는 <b>앱 설치</b>를 눌러요.</li></ol>';
+  $('iSteps').innerHTML=h;try{$('iDlg').showModal()}catch(e){$('iDlg').setAttribute('open','')}};
+$('iClose').onclick=()=>$('iDlg').close();
+
 /* ---- 초기화 ---- */
 $('resetBtn').onclick=()=>{try{$('rDlg').showModal()}catch(e){$('rDlg').setAttribute('open','')}};
 $('rForm').addEventListener('submit',e=>{e.preventDefault();const sub=e.submitter&&e.submitter.value;$('rDlg').close();if(sub!=='ok')return;
