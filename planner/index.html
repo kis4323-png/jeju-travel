@@ -380,8 +380,9 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 <dialog id="setDlg"><form class="dlg" id="setForm" method="dialog">
   <h2>여행 정보</h2>
   <label>여행 이름<input id="sTitle" required></label>
-  <div class="row2">
+  <div class="row3" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
     <label>출발일<input id="sDate" type="date"></label>
+    <label>일정<select id="sDays"></select></label>
     <label>현지 이동<select id="sTrans"><option value="car">렌터카</option><option value="taxi">택시</option><option value="transit">대중교통</option></select></label>
   </div>
   <div class="row3" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px"><label>어른<select id="sAd"></select></label><label>아이<select id="sCh"></select></label><label>아이 나이대<select id="sAge"><option value="infant">유아(0~6세)</option><option value="elem" selected>초등학생</option><option value="teen">중고등학생</option></select></label></div>
@@ -389,7 +390,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
     <label>출발 공항<input id="sFrom"></label>
     <label>현지 도착 / 귀국 출발<span style="display:flex;gap:6px"><input id="sArr" type="time"><input id="sDep" type="time"></span></label>
   </div>
-  <p class="hint">일자는 탭 끝의 ‘+ 하루’로 늘리고, 일자 탭에서 ‘이 날 빼기’로 줄여요.</p>
+  <p class="hint">일정을 줄이면 빠지는 날의 장소는 ‘숙소·보관함’으로 옮겨져요. 제목의 ‘○박 ○일’도 같이 바뀌어요.</p>
   <div class="acts"><button class="btn pri" value="ok">저장</button><button class="btn" value="cancel" formnovalidate>닫기</button><button class="btn" type="button" id="sDel" style="margin-left:auto;color:#c8344f">여행 삭제</button></div>
 </form></dialog>
 
@@ -444,6 +445,7 @@ const DESTS={
   {id:'gyeongju',name:'경주',c:[129.23,35.83],span:.25,gate:{name:'신경주역',lat:35.7984,lng:129.1390},trans:'car'},
   {id:'yeosu',name:'여수',c:[127.70,34.75],span:.25,gate:{name:'여수엑스포역',lat:34.7525,lng:127.7466},trans:'car'},
   {id:'jeonju',name:'전주',c:[127.15,35.82],span:.15,gate:{name:'전주역',lat:35.8497,lng:127.1617},trans:'transit'},
+  {id:'ganghwa',name:'강화도',sub:'강화읍·석모도·교동도',alias:'강화 강화도 강화군 ganghwa 석모도 교동도',c:[126.42,37.68],span:.35,gate:{name:'강화대교',lat:37.7290,lng:126.5320},trans:'car'},
   {id:'seoul',name:'서울',c:[126.98,37.55],span:.3,gate:{name:'서울역',lat:37.5547,lng:126.9707},trans:'transit'}
  ],
  intl:[
@@ -653,6 +655,29 @@ const RAW_SEEDS={
 [2,'f','남부시장 야시장',35.8125,127.1460,4.1,70,'금·토 저녁 야시장이에요.','길거리 음식 고르기.','금·토만 열려요.','완산구 풍남문1길',"금·토 18:00~"],
 [3,'f','삼백집 콩나물국밥',35.8190,127.1450,4.3,40,'전주 콩나물국밥 노포예요.','맑은 국밥이라 아이도 잘 먹어요.','아침엔 대기가 있어요.','완산구 전주객사2길',CK],
 [3,'t','덕진공원',35.8460,127.1220,4.3,50,'연꽃 연못과 산책로 공원이에요.','오리 구경.','겨울엔 연꽃이 없어요.','덕진구 권삼득로',"상시 개방"]]},
+'ganghwa':{days:['강화읍·교동도','석모도·남부 해안','강화 동쪽 역사길'],places:[
+[1,'t','고려궁지',37.7502,126.4867,4.3,50,'몽골 침입 때 고려 왕실이 옮겨 왔던 궁터예요. 강화읍 한가운데라 첫 코스로 가볍게 둘러봐요.','외규장각 건물과 큰 은행나무 앞이 사진 명소예요.','남은 건물이 적어 볼거리가 짧고, 언덕길이 조금 있어요.','강화군 강화읍 북문길 42',"09:00–18:00 · 어른 900원"],
+[1,'f','용흥궁식당 (젓국갈비)',37.7468,126.4878,4.3,70,'새우젓으로 간한 맑은 갈비전골, 강화 향토음식 젓국갈비를 먹어요.','맵지 않은 맑은 국물이라 누구나 편하게 먹어요.','평일 14:30–16:30 쉬는 시간이 있고 주말엔 대기가 있어요. 10명이면 미리 전화로 자리를 잡아 두세요.','강화군 강화읍 동문안길21번길 22',"평일 10:30–20:00(브레이크 14:30–16:30) · 주말 10:00–20:00"],
+[1,'c','조양방직',37.7470,126.4806,4.4,70,'1930년대 방직공장을 통째로 고친 대형 카페예요. 옛 기계와 소품이 박물관처럼 가득해요.','공장 안을 구경하는 재미가 있고 자리가 넓어 단체도 앉기 쉬워요.','주말 오후엔 대기가 있고 음료값이 비싼 편이에요(아메리카노 약 7,000원).','강화군 강화읍 향나무길5번길 12',"평일 11:00–20:00 · 주말 11:00–21:00 · 무료 주차"],
+[1,'t','교동 화개정원',37.7720,126.2890,4.4,90,'교동도 화개산 정원과 전망대예요. 모노레일을 타고 올라가 북한 땅과 바다를 내려다봐요.','모노레일과 스카이워크 전망대가 하이라이트예요.','모노레일은 날씨가 나쁘면 멈추고 별도 요금이에요(왕복 12,000원). 교동대교 검문소에서 신분증 확인이 있어요.','강화군 교동면 교동동로471번길 6-60',"평일 08:00–19:00 · 주말 08:00–20:00 · 정원 5,000원"],
+[1,'t','교동 대룡시장',37.7783,126.2760,4.3,60,'1960~70년대 골목 풍경이 그대로 남은 실향민 시장이에요. 꽈배기·쑥개떡·교동짬뽕을 맛봐요.','옛날 과자와 간식을 골라 먹으며 골목 구경해요.','가게 대부분이 17시쯤 문을 닫아요. 주말엔 골목이 붐벼요.','강화군 교동면 대룡리 462-1',"09:00–18:00 (가게별 다름)"],
+[1,'f','강화풍물시장 밴댕이 골목',37.7411,126.4885,4.2,80,'시장 2층 식당가에서 강화 명물 밴댕이회·밴댕이무침과 회덮밥을 먹어요.','회가 어려운 사람은 밴댕이구이나 덮밥을 고르면 돼요.','가게마다 맛과 가격 차이가 있어요. 저녁엔 일찍 닫는 집이 있으니 18시 전에 가세요.','강화군 강화읍 중앙로 17-9',"대략 09:00–19:00 · 휴무일 "+CK],
+[2,'t','석모도 보문사',37.6905,126.3578,4.5,90,'바다를 내려다보는 절벽 위 마애석불(눈썹바위)로 유명한 절이에요. 석모대교로 차로 바로 건너가요.','계단 끝 눈썹바위에서 보는 서해 풍경이 좋아요.','눈썹바위까지 계단 약 400개라 왕복 40분 정도 걸려요.','강화군 삼산면 삼산남로828번길 44',"09:00–18:00 · 어른 2,000원"],
+[2,'t','석모도 미네랄온천',37.6830,126.3150,4.2,90,'바다를 보며 들어가는 노천 온천이에요. 짠맛 나는 미네랄 온천수가 특징이에요.','바다 보면서 하는 족욕·노천탕이 피로를 풀어 줘요.','주말엔 입장 대기가 길고, 수건·세면도구는 챙겨야 해요. 시간이 없으면 빼도 돼요.','강화군 삼산면 삼산남로 865-17',"대략 07:00–21:00 · 둘째·넷째 화요일 휴무 · "+CK],
+[2,'f','전등사 남문 식당가',37.6262,126.4880,4.1,60,'전등사 남문 주차장 앞 식당들에서 산채비빔밥·도토리묵·젓국갈비로 점심을 먹어요.','남문에서 1분 거리라 식사 뒤 바로 절로 올라가요.','관광지 가격이고, 주말 점심엔 단체 손님이 많아요.','강화군 길상면 전등사로 일대',CK],
+[2,'t','전등사',37.6290,126.4885,4.6,60,'우리나라에서 가장 오래된 절 중 하나로, 삼랑성 성곽 안 숲길이 아름다워요.','대웅전 처마의 나부상 찾기와 성곽길 산책이 재미있어요.','남문 주차장에서 10분쯤 오르막을 걸어요. 주차 소형 2,000원.','강화군 길상면 전등사로 37-41',"하절기 08:00–18:30 · 동절기 08:30–18:00 · 입장 무료"],
+[2,'t','강화 씨사이드 루지',37.6157,126.4502,4.4,80,'언덕 위에서 바다를 보며 내려오는 루지예요. 어른끼리 타도 재미있어요.','여러 명이 같이 경주하듯 내려오는 게 하이라이트예요.','주말엔 리프트 대기가 길어요. 비 오면 운행이 멈출 수 있어요.','강화군 길상면 장흥로 217',"대략 10:00–18:00 · 2~3회권 판매 · "+CK],
+[2,'c','마호가니 강화점',37.5935,126.4700,4.3,60,'남쪽 해안의 넓은 대형 카페예요. 정원과 바다 전망이 있어요.','넓은 좌석과 큰 주차장이라 10명이 한 번에 앉기 좋아요.','봄~가을 꽃밭 시기 외엔 정원이 심심하다는 후기가 있어요.','강화군 화도면 해안남로1844번길 19',"10:00–20:00 · 무료 주차"],
+[2,'t','동막해변',37.5920,126.4600,4.2,40,'세계 5대 갯벌로 꼽히는 강화 남단 갯벌 해변이에요. 해 질 녘 노을이 좋아요.','물 빠지면 갯벌을 걸으며 게와 조개를 찾아봐요.','물때에 따라 풍경이 크게 달라요. 갯벌용 신발을 챙기세요.','강화군 화도면 해안남로 1481',"상시 개방 · 물때 확인"],
+[3,'t','광성보',37.6727,126.5163,4.4,50,'강화 해협을 지키던 요새예요. 바다 위로 튀어나온 용두돈대 산책로가 멋져요.','소나무 숲길과 돈대 위 바다 전망이 좋아요.','바닷바람이 세고 볼거리는 짧은 편이에요.','강화군 불은면 해안동로466번길 27',"09:00–18:00 · 어른 1,100원"],
+[3,'t','초지진',37.6302,126.5167,4.1,30,'신미양요 때 포탄 자국이 남은 소나무와 성벽이 있는 진지예요.','진짜 포탄 자국 찾기가 재미있어요.','규모가 작아 20~30분이면 다 봐요.','강화군 길상면 해안동로 58',"09:00–18:00 · 어른 700원"],
+[3,'f','더리미 장어마을',37.7195,126.5330,4.2,80,'강화대교 근처 장어구이 식당이 모인 마을이에요. 집에 가기 전 든든하게 먹어요.','바닷가 창가 자리에서 갯벌을 보며 먹어요.','가격이 높은 편이고 가게마다 차이가 있어요.','강화군 선원면 더리미 일대',CK],
+[-1,'t','강화평화전망대',37.7700,126.4135,4.4,60,'한강 건너 북한 개성 땅이 맨눈으로 보이는 전망대예요.','망원경으로 북한 마을과 들판을 보는 경험이 특별해요.','민통선 안이라 신분증이 필요하고 관람 시간이 정해져 있어요.','강화군 양사면 전망대로 797',"대략 09:00–18:00 · 유료 · "+CK],
+[-1,'t','강화 고인돌',37.7740,126.4420,4.2,30,'세계문화유산인 우리나라 대표 탁자식 고인돌이에요.','엄청 큰 돌을 어떻게 올렸을지 이야기 나누기 좋아요.','고인돌 하나라 볼거리는 짧아요.','강화군 하점면 부근리 317',"상시 개방"],
+[-1,'t','마니산',37.6150,126.4410,4.5,180,'단군이 하늘에 제사 지냈다는 참성단이 있는 산이에요.','정상 바다 전망이 시원해요.','계단길이 길어 왕복 3시간쯤 걸려요.','강화군 화도면 마니산로 675',"일출~일몰 · 어른 2,000원"],
+[-1,'f','왕자정 묵밥',37.7518,126.4838,4.2,50,'고려궁지 뒤편 묵밥·콩비지 집이에요.','순하고 담백한 한 끼예요.','점심시간에 붐비고 좌석이 넉넉하지 않아요.','강화군 강화읍 북문길 일대',CK],
+[-1,'c','토크라피',37.5895,126.4535,4.3,60,'동막해변 끝자락 골목의 오션뷰 카페예요.','바다를 보며 쉬기 좋아요.','골목이 좁아 큰 차는 주차가 불편해요.','강화군 화도면 동막해변 부근',CK]
+]},
 'seoul':{days:['종로','잠실','용산·남산'],places:[
 [1,'t','경복궁',37.5796,126.9770,4.6,90,'조선의 정궁이에요. 수문장 교대식이 있어요.','교대식 구경.','화요일 휴궁.','종로구 사직로 161',"09:00–18:00 · 유료"],
 [1,'t','국립민속박물관',37.5815,126.9790,4.5,60,'어린이박물관이 있는 무료 박물관이에요.','체험 전시.','어린이박물관은 예약 확인.','종로구 삼청로 37',"09:00–18:00 · 무료"],
@@ -887,6 +912,7 @@ $('dests').addEventListener('click',e=>{const b=e.target.closest('[data-dest]');
   if(b.dataset.dest==='custom'){NW.dest={id:'custom'};NW.custom=null;paintNew();$('cQ').focus();return}
   NW.dest=DESTS[NW.kind].find(d=>d.id===b.dataset.dest);paintNew();
   $('nTitle').value=`${NW.dest.name} ${nightsLabel(+$('nDays').value)}`;$('nTrans').value=NW.dest.trans;});
+$('nTitle').addEventListener('input',()=>{const m=$('nTitle').value.match(/(\d+)\s*박\s*(\d+)\s*일/);if(m&&+m[2]>=1&&+m[2]<=10&&+m[2]!==+$('nDays').value)$('nDays').value=m[2]});
 $('nDays').addEventListener('change',()=>{const nm=NW.dest&&(NW.dest.id==='custom'?NW.custom&&NW.custom.name:NW.dest.name);if(nm)$('nTitle').value=`${nm} ${nightsLabel(+$('nDays').value)}`});
 const ALIAS={'연태':'烟台','엔타이':'烟台','앤타이':'烟台','위해':'威海','청도':'青岛','대련':'大连','다롄':'大连','상해':'上海','북경':'北京','천진':'天津','톈진':'天津','장가계':'张家界','장자제':'张家界','서안':'西安','시안':'西安','성도':'成都','청두':'成都','중경':'重庆','충칭':'重庆','항주':'杭州','항저우':'杭州','소주':'苏州','쑤저우':'苏州','계림':'桂林','구이린':'桂林','곤명':'昆明','쿤밍':'昆明','하문':'厦门','샤먼':'厦门','하얼빈':'哈尔滨','심양':'沈阳','선양':'沈阳','연길':'延吉','옌지':'延吉','광주':'广州','광저우':'广州','심천':'深圳','선전':'深圳','황산':'黄山','삼아':'三亚','싼야':'三亚','하이난':'海南','해남':'海南','남경':'南京','난징':'南京','무한':'武汉','우한':'武汉','석가장':'石家庄','제남':'济南','지난':'济南','대북':'台北','고웅':'高雄','가오슝':'高雄','대중':'台中','타이중':'台中','동경':'東京','대판':'大阪','복강':'福岡','경도':'京都','명고옥':'名古屋','찰황':'札幌'};
 const norm=q=>q.replace(/\s+/g,'').replace(/(시|성)$/,'');
@@ -948,7 +974,7 @@ function plan(d){
   return{rows:out,endT:t,tot,end};
 }
 function presetFor(t){const all=[...DESTS.dom,...DESTS.intl];let d=all.find(x=>x.id===t.destId);if(d)return d;
-  const n=String(t.dest||'').replace(/\s+/g,'').replace(/(시|성|구)$/,'').toLowerCase();if(!n)return null;
+  const n=String(t.dest||'').split(/[,(]/)[0].replace(/\s+/g,'').replace(/(시|성|구|군)$/,'').toLowerCase();if(!n)return null;
   return all.find(x=>(x.name+' '+(x.sub||'')+' '+(x.alias||'')).toLowerCase().split(/\s+/).some(w=>w&&w.replace(/(시|성)$/,'')===n))||null}
 function seedFor(t){const d=presetFor(t);return d&&PRESET_SEED[d.id]?{d,P:PRESET_SEED[d.id]}:null}
 function applySeed(t,keep){
@@ -973,8 +999,8 @@ $('backBtn').onclick=()=>{if(history.state&&history.state.id)history.back();else
 window.addEventListener('popstate',()=>{const id=location.hash.slice(1);if(id&&DB.trips.some(t=>t.id===id))openTrip(id);else if(T)closeTrip()});
 
 /* ---- 되돌리기 ---- */
-function snap(){undoStack.push(JSON.stringify({places:T.places,nDays:T.nDays,days:T.days}));if(undoStack.length>30)undoStack.shift();$('undoBtn').setAttribute('aria-disabled','false')}
-function doUndo(){const s=undoStack.pop();if(!s)return;const o=JSON.parse(s);T.places=o.places;T.nDays=o.nDays;T.days=o.days;if(T.day>T.nDays)T.day=T.nDays;save();render();$('toast').style.display='none';if(!undoStack.length)$('undoBtn').setAttribute('aria-disabled','true')}
+function snap(){undoStack.push(JSON.stringify({places:T.places,nDays:T.nDays,days:T.days,title:T.title}));if(undoStack.length>30)undoStack.shift();$('undoBtn').setAttribute('aria-disabled','false')}
+function doUndo(){const s=undoStack.pop();if(!s)return;const o=JSON.parse(s);T.places=o.places;T.nDays=o.nDays;T.days=o.days;if(o.title)T.title=o.title;if(T.day>T.nDays)T.day=T.nDays;save();render();$('toast').style.display='none';if(!undoStack.length)$('undoBtn').setAttribute('aria-disabled','true')}
 $('undoBtn').onclick=doUndo;$('tUndo').onclick=doUndo;
 let tt;function toast(m,u){$('tMsg').textContent=m;$('tUndo').style.display=u?'':'none';$('toast').style.display='flex';clearTimeout(tt);tt=setTimeout(()=>$('toast').style.display='none',5000)}
 
@@ -1237,12 +1263,12 @@ function render(){
 }
 function focusCard(id,scroll){sel=id;document.querySelectorAll('.card[data-id]').forEach(c=>c.classList.toggle('on',c.dataset.id===id));drawPins();if(scroll){const el=$('c-'+id);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'})}}
 $('tabs').addEventListener('click',e=>{
-  if(e.target.closest('[data-act=addday]')){snap();T.nDays++;T.days[T.nDays]={sub:'',start:'09:00'};T.day=T.nDays;save();render();fit();toast(`${T.nDays}일차를 추가했어요`,true);return}
+  if(e.target.closest('[data-act=addday]')){snap();T.nDays++;T.days[T.nDays]={sub:'',start:'09:00'};T.title=retitle(T.title,T.nDays);T.day=T.nDays;save();render();fit();toast(`${T.nDays}일차를 추가했어요`,true);return}
   const b=e.target.closest('[data-day]');if(!b)return;const was=T.day;T.day=+b.dataset.day;save();render();if(T.day!==-1){if(was===-1){sizeMap()}fit()}});
 function removeDay(){
   const d=T.day;if(T.nDays<=1)return;snap();
   T.places.forEach(p=>{if(p.day===d)p.day=0;else if(p.day>d)p.day--});
-  for(let i=d;i<T.nDays;i++)T.days[i]=T.days[i+1];delete T.days[T.nDays];T.nDays--;T.day=Math.min(d,T.nDays);
+  for(let i=d;i<T.nDays;i++)T.days[i]=T.days[i+1];delete T.days[T.nDays];T.nDays--;T.title=retitle(T.title,T.nDays);T.day=Math.min(d,T.nDays);
   save();render();fit();toast(`${d}일차를 뺐어요. 그날 장소는 보관함으로 옮겼어요`,true);
 }
 document.addEventListener('click',e=>{
@@ -1311,10 +1337,19 @@ function placePicked(lat,lng){snap();picking.lat=lat;picking.lng=lng;T.places.pu
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&picking){picking=null;fig.classList.remove('pick')}});
 
 /* ---- 여행 정보 ---- */
-$('setBtn').onclick=()=>{fillParty('s',T.party);$('sTitle').value=T.title;$('sDate').value=T.date||'';$('sTrans').value=T.transport;$('sFlight').hidden=isDom();
+const NB=/(\d+\s*박\s*\d+\s*일|당일(치기)?)/;
+function retitle(title,n){return NB.test(title)?title.replace(NB,nightsLabel(n)):title}
+function setDays(t,n){
+  if(n<t.nDays){t.places.forEach(p=>{if(p.day>n)p.day=0});for(let d=n+1;d<=t.nDays;d++)delete t.days[d]}
+  else for(let d=t.nDays+1;d<=n;d++)t.days[d]={sub:'',start:'09:00'};
+  t.nDays=n;if(t.day>n)t.day=n;
+}
+$('sDays').addEventListener('change',()=>{$('sTitle').value=retitle($('sTitle').value,+$('sDays').value)});
+$('setBtn').onclick=()=>{fillParty('s',T.party);$('sDays').innerHTML=Array.from({length:Math.max(10,T.nDays)},(_,i)=>`<option value="${i+1}" ${i+1===T.nDays?'selected':''}>${nightsLabel(i+1)}</option>`).join('');$('sTitle').value=T.title;$('sDate').value=T.date||'';$('sTrans').value=T.transport;$('sFlight').hidden=isDom();
   if(T.flight){$('sFrom').value=T.flight.from;$('sArr').value=T.flight.arr;$('sDep').value=T.flight.dep}
   try{$('setDlg').showModal()}catch(e){$('setDlg').setAttribute('open','')}};
 $('setForm').addEventListener('submit',e=>{e.preventDefault();const sub=e.submitter&&e.submitter.value;if(sub==='cancel'){$('setDlg').close();return}
+  const nd=+$('sDays').value||T.nDays;if(nd!==T.nDays){snap();setDays(T,nd)}
   T.title=$('sTitle').value.trim()||T.title;T.party=readParty('s');T.date=$('sDate').value;T.transport=$('sTrans').value;
   if(!isDom()){const old=T.flight?T.flight.arr:null;T.flight={from:$('sFrom').value.trim()||'인천',arr:$('sArr').value||'09:00',dep:$('sDep').value||'19:00'};if(old!==T.flight.arr)T.days[1].start=hm(toM(T.flight.arr)+60)}
   save();$('setDlg').close();render();toast('여행 정보를 저장하고 시간을 다시 계산했어요')});
@@ -1341,7 +1376,7 @@ $('kCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('kmlText'
 $('kClose').onclick=()=>$('kdlg').close();
 
 /* ---- 새 버전 확인: 휴대폰 브라우저에 옛 화면이 남아 있으면 새로 불러오기 ---- */
-const APP_VER='202612081424';
+const APP_VER='202612100028';
 (async()=>{try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();
   if(j.v&&j.v!==APP_VER){const k='ver-reload-'+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+j.v+location.hash)}}catch(e){}})();
 /* ---- 홈 화면에 추가 ---- */
