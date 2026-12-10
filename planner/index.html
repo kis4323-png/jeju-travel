@@ -981,13 +981,15 @@ function applySeed(t,keep){
   const S0=seedFor(t);if(!S0)return false;const P=S0.P;
   if(!t.gate&&S0.d.gate)t.gate=S0.d.gate;if(!t.cc&&S0.d.cc)t.cc=S0.d.cc;
   const n=t.nDays;const used=new Set(t.places.map(p=>p.id));
-  P.places.forEach(p=>{if(used.has(p.id)||p.day<0)return;const q={...p};if(q.day>n)q.day=0;t.places.push(q)});
+  P.places.forEach(p=>{if(used.has(p.id)||p.day<0||p.day>n)return;t.places.push({...p})});
   Object.entries(P.days).forEach(([d,sub])=>{d=+d;if(d<=n&&t.days[d]&&!t.days[d].sub)t.days[d].sub=sub});
   if(!t.stayNote)t.stayNote=P.stayNote;if(!t.sources)t.sources=P.sources;return true;
 }
 function openTrip(id){
   T=DB.trips.find(t=>t.id===id);if(!T){renderHome();return}
-  DB.cur=id;save();undoStack=[];sel=null;picking=null;
+  DB.cur=id;undoStack=[];sel=null;picking=null;
+  {const td=titleDays(T.title);if(td&&td!==T.nDays)setDays(T,td)}
+  save();
   for(let d=1;d<=T.nDays;d++)if(!T.days[d])T.days[d]={sub:'',start:'09:00'};
   document.body.classList.toggle('intl',T.kind==='intl');
   $('home').hidden=true;$('planner').hidden=false;window.scrollTo(0,0);
@@ -1337,13 +1339,14 @@ function placePicked(lat,lng){snap();picking.lat=lat;picking.lng=lng;T.places.pu
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&picking){picking=null;fig.classList.remove('pick')}});
 
 /* ---- 여행 정보 ---- */
-const NB=/(\d+\s*박\s*\d+\s*일|당일(치기)?)/;
-function retitle(title,n){return NB.test(title)?title.replace(NB,nightsLabel(n)):title}
+function retitle(title,n){const NB=/(\d+\s*박\s*\d+\s*일|당일(치기)?)/;return NB.test(title)?title.replace(NB,nightsLabel(n)):title}
+function titleDays(title){const m=String(title||'').match(/(\d+)\s*박\s*(\d+)\s*일/);if(m){const d=+m[2];return d>=1&&d<=10?d:0}return /당일/.test(title||'')?1:0}
 function setDays(t,n){
-  if(n<t.nDays){t.places.forEach(p=>{if(p.day>n)p.day=0});for(let d=n+1;d<=t.nDays;d++)delete t.days[d]}
+  if(n<t.nDays){const SD=seedFor(t),sid=new Set(SD?SD.P.places.map(q=>q.id):[]);t.places=t.places.filter(p=>!(p.day>n&&sid.has(p.id)));t.places.forEach(p=>{if(p.day>n)p.day=0});for(let d=n+1;d<=t.nDays;d++)delete t.days[d]}
   else for(let d=t.nDays+1;d<=n;d++)t.days[d]={sub:'',start:'09:00'};
   t.nDays=n;if(t.day>n)t.day=n;
 }
+$('sTitle').addEventListener('input',()=>{const d=titleDays($('sTitle').value);if(d&&$('sDays').querySelector(`option[value="${d}"]`))$('sDays').value=d});
 $('sDays').addEventListener('change',()=>{$('sTitle').value=retitle($('sTitle').value,+$('sDays').value)});
 $('setBtn').onclick=()=>{fillParty('s',T.party);$('sDays').innerHTML=Array.from({length:Math.max(10,T.nDays)},(_,i)=>`<option value="${i+1}" ${i+1===T.nDays?'selected':''}>${nightsLabel(i+1)}</option>`).join('');$('sTitle').value=T.title;$('sDate').value=T.date||'';$('sTrans').value=T.transport;$('sFlight').hidden=isDom();
   if(T.flight){$('sFrom').value=T.flight.from;$('sArr').value=T.flight.arr;$('sDep').value=T.flight.dep}
@@ -1376,7 +1379,7 @@ $('kCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('kmlText'
 $('kClose').onclick=()=>$('kdlg').close();
 
 /* ---- 새 버전 확인: 휴대폰 브라우저에 옛 화면이 남아 있으면 새로 불러오기 ---- */
-const APP_VER='202612100028';
+const APP_VER='202612100033';
 (async()=>{try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();
   if(j.v&&j.v!==APP_VER){const k='ver-reload-'+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+j.v+location.hash)}}catch(e){}})();
 /* ---- 홈 화면에 추가 ---- */
