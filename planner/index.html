@@ -1380,7 +1380,7 @@ $('kCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('kmlText'
 $('kClose').onclick=()=>$('kdlg').close();
 
 /* ---- 새 버전 확인: 휴대폰 브라우저에 옛 화면이 남아 있으면 새로 불러오기 ---- */
-const APP_VER='202612140837';
+const APP_VER='202612140839';
 (async()=>{try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();
   if(j.v&&j.v!==APP_VER){const k='ver-reload-'+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+j.v+location.hash)}}catch(e){}})();
 /* ---- 홈 화면에 추가 ---- */
@@ -1439,6 +1439,7 @@ async function importShared(code){
 /* ---- 시작 ---- */
 const h0=location.hash.slice(1);
 if(h0.startsWith('share=')){history.replaceState(null,'',location.pathname);renderHome();importShared(h0.slice(6))}
+else if(/^trip=[\w-]+$/.test(h0)){const nm=h0.slice(5);history.replaceState(null,'',location.pathname);renderHome();fetch('trips/'+nm+'.json?'+Date.now()).then(r=>r.json()).then(j=>importShared(j.code)).catch(()=>toast('여행 일정을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요'))}
 else if(h0&&DB.trips.some(t=>t.id===h0)){history.replaceState({id:h0},'','#'+h0);openTrip(h0)}else renderHome();
 }
 </script>
