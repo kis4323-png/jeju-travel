@@ -224,6 +224,11 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 .toast button{background:transparent;border:1px solid currentColor;border-radius:8px;padding:4px 10px;color:inherit;font-weight:700}
 @media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.mapbox{position:relative;top:0}.fig{height:56vh;min-height:330px}}
 @media(max-width:600px){.hd h1{font-size:28px}.pc{grid-template-columns:minmax(0,1fr)}#acts{width:100%;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}#acts .btn{min-height:40px;padding:0 4px;font-size:13px;grid-column:span 3}#acts .nv,#acts .gg{grid-column:span 6}body.intl #acts .gg{grid-column:span 12}.dlg .acts .btn{flex:1 1 auto}#acts .add{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:8;min-height:52px;padding:0 20px;border-radius:999px;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.25)}.toast{bottom:calc(84px + env(safe-area-inset-bottom))}.side{padding-bottom:60px}.legend{font-size:12px}.pass{grid-template-columns:minmax(0,1fr)}.pass .ps{border-left:0;border-top:2px dashed var(--line);grid-template-columns:1fr 1fr}.kinds button b{font-size:22px}}
+.mview{display:none}
+@media(max-width:900px){.mview:not([hidden]){display:flex;gap:6px;max-width:1320px;margin:12px auto 0;padding:4px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.mview button{flex:1;min-height:44px;border:0;border-radius:999px;background:transparent;font:inherit;font-weight:800;font-size:16px;color:var(--mute);cursor:pointer}
+.mview button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+body.mv-list .mapbox{display:none}body.mv-map .side{display:none}body.mv-map .fig{height:calc(100vh - 230px);min-height:380px}}
 @media(prefers-reduced-motion:reduce){.card,.trip{transition:none}}
 </style>
 </head>
@@ -267,6 +272,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
     </div>
   </div>
   <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="mview" id="mview"><button type="button" data-mv="list" aria-pressed="true">📋 일정표</button><button type="button" data-mv="map" aria-pressed="false">🗺️ 지도</button></div>
 </header>
 
 <main class="wrap" id="planView">
@@ -1044,6 +1050,12 @@ function applyMode(){
   drawTiles();
 }
 $('zmode').onclick=()=>{T.mode=T.mode==='real'?'ill':'real';save();applyMode()};
+const isNarrow=()=>matchMedia('(max-width:900px)').matches;
+function setMV(v){document.body.classList.toggle('mv-list',v==='list');document.body.classList.toggle('mv-map',v==='map');
+  document.querySelectorAll('#mview button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mv===v));
+  if(v==='map'&&T){requestAnimationFrame(()=>{sizeMap();fit()})}}
+$('mview').addEventListener('click',e=>{const b=e.target.closest('[data-mv]');if(b){setMV(b.dataset.mv);window.scrollTo({top:0})}});
+setMV('list');
 function sizeMap(){W=fig.clientWidth||600;H=fig.clientHeight||500;svg.setAttribute('viewBox',`0 0 ${W} ${H}`)}
 const kMax=()=>256*Math.pow(2,18.5)/PJ.S;
 let raf=0;
@@ -1115,7 +1127,7 @@ const up=e=>{if(!ptrs.has(e.pointerId))return;ptrs.delete(e.pointerId);fig.style
   if(pinch){if(ptrs.size<2)pinch=null;drag=null;return}
   if(drag&&drag.moved<6){const p=local(e);
     if(picking){const mx=(p.x-V.x)/V.k,my=(p.y-V.y)/V.k;placePicked(+toLat(my).toFixed(5),+toLng(mx).toFixed(5))}
-    else{const g=drag.target.closest&&drag.target.closest('[data-pin]');if(g)focusCard(g.dataset.pin,true)}}
+    else{const g=drag.target.closest&&drag.target.closest('[data-pin]');if(g){if(isNarrow()&&document.body.classList.contains('mv-map'))setMV('list');focusCard(g.dataset.pin,true)}}}
   drag=null};
 fig.addEventListener('pointerup',up);fig.addEventListener('pointercancel',up);
 $('zin').onclick=()=>zoomAt(1.4,W/2,H/2);$('zout').onclick=()=>zoomAt(1/1.4,W/2,H/2);$('zfit').onclick=fit;
@@ -1260,7 +1272,7 @@ $('prepView').addEventListener('change',e=>{const b=e.target.closest('[data-chk]
    ===================================================================== */
 function render(){
   renderHead();renderTabs();renderNotes();routes();
-  const prep=T.day===-1;$('planView').hidden=prep;$('prepView').hidden=!prep;$('stayBand').hidden=prep;
+  const prep=T.day===-1;$('planView').hidden=prep;$('prepView').hidden=!prep;$('stayBand').hidden=prep;$('mview').hidden=prep;
   if(prep){renderPrep();return}
   renderList();drawRoutes();drawPins();
 }
@@ -1332,7 +1344,7 @@ $('addForm').addEventListener('submit',e=>{e.preventDefault();const sub=e.submit
   $('dlg').close();
   if(found){placePicked(+found.lat.toFixed(5),+found.lng.toFixed(5));return}
   if(T.day===-1){T.day=picking.day||1;render();sizeMap();fit()}
-  fig.classList.add('pick');fig.scrollIntoView({block:'nearest'});});
+  setMV('map');fig.classList.add('pick');fig.scrollIntoView({block:'nearest'});});
 function placePicked(lat,lng){snap();picking.lat=lat;picking.lng=lng;T.places.push(picking);sel=picking.id;if(picking.day)T.day=picking.day;picking=null;fig.classList.remove('pick');save();
   if($('planView').hidden){render();sizeMap()}else render();
   const p=T.places[T.places.length-1];const x=V.x+V.k*X(p.lng),y=V.y+V.k*Y(p.lat);if(x<0||x>W||y<0||y>H)fit();
@@ -1380,7 +1392,7 @@ $('kCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('kmlText'
 $('kClose').onclick=()=>$('kdlg').close();
 
 /* ---- 새 버전 확인: 휴대폰 브라우저에 옛 화면이 남아 있으면 새로 불러오기 ---- */
-const APP_VER='202612140839';
+const APP_VER='202612141137';
 (async()=>{try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();
   if(j.v&&j.v!==APP_VER){const k='ver-reload-'+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+j.v+location.hash)}}catch(e){}})();
 /* ---- 홈 화면에 추가 ---- */
