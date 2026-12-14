@@ -340,7 +340,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
     </div>
     <div class="row3" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px"><label>어른<select id="nAd"></select></label><label>아이<select id="nCh"></select></label><label>아이 나이대<select id="nAge"><option value="infant">유아(0~6세)</option><option value="elem" selected>초등학생</option><option value="teen">중고등학생</option></select></label></div>
     <div class="row2">
-      <label>현지 이동<select id="nTrans"><option value="car">렌터카</option><option value="taxi">택시</option><option value="transit">대중교통</option></select></label>
+      <label>현지 이동<select id="nTrans"><option value="car">렌터카</option><option value="van">전용 차량(패키지)</option><option value="taxi">택시</option><option value="transit">대중교통</option></select></label>
       <label id="nFromL">출발 공항<input id="nFrom" value="인천"></label>
     </div>
     <div class="row2" id="nFlight">
@@ -383,7 +383,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
   <div class="row3" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
     <label>출발일<input id="sDate" type="date"></label>
     <label>일정<select id="sDays"></select></label>
-    <label>현지 이동<select id="sTrans"><option value="car">렌터카</option><option value="taxi">택시</option><option value="transit">대중교통</option></select></label>
+    <label>현지 이동<select id="sTrans"><option value="car">렌터카</option><option value="van">전용 차량(패키지)</option><option value="taxi">택시</option><option value="transit">대중교통</option></select></label>
   </div>
   <div class="row3" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px"><label>어른<select id="sAd"></select></label><label>아이<select id="sCh"></select></label><label>아이 나이대<select id="sAge"><option value="infant">유아(0~6세)</option><option value="elem" selected>초등학생</option><option value="teen">중고등학생</option></select></label></div>
   <div class="row2" id="sFlight">
@@ -478,7 +478,7 @@ const GUIDES={
 const CAT={t:'관광지',f:'맛집',c:'카페',s:'숙소'};
 const DAYC=['#ef6a1c','#0a8ea0','#c8344f','#2e8b3a','#7b4fd0','#b07800','#2457c5','#d2452c','#0b7f4f','#8a3ab9'];
 const DAYC_INTL=['#d2452c','#0b7f4f','#2457c5','#b07800','#be185d','#0a8ea0','#c8344f','#2e8b3a','#ef6a1c','#8a3ab9'];
-const TRANS={car:'렌터카',taxi:'택시',transit:'대중교통'};
+const TRANS={car:'렌터카',van:'전용 차량',taxi:'택시',transit:'대중교통'};
 
 /* ---- 일러스트 지도 바탕 (기존 두 플래너에서 그대로 가져옴) ---- */
 const BASES={
@@ -863,6 +863,7 @@ function partyLabel(t){const P=t.party||{a:2,c:2,age:'elem'};return `어른 ${P.
 function fillParty(pre,P){P=P||{a:2,c:2,age:'elem'};document.getElementById(pre+'Ad').innerHTML=Array.from({length:10},(_,i)=>`<option value="${i+1}" ${P.a===i+1?'selected':''}>${i+1}명</option>`).join('');document.getElementById(pre+'Ch').innerHTML=Array.from({length:9},(_,i)=>`<option value="${i}" ${P.c===i?'selected':''}>${i}명</option>`).join('');document.getElementById(pre+'Age').value=P.age||'elem'}
 const readParty=pre=>({a:+document.getElementById(pre+'Ad').value,c:+document.getElementById(pre+'Ch').value,age:document.getElementById(pre+'Age').value});
 function nightsLabel(n){return n<=1?'당일':`${n-1}박 ${n}일`}
+function tripLen(t){return t.nights!=null&&t.nights<t.nDays?`${t.nights}박 ${t.nDays}일`:nightsLabel(t.nDays)}
 let T=null;          // 지금 열린 여행
 let sel=null,picking=null,undoStack=[];
 
@@ -881,7 +882,7 @@ function renderHome(){
     const when=t.date?`${dayDate(t,1)} 출발 · `:'';
     const extra=t.kind==='intl'&&t.flight?`${esc(t.flight.from||'')} → ${esc(t.dest)} · ${t.flight.arr} 도착 / ${t.flight.dep} 출발`:`${esc(t.gate?t.gate.name+' 기준':'')} · ${TRANS[t.transport]}`;
     return `<button class="trip ${t.kind}" data-open="${esc(t.id)}"><div class="cv">${t.kind==='dom'?ICON_DOM:ICON_INTL}<span class="kd">${t.kind==='dom'?'국내 · 네이버 평점':'해외 · '+esc(c?c.name:'')+' · 구글 평점'}</span><h2>${esc(t.dest)}</h2>${t.sample?'<span class="tag">샘플</span>':''}</div>
-    <div class="perf"></div><div class="bd"><b>${esc(t.title)}</b><span>${when}${nightsLabel(t.nDays)} · ${partyLabel(t)} · 장소 ${stops}곳</span><span>${extra}</span></div></button>`}).join('')+
+    <div class="perf"></div><div class="bd"><b>${esc(t.title)}</b><span>${when}${tripLen(t)} · ${partyLabel(t)} · 장소 ${stops}곳</span><span>${extra}</span></div></button>`}).join('')+
     `<button class="trip new" id="newTrip"><span class="plus">+</span><b>새 여행 만들기</b><span>국내·해외를 고르면 맞는 지도와 평점 기준으로 시작해요</span></button>`;
 }
 $('seg').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;DB.filter=b.dataset.f;save();renderHome()});
@@ -963,8 +964,8 @@ const color=d=>d?(isDom()?DAYC:DAYC_INTL)[(d-1)%10]:'#6b55c8';
 const dayList=d=>T.places.filter(p=>p.day===d);
 const dayNums=()=>Array.from({length:T.nDays},(_,i)=>i+1);
 const km=(a,b)=>{const R=6371,r=Math.PI/180,dl=(b.lat-a.lat)*r,dn=(b.lng-a.lng)*r;const h=Math.sin(dl/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))*1.35};
-function mins(k){const t=T.transport;let m=t==='car'?k/42*60:t==='taxi'?(k>30?k/55:k/24)*60:(k<1.2?k/4.5*60:k/18*60+8);return Math.max(5,Math.round(m/5)*5)}
-const modeWord=()=>({car:'차로',taxi:'택시로',transit:'대중교통으로'})[T.transport];
+function mins(k){const t=T.transport;let m=t==='car'||t==='van'?k/42*60:t==='taxi'?(k>30?k/55:k/24)*60:(k<1.2?k/4.5*60:k/18*60+8);return Math.max(5,Math.round(m/5)*5)}
+const modeWord=()=>({car:'차로',van:'전용 차량으로',taxi:'택시로',transit:'대중교통으로'})[T.transport];
 function dayFrom(d){if(d!==1||!T.gate)return null;return{name:T.flight?`${T.gate.name} (${T.flight.arr} 도착 · 입국 후)`:T.gate.name,lat:T.gate.lat,lng:T.gate.lng}}
 function dayTo(d){if(d!==T.nDays||!T.gate)return null;return{name:T.flight?`${T.gate.name} (${T.flight.dep} 출발)`:T.gate.name,lat:T.gate.lat,lng:T.gate.lng}}
 function plan(d){
@@ -988,7 +989,7 @@ function applySeed(t,keep){
 function openTrip(id){
   T=DB.trips.find(t=>t.id===id);if(!T){renderHome();return}
   DB.cur=id;undoStack=[];sel=null;picking=null;
-  {const td=titleDays(T.title);if(td&&td!==T.nDays)setDays(T,td)}
+  {const td=titleDays(T.title);if(td&&td!==T.nDays)setDays(T,td);const m=String(T.title).match(/(\d+)\s*박\s*(\d+)\s*일/);if(m&&+m[2]===T.nDays&&+m[1]<T.nDays-1)T.nights=+m[1]}
   save();
   for(let d=1;d<=T.nDays;d++)if(!T.days[d])T.days[d]={sub:'',start:'09:00'};
   document.body.classList.toggle('intl',T.kind==='intl');
@@ -1139,7 +1140,7 @@ function card(p,arr,i){
   <p class="hrs">${p.stay?`머무름 ${p.stay}분 · `:''}${esc(p.hrs)}</p>
   ${p.src?`<p class="hrs" style="margin-top:-2px">출처: ${esc(p.src)}</p>`:''}
   ${p.desc?`<p class="desc">${esc(p.desc)}</p>`:''}
-  ${(p.kid||p.con)?`<div class="pc"><div class="pro"><b>아이랑 좋은 점</b>${esc(p.kid||'–')}</div><div class="con"><b>최근 후기 단점</b>${esc(p.con||'–')}</div></div>`:''}
+  ${(p.kid||p.con)?`<div class="pc"><div class="pro"><b>${T.party&&T.party.c===0?'좋은 점':'아이랑 좋은 점'}</b>${esc(p.kid||'–')}</div><div class="con"><b>최근 후기 단점</b>${esc(p.con||'–')}</div></div>`:''}
   <div class="cf"><span class="ad">${esc(p.addr||'')}</span><select data-act="move" aria-label="일자 이동">${opts}</select>${mapLink(p)}</div>
   </article>`;
 }
@@ -1149,7 +1150,7 @@ function renderList(){
   days.forEach(d=>{
     const P=plan(d);stops+=P.rows.length;tot+=P.tot;lastEnd=P.endT;
     if(T.day<=0)h+=`<h2 class="dayh" style="--c:${color(d)}">${d}일차${T.days[d].sub?' · '+esc(T.days[d].sub):''}${T.date?` <small style="font-size:15px;color:var(--mute)">${dayDate(T,d)}</small>`:''}</h2>`;
-    if(!P.rows.length){const SD=seedFor(T);const can=SD&&!T.places.some(p=>SD.P.places.some(q=>q.id===p.id));h+=`<div class="empty">이 날은 아직 장소가 없어요. ‘+ 장소 추가’로 넣거나 다른 날 카드의 일자 선택으로 옮겨 오세요.${can?`<br><button class="btn add" data-seed="1" style="margin-top:12px">${esc(T.dest)} 추천 일정 넣기</button>`:T.places.length?'':`<br><span style="font-size:13px">이 여행지는 아직 추천 일정이 준비되지 않았어요.</span>`}</div>`;return}
+    if(!P.rows.length){const SD=seedFor(T);const can=SD&&!T.places.some(p=>p.day>0||SD.P.places.some(q=>q.id===p.id));h+=`<div class="empty">이 날은 아직 장소가 없어요. ‘+ 장소 추가’로 넣거나 다른 날 카드의 일자 선택으로 옮겨 오세요.${can?`<br><button class="btn add" data-seed="1" style="margin-top:12px">${esc(T.dest)} 추천 일정 넣기</button>`:T.places.length?'':`<br><span style="font-size:13px">이 여행지는 아직 추천 일정이 준비되지 않았어요.</span>`}</div>`;return}
     const f=dayFrom(d);if(f&&T.day>0)h+=`<div class="leg">${esc(f.name)}에서 ${hm(toM(T.days[d].start))} 출발</div>`;
     P.rows.forEach((r,i)=>{h+=legHtml(r.leg)+card(r.p,r.arr,i)});
     if(P.end)h+=`<div class="leg">${esc(dayTo(d).name.replace(/ \(.*\)$/,''))}까지 ${modeWord()} 약 ${P.end.m}분 · ${hm(P.endT)} 도착 예정</div>`;
@@ -1180,7 +1181,7 @@ function renderHead(){
   const c=T.cc&&COUNTRY[T.cc];
   $('tTitle').textContent=T.title;
   $('tKind').textContent=isDom()?'국내':'해외'+(c?' · '+c.name:'');
-  const bits=[T.date?`${dayDate(T,1)} 출발`:'',nightsLabel(T.nDays),partyLabel(T),TRANS[T.transport]+' 이동',T.flight?`${T.flight.from} 출발 · 현지 ${T.flight.arr} 도착 → 귀국 ${T.flight.dep} 출발`:'',`${RS()} 평점 기준`].filter(Boolean);
+  const bits=[T.date?`${dayDate(T,1)} 출발`:'',tripLen(T),partyLabel(T),TRANS[T.transport]+' 이동',T.flight?`${T.flight.from} 출발 · 현지 ${T.flight.arr} 도착 → 귀국 ${T.flight.dep} 출발`:'',`${RS()} 평점 기준`].filter(Boolean);
   $('tMeta').textContent=bits.join(' · ');
   $('nvRoute').hidden=!isDom();
   document.title=T.title+' · 가족 여행 플래너';
@@ -1224,7 +1225,7 @@ function renderPrep(){
   const c=T.cc&&COUNTRY[T.cc];let h='';
   if(!isDom()){
     const F=T.flight||{from:'인천',arr:'09:00',dep:'19:00'};
-    h+=`<section class="pass" style="grid-column:1/-1"><div class="pm"><div class="pt"><span>BOARDING PASS</span><span>${esc(nightsLabel(T.nDays))}${T.date?' · '+dayDate(T,1):''}</span></div>
+    h+=`<section class="pass" style="grid-column:1/-1"><div class="pm"><div class="pt"><span>BOARDING PASS</span><span>${esc(tripLen(T))}${T.date?' · '+dayDate(T,1):''}</span></div>
       <div class="rt"><div><b>${esc(F.from)}</b><span>출발</span></div><i></i><div style="text-align:right"><b>${esc(T.dest)}</b><span>${esc(T.gate?T.gate.name:'')}</span></div></div></div>
       <div class="ps"><label>1일차 현지 도착<input type="time" id="pArr" value="${F.arr}"></label><label>${T.nDays}일차 귀국편 출발<input type="time" id="pDep" value="${F.dep}"></label></div></section>`;
     if(c){
@@ -1234,7 +1235,7 @@ function renderPrep(){
       h+=`<section class="card"><h2>필수 앱</h2><p>출발 전에 설치하고 로그인까지 해 두세요.</p><div class="apps">${c.apps.map(a=>`<span><b>${esc(a[0])}</b> · ${esc(a[1])}</span>`).join('')}</div></section>`;
     }else h+=`<section class="card"><h2>입국·비자</h2><p>이 여행지는 국가 정보가 아직 없어요. <a href="https://www.0404.go.kr/" target="_blank" rel="noopener">외교부 해외안전여행</a>에서 입국 조건을 확인하세요.</p></section>`;
   }else{
-    h+=`<section class="card"><h2>이동과 기준점</h2><dl class="kv"><dt>기준점</dt><dd>${esc(T.gate?T.gate.name:'없음 (첫 장소에서 시작)')}</dd><dt>현지 이동</dt><dd>${TRANS[T.transport]}</dd><dt>일정</dt><dd>${nightsLabel(T.nDays)}${T.date?' · '+dayDate(T,1)+' 출발':''}</dd></dl>
+    h+=`<section class="card"><h2>이동과 기준점</h2><dl class="kv"><dt>기준점</dt><dd>${esc(T.gate?T.gate.name:'없음 (첫 장소에서 시작)')}</dd><dt>현지 이동</dt><dd>${TRANS[T.transport]}</dd><dt>일정</dt><dd>${tripLen(T)}${T.date?' · '+dayDate(T,1)+' 출발':''}</dd></dl>
       <p style="margin-top:8px">1일차는 기준점에서 출발하고, 마지막 날은 기준점으로 돌아오는 시간까지 계산해요. 바꾸려면 ‘여행 정보’를 누르세요.</p>
       <p><a href="https://m.search.naver.com/search.naver?query=${encodeURIComponent(T.dest.split(' ')[0]+' 날씨')}" target="_blank" rel="noopener">네이버 날씨 보기 ↗</a></p></section>`;
   }
@@ -1265,12 +1266,12 @@ function render(){
 }
 function focusCard(id,scroll){sel=id;document.querySelectorAll('.card[data-id]').forEach(c=>c.classList.toggle('on',c.dataset.id===id));drawPins();if(scroll){const el=$('c-'+id);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'})}}
 $('tabs').addEventListener('click',e=>{
-  if(e.target.closest('[data-act=addday]')){snap();T.nDays++;T.days[T.nDays]={sub:'',start:'09:00'};T.title=retitle(T.title,T.nDays);T.day=T.nDays;save();render();fit();toast(`${T.nDays}일차를 추가했어요`,true);return}
+  if(e.target.closest('[data-act=addday]')){snap();T.nDays++;delete T.nights;T.days[T.nDays]={sub:'',start:'09:00'};T.title=retitle(T.title,T.nDays);T.day=T.nDays;save();render();fit();toast(`${T.nDays}일차를 추가했어요`,true);return}
   const b=e.target.closest('[data-day]');if(!b)return;const was=T.day;T.day=+b.dataset.day;save();render();if(T.day!==-1){if(was===-1){sizeMap()}fit()}});
 function removeDay(){
   const d=T.day;if(T.nDays<=1)return;snap();
   T.places.forEach(p=>{if(p.day===d)p.day=0;else if(p.day>d)p.day--});
-  for(let i=d;i<T.nDays;i++)T.days[i]=T.days[i+1];delete T.days[T.nDays];T.nDays--;T.title=retitle(T.title,T.nDays);T.day=Math.min(d,T.nDays);
+  for(let i=d;i<T.nDays;i++)T.days[i]=T.days[i+1];delete T.days[T.nDays];T.nDays--;delete T.nights;T.title=retitle(T.title,T.nDays);T.day=Math.min(d,T.nDays);
   save();render();fit();toast(`${d}일차를 뺐어요. 그날 장소는 보관함으로 옮겼어요`,true);
 }
 document.addEventListener('click',e=>{
@@ -1344,7 +1345,7 @@ function titleDays(title){const m=String(title||'').match(/(\d+)\s*박\s*(\d+)\s
 function setDays(t,n){
   if(n<t.nDays){const SD=seedFor(t),sid=new Set(SD?SD.P.places.map(q=>q.id):[]);t.places=t.places.filter(p=>!(p.day>n&&sid.has(p.id)));t.places.forEach(p=>{if(p.day>n)p.day=0});for(let d=n+1;d<=t.nDays;d++)delete t.days[d]}
   else for(let d=t.nDays+1;d<=n;d++)t.days[d]={sub:'',start:'09:00'};
-  t.nDays=n;if(t.day>n)t.day=n;
+  t.nDays=n;delete t.nights;if(t.day>n)t.day=n;
 }
 $('sTitle').addEventListener('input',()=>{const d=titleDays($('sTitle').value);if(d&&$('sDays').querySelector(`option[value="${d}"]`))$('sDays').value=d});
 $('sDays').addEventListener('change',()=>{$('sTitle').value=retitle($('sTitle').value,+$('sDays').value)});
@@ -1379,7 +1380,7 @@ $('kCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('kmlText'
 $('kClose').onclick=()=>$('kdlg').close();
 
 /* ---- 새 버전 확인: 휴대폰 브라우저에 옛 화면이 남아 있으면 새로 불러오기 ---- */
-const APP_VER='202612100033';
+const APP_VER='202612140837';
 (async()=>{try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();
   if(j.v&&j.v!==APP_VER){const k='ver-reload-'+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+j.v+location.hash)}}catch(e){}})();
 /* ---- 홈 화면에 추가 ---- */
@@ -1428,7 +1429,7 @@ async function importShared(code){
   let o;try{o=await unpack(code)}catch(e){toast('공유 링크를 읽지 못했어요. 링크가 잘렸는지 확인해 주세요');return false}
   if(!o||!Array.isArray(o.places)||!o.frame){toast('공유 링크 형식이 맞지 않아요');return false}
   $('shTitle').textContent='공유받은 여행';$('shText').value='';$('shText').hidden=true;
-  $('shHint').textContent=`‘${o.title}’ (${o.kind==='dom'?'국내':'해외'} · ${nightsLabel(o.nDays)} · 장소 ${o.places.filter(p=>p.day>0).length}곳) 일정을 내 여행에 추가할까요?`;
+  $('shHint').textContent=`‘${o.title}’ (${o.kind==='dom'?'국내':'해외'} · ${tripLen(o)} · 장소 ${o.places.filter(p=>p.day>0).length}곳) 일정을 내 여행에 추가할까요?`;
   $('shActs').innerHTML='<button class="btn add" id="shAdd">내 여행에 추가</button><button class="btn" id="shClose">취소</button>';
   $('shAdd').onclick=()=>{const t={...o,id:uid(),day:1,check:{}};delete t.v;DB.trips.unshift(t);save();$('shDlg').close();$('shText').hidden=false;openTrip(t.id);toast('공유받은 여행을 추가했어요')};
   $('shClose').onclick=()=>{$('shDlg').close();$('shText').hidden=false};
