@@ -6,8 +6,10 @@
 window.SITE = {
   sample: true,
   theme: "sea", // sea 바다 · citrus 감귤 · oreum 오름
+  /* 이름 넣는 창에서 바로 골라 볼 수 있는 가상의 여행사 이름 */
+  nameIdeas: ["귤빛여행", "바당길여행사", "오름지기여행", "혼디가게투어"],
   agency: {
-    name: "샘플여행사",
+    name: "제주소셜농부의 여행이야기",
     tel: "",            // 비어 있으면 전화 버튼이 안내 문구만 보여 줍니다
     kakao: "",          // 카카오톡 채널 주소 (https://pf.kakao.com/...)
     ceo: "예시",
@@ -50,7 +52,9 @@ window.SITE = {
   affiliate: {
     on: true,
     owner: "제주소셜농부", // 수수료를 받는 사람. 고지 문구에 그대로 나옵니다.
+    /* own:true 는 내 샘플에서만 보이고, 다른 여행사 이름의 시안에서는 숨깁니다 (여행사 상품과 겹치는 패키지) */
     items: [
+      { brand: "네이버 여행", title: "후쿠오카 온천 2박 3일", note: "패키지 상품", url: "https://naver.me/FmG7Xqmm", own: true },
       { brand: "트립닷컴", title: "항공권과 숙소", note: "일정 앞뒤로 하루 더 머물 때", url: "" },
       { brand: "마이리얼트립", title: "입장권과 체험", note: "자유시간에 할 일을 미리 예약", url: "" },
       { brand: "네이버 쇼핑 커넥트", title: "여행 준비물", note: "캐리어, 어댑터, 보조배터리", url: "" }

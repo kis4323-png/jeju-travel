@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>샘플여행사 | 제주로 오는 길, 제주에서 떠나는 길</title>
+<title>제주소셜농부의 여행이야기 | 제주로 오는 길, 제주에서 떠나는 길</title>
 <meta name="description" content="제주 여행사 홈페이지 제작 샘플입니다. 실제 예약은 받지 않습니다.">
 <style>
 @font-face{font-family:"Jeju Gothic";src:url(fonts/JejuGothic.woff2) format("woff2");font-display:swap}
@@ -139,7 +139,7 @@ input,select{min-height:50px;border:1px solid #7f939c;border-radius:8px;padding:
 .note small{display:block;margin-top:14px;font-size:15px;color:#516670}
 /* 제휴 */
 .dis{margin-top:14px;padding:12px 16px;background:var(--soft);border-radius:8px;max-width:48em}
-.aff{display:grid;grid-template-columns:repeat(3,1fr);margin-top:28px;border-top:2px solid var(--deep)}
+.aff{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:28px;border-top:2px solid var(--deep)}
 .aff a,.aff button{display:block;text-align:left;text-decoration:none;border:0;background:none;padding:24px 24px 24px 0}
 .aff>*+*{border-left:1px solid var(--line)!important;padding-left:24px!important}
 .aff b{display:block;font:400 22px/1.5 var(--d)}
@@ -157,6 +157,8 @@ footer p{margin-top:10px}
 dialog{border:0;border-radius:12px;padding:28px;width:min(460px,calc(100vw - 32px));color:var(--text)}
 dialog::backdrop{background:rgba(10,25,32,.65)}
 dialog form{margin-top:18px}
+.ideas{display:flex;flex-wrap:wrap;gap:8px}
+.ideas button{min-height:40px;padding:0 14px;border:1px solid var(--deep);border-radius:20px;background:#fff;color:var(--deep);font-size:15px}
 .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border:0;padding:0;margin:0}
 .cols label{position:relative;display:grid;place-items:center;min-height:62px;border-radius:8px;cursor:pointer}
 .cols input{position:absolute;opacity:0;inset:0;min-height:0}
@@ -193,7 +195,7 @@ dialog form{margin-top:18px}
 <div class="hero"><div class="w">
   <div>
     <h1>제주로 오는 길,<br>제주에서 떠나는 길</h1>
-    <p class="sub">제주에 있는 <span id="who"></span> 일정부터 차량, 돌아오는 날까지 직접 챙깁니다.</p>
+    <p class="sub">일정부터 차량, 돌아오는 날까지 <span data-an></span>에서 직접 챙깁니다.</p>
     <div class="way" role="group" aria-label="여행 방향">
       <button type="button" data-way="in">제주로 오는 여행 <small id="wayIn"></small></button>
       <button type="button" data-way="out">제주에서 떠나는 여행 <small id="wayOut"></small></button>
@@ -244,17 +246,18 @@ dialog form{margin-top:18px}
   <div class="note"><h3>이렇게 문의합니다</h3><pre id="msg"></pre><div class="row"><button class="btn" type="button" id="send">문의 내용 복사</button><button class="btn line" type="button" data-call>전화 상담</button></div><small id="sendNote">복사한 뒤 카카오톡 상담창에 붙여 넣어 주세요.</small></div>
 </div></section>
 
-<section id="prep"><div class="w"><h2>출발 전에 챙길 것</h2><p class="dis" id="dis"></p><div class="aff" id="aff"></div></div></section>
+<section id="prep"><div class="w"><h2>함께 준비하면 좋은 것</h2><p class="dis" id="dis"></p><div class="aff" id="aff"></div></div></section>
 
 <section class="about" id="company"><div class="w">
   <img src="citrus.jpg" alt="제주 하우스에서 자라는 귤" loading="lazy" width="1000" height="750">
-  <div><h2>제주에 사무실이 있는 여행사입니다</h2><p>예약한 뒤에도 같은 담당자가 안내합니다. 날씨나 항공편이 바뀌면 일정을 다시 맞추고 손님 일정표에 반영합니다.</p><p>이 자리에는 대표 인사말, 사무실 사진과 오시는 길이 들어갑니다.</p></div>
+  <div><h2>제주에서 직접 안내합니다</h2><p>예약한 뒤에도 같은 담당자가 안내합니다. 날씨나 항공편이 바뀌면 일정을 다시 맞추고 손님 일정표에 반영합니다.</p><p>이 자리에는 대표 인사말, 사무실 사진과 오시는 길이 들어갑니다.</p></div>
 </div></section>
 </main>
 <footer><div class="w"><b data-an></b><p id="biz"></p><p id="terms"></p><p>홈페이지 제작: <a href="https://kis4323-png.github.io/jejusns/" target="_blank" rel="noopener">제주소셜농부</a></p></div></footer>
 <div class="bar"><button class="btn line" type="button" data-call>전화 상담</button><a class="btn" href="#quote">견적 문의</a></div>
 <dialog id="set" aria-labelledby="setT"><h3 id="setT">우리 회사 이름으로 보기</h3><form id="sf">
   <label>여행사 이름<input name="an" maxlength="20" required placeholder="예: 우리여행사"></label>
+  <div class="ideas" id="ideas" role="group" aria-label="이름 예시"></div>
   <label>대표 전화 (선택)<input name="at" type="tel" maxlength="16" placeholder="064-000-0000"></label>
   <div class="lab">대표 색<fieldset class="cols" aria-label="대표 색"><label style="background:#0b5a7d;color:#fff"><input type="radio" name="theme" value="sea">바다</label><label style="background:#f59a2f;color:#2b1500"><input type="radio" name="theme" value="citrus">감귤</label><label style="background:#2c5b3c;color:#fff"><input type="radio" name="theme" value="oreum">오름</label></fieldset></div>
   <button class="btn">바꿔 보기</button><button class="btn line" type="button" id="copyLink">시안 링크 복사</button><button class="btn line" type="button" id="closeSet">닫기</button>

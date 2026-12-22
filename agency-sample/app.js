@@ -18,12 +18,12 @@
     if (THEMES.includes(th)) theme = th;
     document.documentElement.dataset.theme = theme;
     $$("[data-an]").forEach((e) => { e.textContent = A.name; });
-    $("#who").textContent = subject(A.name);
     document.title = A.name + " | 제주로 오는 길, 제주에서 떠나는 길";
     $("#band").hidden = !S.sample;
     $("#bandText").textContent = proposal ? A.name + " 제안용 시안입니다. 실제 예약은 받지 않습니다." : "홈페이지 제작 샘플입니다. 실제 예약은 받지 않습니다.";
     $("#biz").textContent = `대표 ${A.ceo}, ${A.address}. 전화 ${A.tel || "064-000-0000 (예시)"}. 사업자등록번호 ${A.bizNo}, 관광사업등록 ${A.tourNo}, 통신판매업신고 ${A.mailOrderNo}, ${A.insurance}`;
     $("#terms").textContent = S.sample ? "상품, 가격, 등록 정보는 모두 예시입니다." : "";
+    affiliate();
     if (guideOn) phone();
   }
   let tt;
@@ -145,20 +145,23 @@
   $("#send").addEventListener("click", async () => { const ok = await copy($("#msg").textContent, "문의 내용을 복사했습니다."); if (ok && A.kakao) window.open(A.kakao, "_blank", "noopener"); });
 
   /* ---- 제휴 ---- */
-  const F = S.affiliate;
-  if (!F.on || Q.get("aff") === "0") $("#prep").remove();
-  else {
+  function affiliate() {
+    const F = S.affiliate, box = $("#prep");
+    if (!box) return;
+    if (!F.on || Q.get("aff") === "0") { box.remove(); return; }
     $("#dis").textContent = `제휴 링크입니다. 아래 링크로 예약하거나 구매하면 ${subject(F.owner)} 수수료를 받습니다.`;
-    $("#aff").innerHTML = F.items.map((i) => {
+    $("#aff").innerHTML = F.items.filter((i) => !(i.own && proposal)).map((i) => {
       const body = `<b>${esc(i.title)}</b><span>${esc(i.note)}</span>`, live = /^https:\/\//.test(i.url);
       return live ? `<a href="${esc(i.url)}" target="_blank" rel="noopener sponsored">${body}<u>${esc(i.brand)}에서 보기</u></a>` : `<button type="button" data-soon="${esc(i.brand)}">${body}<u>${esc(i.brand)} 연결 준비 중</u></button>`;
     }).join("");
-    $("#aff").addEventListener("click", (e) => { const b = e.target.closest("[data-soon]"); if (b) toast(b.dataset.soon + " 제휴 링크가 들어갈 자리입니다."); });
   }
+  $("#aff").addEventListener("click", (e) => { const b = e.target.closest("[data-soon]"); if (b) toast(b.dataset.soon + " 제휴 링크가 들어갈 자리입니다."); });
 
   /* ---- 시안 만들기 ---- */
   const dlg = $("#set"), sf = $("#sf");
   $("#openSet").addEventListener("click", () => { sf.an.value = proposal ? A.name : ""; sf.at.value = A.tel; sf.theme.value = theme; dlg.showModal(); });
+  $("#ideas").innerHTML = (S.nameIdeas || []).map((n) => `<button type="button">${esc(n)}</button>`).join("");
+  $("#ideas").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) sf.an.value = b.textContent; });
   $("#closeSet").addEventListener("click", () => dlg.close());
   const link = () => { const u = new URL(location.href.split(/[?#]/)[0]); u.searchParams.set("an", sf.an.value.trim()); const t = cleanTel(sf.at.value); if (t) u.searchParams.set("at", t); u.searchParams.set("theme", sf.theme.value); if (Q.get("aff") === "0") u.searchParams.set("aff", "0"); return u.href; };
   sf.addEventListener("submit", (e) => { e.preventDefault(); if (!sf.an.value.trim()) return; brand(sf.an.value, sf.at.value, sf.theme.value); try { history.replaceState(null, "", link()); } catch (x) { /* 미리보기 창에서는 주소를 바꿀 수 없습니다 */ } dlg.close(); scrollTo(0, 0); });
