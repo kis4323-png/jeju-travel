@@ -14,7 +14,7 @@
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const icon = (n) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${n}"/></svg>`;
   const store = { get(k) { try { return localStorage.getItem("mynote-" + k) || ""; } catch (e) { return ""; } }, set(k, v) { try { localStorage.setItem("mynote-" + k, v); } catch (e) { /* 저장이 막힌 브라우저 */ } } };
-  let trip = T.find((t) => t.id === Q.get("trip")) || T[0], day = 0, region = "all", stop = 0;
+  let trip = T.find((t) => t.id === Q.get("trip")) || T.find((t) => t.id === "jeju"), day = 0, region = "all", stop = 0;
   const wide = matchMedia("(min-width:900px)");
 
   /* 동아시아 지도 좌표 (index.html 의 #sea 와 같은 투영) */
@@ -32,16 +32,18 @@
   const screen = (n, html) => { $(`#s-${n} .in`).innerHTML = html; };
   const out = 'target="_blank" rel="noopener"';
   const credit = (t) => t.mine ? '<span class="credit">직접 찍은 사진</span>' : t.credit ? `<a class="credit" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(t.credit[2])}" ${out}>사진 ${esc(t.credit[0])}, ${esc(t.credit[1])}</a>` : "";
+  const TAGS = { pick: "농부\n추천", hot: "HOT", been: "직접 다녀옴" };
+  const tag = (t) => { const p = window.PICKS.find((x) => x[0] === t.id); return p ? `<span class="tag ${p[1]}">${TAGS[p[1]]}</span>` : ""; };
   const chips = () => `<div class="chips" role="group" aria-label="지역">${REGIONS.map(([id, l]) => `<button type="button" data-region="${id}" aria-pressed="${id === region}">${l}</button>`).join("")}</div>`;
   const appRows = () => APPS.map(([u, n, d]) => `<li><a href="${u}" ${out}><span><b>${n}</b><small>${d}</small></span><u>열기</u></a></li>`).join("");
 
   function home() {
     const list = T.filter((t) => t !== trip && (region === "all" || t.region === region));
     screen("home", head(TITLE, "", "h1") +
-      `<div class="cover">${pic(trip, trip.name)}${credit(trip)}<div class="t"><h2>${esc(trip.name)}</h2><p>${esc(trip.line)}</p></div></div>
+      `<div class="cover">${pic(trip, trip.name)}${tag(trip)}${credit(trip)}<div class="t"><h2>${esc(trip.name)}</h2><p>${esc(trip.line)}</p></div></div>
       <div class="nums"><button type="button" data-tab="plan">${icon("plan")}<b>${esc(trip.span)}</b>일정 보기</button><button type="button" data-tab="map">${icon("map")}<b>가는 길</b>지도 보기</button><button type="button" data-tab="gate">${icon("gate")}<b>${E[trip.entry].todo.length}가지</b>떠날 준비</button></div>
       <div class="lead"><a class="btn" href="${esc(trip.guide)}" ${out}>${trip === J ? "지도 플래너" : "현지 가이드"}</a><button class="btn o" type="button" data-tab="plan">추천 일정</button></div>
-      <h3>어디로 떠날까요?</h3>${chips()}<div class="row">${list.map((t) => `<button type="button" data-trip="${t.id}"><span class="pic">${pic(t)}</span><b>${esc(t.name)}</b><small>${esc(t.span)}</small></button>`).join("")}</div>
+      <h3>어디로 떠날까요?</h3>${chips()}<div class="row">${list.map((t) => `<button type="button" data-trip="${t.id}"><span class="pic">${pic(t)}</span>${tag(t)}<b>${esc(t.name)}</b><small>${esc(t.span)}</small></button>`).join("")}</div>
       ${book()}
       <h3>직접 만든 여행 앱</h3><ul class="apps">${appRows()}</ul>
       <div class="biz"><h3>여행사 대표님께</h3><p>이 화면을 여행사 이름과 상품으로 만들어 드립니다.</p><button class="btn" type="button" data-open="agency">우리 회사 이름으로 보기</button></div>
@@ -137,7 +139,7 @@
   }
   function choose(id) {
     trip = T.find((t) => t.id === id); day = 0; stop = 0;
-    try { history.replaceState(null, "", "?trip=" + id); } catch (e) { /* 미리보기 창에서는 주소를 바꿀 수 없습니다 */ }
+    try { history.replaceState(history.state, "", "?trip=" + id); } catch (e) { /* 미리보기 창에서는 주소를 바꿀 수 없습니다 */ }
     document.title = `${trip.name} | ${TITLE}`;
   }
   let tt; function toast(m) { const t = $("#toast"); ($("dialog[open]") || document.body).append(t); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 2600); }
@@ -152,7 +154,7 @@
     if (!b) return;
     const d = b.dataset;
     if (d.tab) go(d.tab);
-    else if (d.trip) { choose(d.trip); if (region !== "all") region = trip.region; all(); $("#s-home .in").scrollTop = 0; go("home"); }
+    else if (d.trip) { enter(); choose(d.trip); if (region !== "all") region = trip.region; all(); $("#s-home .in").scrollTop = 0; go("home"); }
     else if (d.day) { day = +d.day; stop = 0; keep(() => { plan(); map(); }, "#s-plan", `[data-day="${day}"]`); }
     else if (d.region) { region = d.region; const s = "#" + at.id; keep(() => { home(); map(); }, s, `[data-region="${region}"]`); }
     else if (d.pin) { choose(d.pin); keep(all, "#s-map", ".card a"); }
@@ -161,6 +163,14 @@
     else if ("close" in d) b.closest("dialog").close();
     else if ("share" in d) share();
   }
+  /* 휴대폰 표지에서 시작하면 앱 화면으로, 뒤로 가기를 누르면 다시 표지로 */
+  function enter() {
+    if (!document.body.classList.contains("hello")) return;
+    try { history.pushState({ app: 1 }, ""); } catch (e) { /* 미리보기 창에서는 기록을 남길 수 없습니다 */ }
+    document.body.classList.remove("hello"); scrollTo(0, 0); $("#s-home h1").tabIndex = -1; $("#s-home h1").focus({ preventScroll: true });
+  }
+  $("#start").addEventListener("click", enter);
+  addEventListener("popstate", () => { document.body.classList.toggle("hello", !(history.state && history.state.app) && !/[?&]trip=/.test(location.search)); scrollTo(0, 0); });
   document.addEventListener("click", press);
   document.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-pin],[data-stop]")) { e.preventDefault(); press(e); } });
   document.addEventListener("change", (e) => {
@@ -168,6 +178,7 @@
     if (e.target.dataset.todo) store.set("todo-" + trip.entry, $$("[data-todo]:checked").map((c) => c.dataset.todo).join(","));
   });
   $("#agencyF").addEventListener("submit", (e) => { e.preventDefault(); const n = e.target.an.value.trim(); if (n) window.open("../agency-sample/m/?an=" + encodeURIComponent(n), "_blank", "noopener"); });
+  $("#picks").innerHTML = window.PICKS.slice(0, 3).map(([id]) => T.find((t) => t.id === id)).filter(Boolean).map((t) => `<button type="button" data-trip="${t.id}"><span class="pic">${pic(t)}</span>${tag(t)}<b>${esc(t.name)}</b></button>`).join("");
   $("#appList").innerHTML = appRows(); $("#count").textContent = T.length;
   all();
 })();

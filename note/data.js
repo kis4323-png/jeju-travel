@@ -448,3 +448,6 @@ window.ENTRY = {
   ]
  }
 };
+/* 표지에 올릴 추천 여행지와 표시입니다. 도시 id 와 표시만 바꾸면 됩니다.
+   pick = 농부 추천, hot = HOT, been = 직접 다녀옴(직접 찍은 사진이 있는 곳에만). 표지에는 앞에서부터 세 곳이 나옵니다 */
+window.PICKS = [["jeju", "pick"], ["qingdao", "been"], ["fukuoka", "hot"]];
