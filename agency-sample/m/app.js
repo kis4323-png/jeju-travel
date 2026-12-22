@@ -99,10 +99,12 @@
     });
   }
   function all() { home(); plan(); map(); gate(); tabs(); }
+  /* 넓은 화면에서 누른 휴대폰을 정면으로 세웁니다 */
+  function front(s) { $$(".screen").forEach((x) => x.classList.toggle("front", x === s)); }
   function go(n) {
     $("#toast").classList.remove("on");
     tab = n; $$(".screen").forEach((s) => s.classList.toggle("on", s.id === "s-" + n));
-    if (wide.matches) { const s = $("#s-" + n); s.scrollIntoView({ block: "nearest" }); s.querySelector("[aria-current]").focus({ preventScroll: true }); }
+    if (wide.matches) { const s = $("#s-" + n); front(s); s.querySelector("[aria-current]").focus({ preventScroll: true }); }
     else scrollTo(0, 0);
   }
   /* 화면을 다시 그린 뒤에도 키보드와 스크롤 위치를 지킵니다 */
@@ -146,7 +148,9 @@
 
   /* ---- 누르기 ---- */
   function press(e) {
-    const b = e.target.closest("button,[data-pin],[data-stop]"); if (!b) return; const d = b.dataset;
+    const b = e.target.closest("button,[data-pin],[data-stop]"), at = e.target.closest(".screen");
+    if (at || (!b && !e.target.closest("dialog,a"))) front(at);
+    if (!b) return; const d = b.dataset;
     if (d.tab) go(d.tab);
     else if (d.trip) { choose(d.trip); all(); $("#s-home .in").scrollTop = 0; go("home"); }
     else if (d.day) { day = +d.day; stop = 0; keep(() => { plan(); map(); }, `[data-day="${day}"]`); }

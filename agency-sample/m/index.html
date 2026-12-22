@@ -43,7 +43,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .nums b{color:var(--text)}.nums svg{color:var(--green)}
 .nums button+button{border-left:1px solid var(--line)}
 .price{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 26px;border-top:1px solid var(--line)}
-.price b{font:700 21px var(--d)}.price small{display:block;color:var(--mute);font-size:14px}
+.price b{font:700 20px var(--d);white-space:nowrap}.price .btn{padding:0 16px;white-space:nowrap}.price small{display:block;color:var(--mute);font-size:14px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border:0;border-radius:24px;background:var(--green);color:#fff;font-weight:700;text-decoration:none}
 .btn.o{background:none;border:1.5px solid var(--green);color:var(--green)}
 .in h3{font-size:20px;margin-bottom:12px}
@@ -121,23 +121,40 @@ dialog input,dialog select{min-height:48px;border:1px solid #82958d;border-radiu
 .ideas{display:flex;flex-wrap:wrap;gap:8px}.ideas button{min-height:40px;border:1px solid var(--green);color:var(--green);background:#fff;border-radius:20px;padding:0 14px}
 .toast{position:fixed;z-index:30;left:50%;translate:-50% 0;bottom:104px;background:var(--text);color:#fff;border-radius:10px;padding:12px 18px;width:max-content;max-width:calc(100vw - 32px);visibility:hidden;opacity:0;transition:opacity .2s}
 .toast.on{visibility:visible;opacity:1}
-/* 넓은 화면: 휴대폰 화면 네 개를 나란히 */
+/* 넓은 화면: 바닷가에 휴대폰 네 대를 비스듬히 세운 장면. 누른 휴대폰은 정면으로 나옵니다 */
+.props{display:none}
 @media(min-width:900px){
-  body{background:#dfeae6}
-  .band{padding:6px 32px;justify-content:center;gap:24px}
-  .intro{display:block;position:relative;height:430px;color:#fff;overflow:hidden}
-  .intro img{position:absolute;inset:0;height:100%;object-position:50% 62%}
-  .intro::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,38,33,.86),rgba(12,38,33,.25) 75%)}
-  .intro div{position:relative;z-index:1;max-width:1380px;margin:0 auto;padding:62px 32px}
-  .intro h1{font-size:44px}.intro p{font-size:18px;margin-top:10px;max-width:32em}
-  .phones{position:relative;z-index:2;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px 20px;max-width:1412px;margin:-170px auto 60px;padding:0 32px}
-  .screen,.screen.on{display:block;position:relative;border:9px solid #16211e;border-radius:46px;height:720px;overflow:hidden;width:100%;max-width:390px;margin:0 auto}
-  .in{height:100%;overflow-y:auto;scrollbar-width:none;padding-bottom:100px}
-  .tabs{position:absolute;padding-bottom:6px}
-  .cover{height:310px}.map{height:415px}
-  .phones .screen:focus-within{border-color:var(--green)}
+  body{background:#e9e0d0}
+  .band{position:relative;z-index:5;padding:6px 32px;justify-content:center;gap:24px}
+  .scene{position:relative;overflow:hidden;min-height:calc(100vh - 48px);padding-bottom:120px}
+  .intro{display:block;color:#fff}
+  .intro>img{position:absolute;inset:0;height:100%;object-position:50% 100%}
+  .intro::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(14,52,66,.62),rgba(14,52,66,.1) 34%,rgba(255,214,160,.14) 60%,rgba(120,84,44,.2))}
+  .intro div{position:relative;z-index:1;max-width:1360px;margin:0 auto;padding:44px 40px 0}
+  .intro h1{font-size:46px}.intro p{font-size:18px;margin-top:8px}
+  .intro .credit{top:auto;bottom:12px}
+  .phones{position:relative;z-index:2;display:flex;justify-content:center;gap:16px;width:100%;margin:30px auto 0;perspective:1900px;zoom:.86}
+  .screen,.screen.on{display:block;position:relative;flex:none;width:318px;height:664px;border:9px solid #18221f;border-radius:48px;overflow:hidden;transition:transform .55s cubic-bezier(.2,.8,.3,1);
+    box-shadow:inset 0 0 0 1px #4c5a55,0 0 0 2px #77837e,0 46px 46px -18px rgba(62,42,18,.55),0 14px 18px rgba(62,42,18,.28)}
+  #s-home{transform:translate(20px,16px) rotateY(24deg) rotateZ(-4deg)}
+  #s-plan{transform:translate(8px,-12px) rotateY(11deg) rotateZ(-1.5deg)}
+  #s-map{transform:translate(-8px,2px) rotateY(-11deg) rotateZ(2deg)}
+  #s-gate{transform:translate(-20px,30px) rotateY(-24deg) rotateZ(5deg)}
+  .phones .screen:hover{z-index:2}
+  .phones .screen.front{z-index:3;transform:translateY(-6px) translateZ(120px)!important}
+  .in{height:100%;overflow-y:auto;scrollbar-width:none;padding-bottom:100px;border-radius:39px}
+  .tabs{position:absolute;padding-bottom:6px;border-radius:0 0 39px 39px}
+  .cover{height:290px}.map{height:372px}
+  .props{display:block;position:absolute;z-index:3;inset:auto 0 0;height:250px;pointer-events:none;max-width:1500px;margin:0 auto}
+  .props>*{position:absolute;transition:transform .55s ease;filter:drop-shadow(0 14px 10px rgba(62,42,18,.42))}
+  .book{left:0;bottom:-18px;width:250px}.pass{right:20px;bottom:18px;width:250px}.fruit{left:50%;bottom:6px;width:136px;margin-left:-74px}
+  /* 정면으로 나온 휴대폰의 메뉴를 소품이 가리지 않게 비켜 줍니다 */
+  .scene:has(#s-gate.front) .pass{transform:translate(30px,74px)}.scene:has(#s-home.front) .book{transform:translate(-60px,64px)}
 }
-@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(min-width:900px) and (max-width:1279px){.phones{zoom:.74}.props{zoom:.74}}
+@media(min-width:900px) and (max-width:1099px){.phones{zoom:.62}.props{zoom:.62}}
+@media(min-width:1700px){.phones{zoom:1}}
+@media(prefers-reduced-motion:reduce){.toast,.screen{transition:none!important}}
 </style>
 </head>
 <body>
@@ -146,13 +163,17 @@ dialog input,dialog select{min-height:48px;border:1px solid #82958d;border-radiu
 <g id="i-home"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/></g><g id="i-plan"><path d="M5 4h14v16H5zM9 9h6M9 13h6"/></g><g id="i-map"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></g><g id="i-gate"><path d="M6 3h12v18H6z"/><circle cx="12" cy="10" r="3"/><path d="M9.500 17h5"/></g><g id="i-ask"><path d="M4 5h16v11H10l-5 4v-4H4z"/></g><g id="i-call"><path d="M6 3h4l1.500 5-2.500 1.500a11 11 0 005.500 5.500L16 12.500l5 1.500v4a3 3 0 01-3 3A15 15 0 013 6a3 3 0 013-3z"/></g>
 </defs></svg>
 <div class="band" id="band"><span id="bandText"></span><button type="button" id="openName">우리 회사 이름으로</button></div>
-<div class="intro"><img src="photos/qingdao.jpg" alt=""><div><h1 data-an></h1><p>고르고, 떠나고, 입국심사를 지날 때까지 손님 휴대폰 하나로 이어집니다.</p></div></div>
+<div class="scene"><div class="intro"><img src="photos/beach.jpg" alt=""><div><h1 data-an></h1><p>고르고, 떠나고, 입국심사를 지날 때까지 손님 휴대폰 하나로 이어집니다.</p></div><a class="credit" href="https://commons.wikimedia.org/wiki/File:Yonahamaehama_Miyakojima_Okinawa_Japan02bs3s4592.jpg" target="_blank" rel="noopener">배경 사진 663highland, CC BY 2.5</a></div>
+<div class="props" aria-hidden="true">
+<svg class="book" viewBox="0 0 270 190"><g transform="rotate(-9 135 95)"><path d="M34 34l196-8 22 118-208 14z" fill="#f4efe2"/><path d="M28 26l196-8 22 118-208 14z" fill="#24544a"/><path d="M44 25l22 119-28 2L28 26z" fill="#1a3f38"/><path d="M204 18l12 0 22 118-12 1z" fill="#e8761c"/><circle cx="142" cy="66" r="19" fill="none" stroke="#e9dfc4" stroke-width="2"/><path d="M127 72c6-2 9-13 15-13s9 11 15 13z" fill="#e9dfc4"/><text x="146" y="112" text-anchor="middle" fill="#f1e8d0" font-family="Gowun Batang" font-weight="700" font-size="20" transform="rotate(-2 146 112)">여행수첩</text></g></svg>
+<svg class="fruit" viewBox="0 0 150 110"><defs><radialGradient id="or" cx=".36" cy=".3" r=".75"><stop offset="0" stop-color="#ffc163"/><stop offset=".5" stop-color="#f28a1e"/><stop offset="1" stop-color="#c25a08"/></radialGradient></defs><ellipse cx="96" cy="62" rx="41" ry="36" fill="url(#or)"/><ellipse cx="45" cy="70" rx="38" ry="33" fill="url(#or)"/><path d="M44 41c9-19 27-21 38-15-7 12-22 19-38 15z" fill="#3f7a3a"/><path d="M44 41c12-4 24-9 38-15" stroke="#27562a" stroke-width="1.500" fill="none"/><circle cx="44" cy="42" r="3.500" fill="#4d5b26"/><circle cx="98" cy="31" r="3" fill="#7a5a1c"/></svg>
+<svg class="pass" viewBox="0 0 290 170"><g transform="rotate(8 145 85)" font-family="Pretendard" font-weight="700"><path d="M22 34h240a8 8 0 018 8v26a9 9 0 000 18v32a8 8 0 01-8 8H22a8 8 0 01-8-8V86a9 9 0 000-18V42a8 8 0 018-8z" fill="#fffdf6"/><path d="M22 34h240a8 8 0 018 8v14H14V42a8 8 0 018-8z" fill="#1c6f86"/><text x="28" y="50" fill="#fff" font-size="12">탑승권 (예시)</text><text x="28" y="92" fill="#1b2b27" font-size="30">CJU</text><path d="M96 86q22-20 44 0" fill="none" stroke="#e8761c" stroke-width="3" stroke-dasharray="5 4"/><text x="150" y="92" fill="#1b2b27" font-size="30">TAO</text><text x="28" y="113" fill="#56685f" font-size="12">제주</text><text x="150" y="113" fill="#56685f" font-size="12">칭다오</text><path d="M220 60v62" stroke="#c9c2ae" stroke-width="2" stroke-dasharray="4 4"/><path d="M233 68v46M238 68v46M244 68v46M248 68v46M255 68v46" stroke="#1b2b27" stroke-width="2.500"/></g></svg></div>
 <main class="phones">
   <section class="screen on" id="s-home" aria-label="여행"><div class="in"></div></section>
   <section class="screen" id="s-plan" aria-label="일정"><div class="in"></div></section>
   <section class="screen" id="s-map" aria-label="지도"><div class="in"></div></section>
   <section class="screen" id="s-gate" aria-label="출입국"><div class="in"></div></section>
-</main>
+</main></div>
 <dialog id="ask" aria-labelledby="askT"><h2 id="askT">여행 문의</h2><form id="askF">
   <label>여행<select name="t"></select></label>
   <div class="two"><label>출발일<input type="date" name="d"></label><label>인원<input type="number" name="n" min="1" max="200" value="10" inputmode="numeric"></label></div>
