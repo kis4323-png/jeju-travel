@@ -95,11 +95,12 @@
   }
   function gate() {
     const g = E[trip.entry], date = store.get("date"), done = store.get("todo-" + trip.entry).split(",");
-    screen("gate", head(trip.entry === "kr" ? "떠날 준비" : "출입국 준비", trip.name) +
-      `<div class="gate"><h3>${esc(g.title)}</h3><p class="must">${esc(g.must)}</p><dl>${g.facts.map((f) => `<dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd>`).join("")}</dl>${g.url ? `<a class="btn" href="${esc(g.url)}" ${out}>${esc(g.link || "공식 사이트에서 작성")}</a>` : ""}</div>
+    /* 두 묶음으로 나누어 두면 넓은 화면에서 플립형 휴대폰의 위아래 화면이 됩니다 */
+    screen("gate", '<div class="half">' + head(trip.entry === "kr" ? "떠날 준비" : "출입국 준비", trip.name) +
+      `<div class="gate"><h3>${esc(g.title)}</h3><p class="must">${esc(g.must)}</p><dl>${g.facts.map((f) => `<dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd>`).join("")}</dl>${g.url ? `<a class="btn" href="${esc(g.url)}" ${out}>${esc(g.link || "공식 사이트에서 작성")}</a>` : ""}</div></div><div class="half">
       <div class="when"><label for="date">출발일</label><input type="date" id="date" value="${esc(date)}"><p id="dday">${dday(g, date)}</p></div>
       <h3>챙길 것</h3><ul class="todo">${g.todo.map((t, i) => `<li><label><input type="checkbox" data-todo="${i}" ${done.includes(String(i)) ? "checked" : ""}><span>${esc(t)}</span></label></li>`).join("")}</ul>
-      <p class="fine">출발일과 체크는 이 휴대폰에만 저장됩니다.${g.url ? ` 여권 정보는 ${esc(g.site)} 공식 사이트에만 입력하세요. 규정은 바뀔 수 있으니 출발 전에 다시 확인해 주세요. (확인일 ${esc(E.checked)})` : ""}</p>`);
+      <p class="fine">출발일과 체크는 이 휴대폰에만 저장됩니다.${g.url ? ` 여권 정보는 ${esc(g.site)} 공식 사이트에만 입력하세요. 규정은 바뀔 수 있으니 출발 전에 다시 확인해 주세요. (확인일 ${esc(E.checked)})` : ""}</p></div>`);
   }
   function dday(g, v) {
     const d = v && new Date(v + "T00:00"); if (!d || isNaN(d)) return "날짜를 넣으면 남은 날을 알려 드립니다.";
@@ -122,7 +123,7 @@
   function pass() { const e = $("#passTo"), n = trip === J ? "성산" : trip.name; e.textContent = n; e.setAttribute("font-size", Math.min(27, 84 / n.length)); }
   function all() { home(); plan(); map(); gate(); tabs(); pass(); }
   /* 넓은 화면에서 누른 휴대폰을 정면으로 세웁니다 */
-  function front(s) { $$(".screen").forEach((x) => x.classList.toggle("front", x === s)); }
+  function front(s) { const d = s && (s.closest(".fold") || s); $$(".phones>*").forEach((x) => x.classList.toggle("front", x === d)); }
   function go(n) {
     $$(".screen").forEach((s) => s.classList.toggle("on", s.id === "s-" + n));
     if (wide.matches) { const s = $("#s-" + n); front(s); s.querySelector("[aria-current]").focus({ preventScroll: true }); }

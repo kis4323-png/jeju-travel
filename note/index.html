@@ -11,13 +11,13 @@
 <meta property="og:description" content="여행 34곳의 추천 일정과 지도, 현지 가이드 앱">
 <meta property="og:image" content="https://kis4323-png.github.io/jeju-travel/note/photos/udo.jpg">
 <style>
-@font-face{font-family:"Gowun Batang";font-weight:700;src:url(../agency-sample/m/GowunBatang-Bold.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Pretendard;font-weight:400;src:url(../agency-sample/fonts/Pretendard-Regular.subset.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Pretendard;font-weight:700;src:url(../agency-sample/fonts/Pretendard-Bold.subset.woff2) format("woff2");font-display:swap}
-:root{--green:#1f463f;--sea:#a9d2cd;--land:#eef0df;--paper:#fcfcf9;--wash:#edf3ef;--line:#d5dfd9;--text:#1b2b27;--mute:#56685f;--citrus:#e8761c;--d:"Gowun Batang",serif}
+@font-face{font-family:Jua;font-weight:400 700;src:url(fonts/Jua.woff2) format("woff2");font-display:swap}
+@font-face{font-family:NanumSquareRound;font-weight:400;src:url(fonts/NanumSquareRound-Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:NanumSquareRound;font-weight:700;src:url(fonts/NanumSquareRound-Bold.woff2) format("woff2");font-display:swap}
+:root{--green:#1f463f;--sea:#a9d2cd;--land:#eef0df;--paper:#fcfcf9;--wash:#edf3ef;--line:#d5dfd9;--text:#1b2b27;--mute:#56685f;--citrus:#e8761c;--d:Jua,NanumSquareRound,sans-serif}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--text);font:400 16px/1.6 Pretendard,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+body{margin:0;background:var(--paper);color:var(--text);font:400 16px/1.6 NanumSquareRound,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
 h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
 h1,h2,h3{font-family:var(--d);font-weight:700;line-height:1.35}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer}
@@ -29,7 +29,7 @@ a{color:inherit}img{display:block;width:100%;object-fit:cover}
 .in{padding:0 18px calc(104px + env(safe-area-inset-bottom))}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 14px}
 .top h1,.top h2{font-size:23px}
-.top small{display:block;font:400 15px/1.5 Pretendard;color:var(--mute)}
+.top small{display:block;font:400 15px/1.5 NanumSquareRound;color:var(--mute)}
 .call{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;color:var(--green)}
 svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 /* 표지 */
@@ -80,7 +80,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .way{fill:none;stroke:var(--green);stroke-width:2.5;stroke-dasharray:6 6}
 .pin{cursor:pointer;outline:none!important}.pin circle{stroke:#fff;stroke-width:3;fill:var(--green)}
 .pin.on .ring{stroke:var(--citrus);stroke-width:4}
-.pin text{font:700 20px Pretendard;text-anchor:middle;fill:var(--text);paint-order:stroke;stroke:#fff;stroke-width:4;stroke-linejoin:round}
+.pin text{font:700 20px NanumSquareRound;text-anchor:middle;fill:var(--text);paint-order:stroke;stroke:#fff;stroke-width:4;stroke-linejoin:round}
 .pin .n{fill:#fff;stroke:none;font-size:15px}
 .pin:focus-visible{outline:none}.pin:focus-visible .ring{stroke:var(--citrus);stroke-width:7}
 .card{position:relative;margin:-54px 14px 0;background:#fff;border:1px solid var(--line);border-radius:14px;display:flex;gap:14px;align-items:center;padding:12px}
@@ -124,7 +124,9 @@ dialog form{display:grid;gap:14px}dialog label{display:grid;gap:5px;font-weight:
 dialog input,dialog select{min-height:48px;border:1px solid #82958d;border-radius:10px;background:#fff;padding:0 12px;width:100%;font-weight:400;font-size:16px}
 .toast{position:fixed;z-index:30;left:50%;translate:-50% 0;bottom:104px;background:var(--text);color:#fff;border-radius:10px;padding:12px 18px;width:max-content;max-width:calc(100vw - 32px);visibility:hidden;opacity:0;transition:opacity .2s}
 .toast.on{visibility:visible;opacity:1}
-/* 넓은 화면: 바닷가에 휴대폰 네 대를 비스듬히 세운 장면. 누른 휴대폰은 정면으로 나옵니다 */
+/* 넓은 화면: 바닷가에 일반형, 펼친 폴드형(일정+지도), 플립형(출입국) 휴대폰을 비스듬히 세운 장면.
+   누른 휴대폰은 정면으로 나오고, 폴드와 플립은 이때 평평하게 펴집니다 */
+.fold{display:contents}
 .props{display:none}
 @media(min-width:900px){
   body{background:#e9e0d0}
@@ -141,15 +143,30 @@ dialog input,dialog select{min-height:48px;border:1px solid #82958d;border-radiu
   .phones{position:relative;z-index:2;display:flex;justify-content:center;gap:16px;width:100%;margin:30px auto 0;perspective:1900px;zoom:.86}
   .screen,.screen.on{display:block;position:relative;flex:none;width:318px;height:664px;border:9px solid #18221f;border-radius:48px;overflow:hidden;transition:transform .55s cubic-bezier(.2,.8,.3,1);
     box-shadow:inset 0 0 0 1px #4c5a55,0 0 0 2px #77837e,0 46px 46px -18px rgba(62,42,18,.55),0 14px 18px rgba(62,42,18,.28)}
-  #s-home{transform:translate(20px,16px) rotateY(24deg) rotateZ(-4deg)}
-  #s-plan{transform:translate(8px,-12px) rotateY(11deg) rotateZ(-1.5deg)}
-  #s-map{transform:translate(-8px,2px) rotateY(-11deg) rotateZ(2deg)}
-  #s-gate{transform:translate(-20px,30px) rotateY(-24deg) rotateZ(5deg)}
-  .phones .screen:hover{z-index:2}
-  .phones .screen.front{z-index:3;transform:translateY(-6px) translateZ(120px)!important}
+  #s-home{transform:translate(14px,10px) rotateY(24deg) rotateZ(-4deg)}
+  .fold,#s-gate{position:relative;flex:none;height:664px;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.8,.3,1)}
+  .fold{display:flex;transform:translateY(-6px) rotateX(3deg) rotateZ(-1deg)}
+  .fold .screen{width:322px;transform-origin:100% 50%;transform:rotateY(17deg);border-right:0;border-radius:34px 0 0 34px}
+  .fold #s-map{transform-origin:0 50%;transform:rotateY(-17deg);border:9px solid #18221f;border-left:0;border-radius:0 34px 34px 0}
+  /* 접히는 선 */
+  .fold .screen::after{content:"";position:absolute;z-index:11;inset:0 0 0 auto;width:26px;background:linear-gradient(90deg,rgba(24,34,31,0),rgba(24,34,31,.16));pointer-events:none}
+  .fold #s-map::after{inset:0 auto 0 0;background:linear-gradient(90deg,rgba(24,34,31,.1),rgba(24,34,31,0))}
+  /* 플립: 위아래 두 화면이 가운데에서 접힙니다 */
+  .phones #s-gate{width:304px;overflow:visible;border:0;border-radius:0;box-shadow:none;background:none;transform:translate(24px,26px) rotateY(-18deg) rotateZ(3deg)}
+  .phones #s-gate .in{height:100%;padding:0;overflow:visible;transform-style:preserve-3d;border-radius:0}
+  #s-gate .half{height:332px;overflow-y:auto;scrollbar-width:none;background:var(--paper);padding:0 16px 14px;border:9px solid #18221f;border-bottom-width:0;border-radius:42px 42px 0 0;transform-origin:50% 100%;transform:rotateX(16deg);transition:transform .55s cubic-bezier(.2,.8,.3,1);box-shadow:inset 0 -14px 14px -14px rgba(24,34,31,.3),0 0 0 2px #77837e}
+  #s-gate .half+.half{height:254px;border-width:0 9px;border-radius:0;padding:4px 16px 10px;transform-origin:50% 0;transform:rotateX(52deg);box-shadow:inset 0 14px 14px -14px rgba(24,34,31,.3),0 0 0 2px #77837e}
+  .phones .front{z-index:3;transform:translateY(-6px) translateZ(120px)!important}
+  .fold.front .screen,#s-gate.front .half{transform:none!important}#s-gate.front .tabs{transform:translateZ(1px)!important}
   .in{height:100%;overflow-y:auto;scrollbar-width:none;padding-bottom:100px;border-radius:39px}
   .tabs{position:absolute;padding-bottom:6px;border-radius:0 0 39px 39px}
-  .cover{height:290px}.map{height:372px}
+  .fold .in{border-radius:25px 0 0 25px}.fold #s-map .in{border-radius:0 25px 25px 0}
+  /* 폴드의 아래 메뉴는 두 화면에 걸쳐 하나로 이어집니다 */
+  #s-plan .tabs{grid-template-columns:1fr 1fr;padding-right:0;border-radius:0 0 0 25px}#s-plan .tabs>:nth-child(n+3){display:none}
+  #s-map .tabs{grid-template-columns:repeat(3,1fr);padding-left:0;border-radius:0 0 25px}#s-map .tabs>:nth-child(-n+2){display:none}
+  /* 메뉴가 아래 화면의 테두리까지 맡고, 접히는 선을 축으로 함께 기웁니다 */
+  #s-gate .tabs{height:78px;border:solid #18221f;border-width:0 9px 9px;border-radius:0 0 42px 42px;transform-origin:50% -254px;transform:rotateX(52deg) translateZ(1px);transition:transform .55s cubic-bezier(.2,.8,.3,1);box-shadow:0 2px 0 1px #77837e,0 40px 40px -12px rgba(62,42,18,.6)}
+  .top h1{font-size:21px;white-space:nowrap}.cover{height:290px}.map{height:372px}
   .props{display:block;position:absolute;z-index:3;inset:auto 0 0;height:250px;pointer-events:none;max-width:1500px;margin:0 auto}
   .props>*{position:absolute;transition:transform .55s ease;filter:drop-shadow(0 14px 10px rgba(62,42,18,.42))}
   .book{left:0;bottom:-18px;width:250px}.pass{right:20px;bottom:18px;width:250px}.fruit{left:50%;bottom:6px;width:136px;margin-left:-74px}
@@ -158,8 +175,8 @@ dialog input,dialog select{min-height:48px;border:1px solid #82958d;border-radiu
 }
 @media(min-width:900px) and (max-width:1279px){.phones{zoom:.74}.props{zoom:.74}}
 @media(min-width:900px) and (max-width:1099px){.phones{zoom:.62}.props{zoom:.62}}
-@media(min-width:1700px){.phones{zoom:1}}
-@media(prefers-reduced-motion:reduce){.toast,.screen{transition:none!important}}
+@media(min-width:1700px) and (min-height:1000px){.phones{zoom:1}}
+@media(prefers-reduced-motion:reduce){.toast,.screen,.fold,.half,#s-gate .tabs{transition:none!important}}
 </style>
 </head>
 <body>
@@ -169,13 +186,13 @@ dialog input,dialog select{min-height:48px;border:1px solid #82958d;border-radiu
 <g id="i-share"><path d="M12 15V4M8 7.500L12 3.500l4 4M5 12v8h14v-8"/></g><g id="i-guide"><circle cx="12" cy="12" r="8.500"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/></g></defs></svg>
 <div class="scene"><div class="intro"><img src="photos/udo.jpg" alt=""><div><h1>제주소셜농부의 여행수첩</h1><p>여행지 <span id="count"></span>곳의 일정과 지도, 출입국 준비를 직접 만든 가이드 앱과 함께 모았습니다.</p><nav class="go" aria-label="바로 가기"><a href="../planner/" target="_blank" rel="noopener">여행 플래너</a><button type="button" data-open="apps">가이드 앱 모두 보기</button><button type="button" data-open="agency">여행사 대표님께</button></nav></div><span class="credit">우도 서빈백사, 사진 제주소셜농부</span></div>
 <div class="props" aria-hidden="true">
-<svg class="book" viewBox="0 0 270 190"><g transform="rotate(-9 135 95)"><path d="M34 34l196-8 22 118-208 14z" fill="#f4efe2"/><path d="M28 26l196-8 22 118-208 14z" fill="#24544a"/><path d="M44 25l22 119-28 2L28 26z" fill="#1a3f38"/><path d="M204 18l12 0 22 118-12 1z" fill="#e8761c"/><circle cx="142" cy="66" r="19" fill="none" stroke="#e9dfc4" stroke-width="2"/><path d="M127 72c6-2 9-13 15-13s9 11 15 13z" fill="#e9dfc4"/><text x="146" y="112" text-anchor="middle" fill="#f1e8d0" font-family="Gowun Batang" font-weight="700" font-size="20" transform="rotate(-2 146 112)">여행수첩</text></g></svg>
+<svg class="book" viewBox="0 0 270 190"><g transform="rotate(-9 135 95)"><path d="M34 34l196-8 22 118-208 14z" fill="#f4efe2"/><path d="M28 26l196-8 22 118-208 14z" fill="#24544a"/><path d="M44 25l22 119-28 2L28 26z" fill="#1a3f38"/><path d="M204 18l12 0 22 118-12 1z" fill="#e8761c"/><circle cx="142" cy="66" r="19" fill="none" stroke="#e9dfc4" stroke-width="2"/><path d="M127 72c6-2 9-13 15-13s9 11 15 13z" fill="#e9dfc4"/><text x="146" y="112" text-anchor="middle" fill="#f1e8d0" font-family="Jua" font-weight="700" font-size="20" transform="rotate(-2 146 112)">여행수첩</text></g></svg>
 <svg class="fruit" viewBox="0 0 150 110"><defs><radialGradient id="or" cx=".36" cy=".3" r=".75"><stop offset="0" stop-color="#ffc163"/><stop offset=".5" stop-color="#f28a1e"/><stop offset="1" stop-color="#c25a08"/></radialGradient></defs><ellipse cx="96" cy="62" rx="41" ry="36" fill="url(#or)"/><ellipse cx="45" cy="70" rx="38" ry="33" fill="url(#or)"/><path d="M44 41c9-19 27-21 38-15-7 12-22 19-38 15z" fill="#3f7a3a"/><path d="M44 41c12-4 24-9 38-15" stroke="#27562a" stroke-width="1.500" fill="none"/><circle cx="44" cy="42" r="3.500" fill="#4d5b26"/><circle cx="98" cy="31" r="3" fill="#7a5a1c"/></svg>
-<svg class="pass" viewBox="0 0 290 170"><g transform="rotate(8 145 85)" font-family="Pretendard" font-weight="700"><path d="M22 34h240a8 8 0 018 8v26a9 9 0 000 18v32a8 8 0 01-8 8H22a8 8 0 01-8-8V86a9 9 0 000-18V42a8 8 0 018-8z" fill="#fffdf6"/><path d="M22 34h240a8 8 0 018 8v14H14V42a8 8 0 018-8z" fill="#1c6f86"/><text x="28" y="50" fill="#fff" font-size="12">탑승권</text><text x="28" y="98" fill="#1b2b27" font-size="27">제주</text><path d="M88 90q18-18 36 0" fill="none" stroke="#e8761c" stroke-width="3" stroke-dasharray="5 4"/><text id="passTo" x="131" y="98" fill="#1b2b27" font-size="27"></text><path d="M220 60v62" stroke="#c9c2ae" stroke-width="2" stroke-dasharray="4 4"/><path d="M233 68v46M238 68v46M244 68v46M248 68v46M255 68v46" stroke="#1b2b27" stroke-width="2.500"/></g></svg></div>
+<svg class="pass" viewBox="0 0 290 170"><g transform="rotate(8 145 85)" font-family="NanumSquareRound" font-weight="700"><path d="M22 34h240a8 8 0 018 8v26a9 9 0 000 18v32a8 8 0 01-8 8H22a8 8 0 01-8-8V86a9 9 0 000-18V42a8 8 0 018-8z" fill="#fffdf6"/><path d="M22 34h240a8 8 0 018 8v14H14V42a8 8 0 018-8z" fill="#1c6f86"/><text x="28" y="50" fill="#fff" font-size="12">탑승권</text><text x="28" y="98" fill="#1b2b27" font-size="27">제주</text><path d="M88 90q18-18 36 0" fill="none" stroke="#e8761c" stroke-width="3" stroke-dasharray="5 4"/><text id="passTo" x="131" y="98" fill="#1b2b27" font-size="27"></text><path d="M220 60v62" stroke="#c9c2ae" stroke-width="2" stroke-dasharray="4 4"/><path d="M233 68v46M238 68v46M244 68v46M248 68v46M255 68v46" stroke="#1b2b27" stroke-width="2.500"/></g></svg></div>
 <main class="phones">
   <section class="screen on" id="s-home" aria-label="여행"><div class="in"></div></section>
-  <section class="screen" id="s-plan" aria-label="일정"><div class="in"></div></section>
-  <section class="screen" id="s-map" aria-label="지도"><div class="in"></div></section>
+  <div class="fold"><section class="screen" id="s-plan" aria-label="일정"><div class="in"></div></section>
+  <section class="screen" id="s-map" aria-label="지도"><div class="in"></div></section></div>
   <section class="screen" id="s-gate" aria-label="출입국"><div class="in"></div></section>
 </main></div>
 <dialog id="apps" aria-labelledby="appsT"><h2 id="appsT">직접 만든 여행 앱</h2><ul class="apps" id="appList"></ul><button class="btn o" type="button" data-close>닫기</button></dialog>
