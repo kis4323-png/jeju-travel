@@ -32,15 +32,17 @@
   const screen = (n, html) => { $(`#s-${n} .in`).innerHTML = html; };
   const out = 'target="_blank" rel="noopener"';
   const credit = (t) => t.mine ? '<span class="credit">직접 찍은 사진</span>' : t.credit ? `<a class="credit" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(t.credit[2])}" ${out}>사진 ${esc(t.credit[0])}, ${esc(t.credit[1])}</a>` : "";
-  const TAGS = { pick: "농부\n추천", hot: "HOT", been: "직접 다녀옴" };
-  const tag = (t) => { const p = window.PICKS.find((x) => x[0] === t.id); return p ? `<span class="tag ${p[1]}">${TAGS[p[1]]}</span>` : ""; };
+  /* 좁은 자리에는 괄호 앞 이름만 씁니다: 연태(옌타이) → 연태 */
+  const short = (t) => t.name.split("(")[0];
+  const TAGS = { pick: "농부\n추천", hot: "HOT", been: "직접 다녀옴", home: "우리 동네" };
+  const tag = (t) => (window.TAGS[t.id] || []).map((k) => `<span class="tag ${k}">${TAGS[k]}</span>`).join("");
   const chips = () => `<div class="chips" role="group" aria-label="지역">${REGIONS.map(([id, l]) => `<button type="button" data-region="${id}" aria-pressed="${id === region}">${l}</button>`).join("")}</div>`;
   const appRows = () => APPS.map(([u, n, d]) => `<li><a href="${u}" ${out}><span><b>${n}</b><small>${d}</small></span><u>열기</u></a></li>`).join("");
 
   function home() {
-    const list = T.filter((t) => t !== trip && (region === "all" || t.region === region));
+    const n = (t) => (window.TAGS[t.id] || []).length, list = T.filter((t) => t !== trip && (region === "all" || t.region === region)).sort((a, b) => n(b) - n(a));
     screen("home", head(TITLE, "", "h1") +
-      `<div class="cover">${pic(trip, trip.name)}${tag(trip)}${credit(trip)}<div class="t"><h2>${esc(trip.name)}</h2><p>${esc(trip.line)}</p></div></div>
+      `<div class="cover">${pic(trip, trip.name)}${credit(trip)}<div class="t">${tag(trip)}<h2>${esc(trip.name)}</h2><p>${esc(trip.line)}</p></div></div>
       <div class="nums"><button type="button" data-tab="plan">${icon("plan")}<b>${esc(trip.span)}</b>일정 보기</button><button type="button" data-tab="map">${icon("map")}<b>가는 길</b>지도 보기</button><button type="button" data-tab="gate">${icon("gate")}<b>${E[trip.entry].todo.length}가지</b>떠날 준비</button></div>
       <div class="lead"><a class="btn" href="${esc(trip.guide)}" ${out}>${trip === J ? "지도 플래너" : "현지 가이드"}</a><button class="btn o" type="button" data-tab="plan">추천 일정</button></div>
       <h3>어디로 떠날까요?</h3>${chips()}<div class="row">${list.map((t) => `<button type="button" data-trip="${t.id}"><span class="pic">${pic(t)}</span>${tag(t)}<b>${esc(t.name)}</b><small>${esc(t.span)}</small></button>`).join("")}</div>
@@ -85,9 +87,11 @@
       const line = (t) => { const b = sea(t.at); return `<path class="way" style="stroke-width:${(2 * k).toFixed(2)};stroke-dasharray:${(5 * k).toFixed(2)}" d="M${a.map((v) => v.toFixed(1)).join(" ")}Q${((a[0] + b[0]) / 2).toFixed(1)} ${((a[1] + b[1]) / 2 - 25 * k).toFixed(1)} ${b.map((v) => v.toFixed(1)).join(" ")}"/>`; };
       const pin = (t) => {
         const [x, y] = sea(t.at), at = `transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k.toFixed(3)})"`;
-        if (t === on) return `<g class="pin on" ${at}><circle class="ring" r="23"/>${t.photo ? `<image href="photos/${t.photo}.jpg" x="-32" y="-21" width="64" height="42" preserveAspectRatio="xMidYMid slice" clip-path="url(#cut)"/>` : ""}<text y="41">${esc(t.name)}</text></g>`;
+        /* 바로 아래에 다른 도시가 있으면 이름을 사진 위에 적습니다 */
+        const under = list.some((o) => { const [ox, oy] = sea(o.at); return o !== t && Math.abs(ox - x) < 45 * k && oy > y && oy - y < 60 * k; });
+        if (t === on) return `<g class="pin on" ${at}><circle class="ring" r="23"/>${t.photo ? `<image href="photos/${t.photo}.jpg" x="-32" y="-21" width="64" height="42" preserveAspectRatio="xMidYMid slice" clip-path="url(#cut)"/>` : ""}<text y="${under && region !== "all" ? -31 : 41}">${esc(short(t))}</text></g>`;
         const [lx, ly, an] = lab[t.label];
-        return `<g class="pin" data-pin="${t.id}" role="button" tabindex="0" aria-label="${esc(t.name)}" ${at}><circle class="hit" r="15"/><circle class="dot ring" r="6"/>${region === "all" ? "" : `<text x="${lx}" y="${ly}" style="text-anchor:${an};font-size:14px">${esc(t.name)}</text>`}</g>`;
+        return `<g class="pin" data-pin="${t.id}" role="button" tabindex="0" aria-label="${esc(t.name)}" ${at}><circle class="hit" r="15"/><circle class="dot ring" r="6"/>${region === "all" ? "" : `<text x="${lx}" y="${ly}" style="text-anchor:${an};font-size:14px">${esc(short(t))}</text>`}</g>`;
       };
       const base = region === "all" ? "" : `<g class="pin" transform="translate(${a[0].toFixed(1)} ${a[1].toFixed(1)}) scale(${k.toFixed(3)})"><circle r="5" style="fill:var(--citrus);stroke-width:2"/><text y="20" style="font-size:14px">제주</text></g>`;
       body = `<svg class="map" viewBox="${vb.map((v) => v.toFixed(1)).join(" ")}" role="group" aria-label="여행지 지도"><defs><clipPath id="cut"><circle r="21"/></clipPath></defs><use href="#sea"/>${on && on !== J ? line(on) : ""}${base}${list.filter((t) => t !== on).map(pin).join("")}${on ? pin(on) : ""}</svg>`;
@@ -122,7 +126,7 @@
     });
   }
   /* 모래 위 탑승권에 고른 여행지를 적습니다 */
-  function pass() { const e = $("#passTo"), n = trip === J ? "성산" : trip.name; e.textContent = n; e.setAttribute("font-size", Math.min(27, 84 / n.length)); }
+  function pass() { const e = $("#passTo"), n = trip === J ? "성산" : short(trip); e.textContent = n; e.setAttribute("font-size", Math.min(27, 84 / n.length)); }
   function all() { home(); plan(); map(); gate(); tabs(); pass(); }
   /* 넓은 화면에서 누른 휴대폰을 정면으로 세웁니다 */
   function front(s) { const d = s && (s.closest(".fold") || s); $$(".phones>*").forEach((x) => x.classList.toggle("front", x === d)); }
@@ -178,7 +182,7 @@
     if (e.target.dataset.todo) store.set("todo-" + trip.entry, $$("[data-todo]:checked").map((c) => c.dataset.todo).join(","));
   });
   $("#agencyF").addEventListener("submit", (e) => { e.preventDefault(); const n = e.target.an.value.trim(); if (n) window.open("../agency-sample/m/?an=" + encodeURIComponent(n), "_blank", "noopener"); });
-  $("#picks").innerHTML = window.PICKS.slice(0, 3).map(([id]) => T.find((t) => t.id === id)).filter(Boolean).map((t) => `<button type="button" data-trip="${t.id}"><span class="pic">${pic(t)}</span>${tag(t)}<b>${esc(t.name)}</b></button>`).join("");
+  $("#picks").innerHTML = window.PICKS.map((id) => T.find((t) => t.id === id)).filter(Boolean).map((t) => `<button type="button" data-trip="${t.id}"><span class="pic">${pic(t)}</span>${tag(t)}<b>${esc(short(t))}</b></button>`).join("");
   $("#appList").innerHTML = appRows(); $("#count").textContent = T.length;
   all();
 })();

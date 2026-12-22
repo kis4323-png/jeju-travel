@@ -23,7 +23,7 @@ window.TRIPS = [
     {"title":"금편계곡 산책과 장자제 대협곡 유리다리","stops":[["09:00","금편계곡 트레킹","피톤치드 힐링"],["12:00","현지 죽순 요리와 훈육 볶음 점심"],["14:30","대협곡 300m 상공 유리다리 건너기 체험"],["19:00","매력상서(민속쇼) 관람"]]},
     {"title":"황룡동굴 탐방 및 귀국","stops":[["09:00","종유석이 가득한 황룡동굴 보트 투어"],["12:00","공항 이동"],["14:00","귀국 항공편"]]}
    ]},
-  {"id":"yantai","name":"옌타이","region":"cn","span":"3박 4일","entry":"cn","photo":"yantai","at":[121.45,37.46],"label":"t","line":"바다 향기와 와인 향이 어우러진 해양 문화 도시","guide":"../../china-travel/?city=yantai","credit":["HaoLinFotos","CC BY-SA 4.0","Yantai2017.jpg"],"book":[["옌타이 힐튼 2박 3일 노쇼핑 (인기)","https://naver.me/FuNDjErP"],["옌타이 핵심 2박 3일 (실속)","https://naver.me/xWI4ZPAP"]],
+  {"id":"yantai","name":"연태(옌타이)","region":"cn","span":"3박 4일","entry":"cn","photo":"yantai","at":[121.45,37.46],"label":"t","line":"바다 향기와 와인 향이 어우러진 해양 문화 도시","guide":"../../china-travel/?city=yantai","credit":["HaoLinFotos","CC BY-SA 4.0","Yantai2017.jpg"],"book":[["옌타이 힐튼 2박 3일 노쇼핑 (인기)","https://naver.me/FuNDjErP"],["옌타이 핵심 2박 3일 (실속)","https://naver.me/xWI4ZPAP"]],
    "days": [
     {"title":"옌타이 입성과 조양가 와인 산책","stops":[["12:30","공항 도착 후 시내 이동"],["15:00","조양가 레트로 거리 카페 투어"],["17:00","장유 와인박물관 지하 저장고 견학"],["19:00","빈하이 광장 해변 해산물 식당"]]},
     {"title":"옌타이산 바다 파노라마와 어인마두","stops":[["09:30","옌타이산 등대 올라 황해 바다 전망"],["12:00","루씨 끄어다탕과 굴전 점심"],["14:30","어인마두(피셔맨스 워프) 바다 산책"],["18:00","야간 해변 라이트쇼 감상"]]},
@@ -448,6 +448,11 @@ window.ENTRY = {
   ]
  }
 };
-/* 표지에 올릴 추천 여행지와 표시입니다. 도시 id 와 표시만 바꾸면 됩니다.
-   pick = 농부 추천, hot = HOT, been = 직접 다녀옴(직접 찍은 사진이 있는 곳에만). 표지에는 앞에서부터 세 곳이 나옵니다 */
-window.PICKS = [["jeju", "pick"], ["qingdao", "been"], ["fukuoka", "hot"]];
+/* 여행지에 붙이는 표시입니다. pick = 농부 추천, hot = HOT, been = 직접 다녀옴, home = 우리 동네
+   사진을 직접 찍었는지는 여행지의 mine 값으로 따로 표시합니다 */
+window.TAGS = {
+  yantai: ["pick", "hot", "been"], qingdao: ["been"], fukuoka: ["been"], beijing: ["been"], shanghai: ["been"], taipei: ["been"],
+  jeju: ["home"]
+};
+/* 표지에 사진으로 올릴 여행지 세 곳 */
+window.PICKS = ["yantai", "qingdao", "fukuoka"];

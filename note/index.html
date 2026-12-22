@@ -136,11 +136,13 @@ dialog input,dialog select{min-height:48px;border:1px solid #82958d;border-radiu
 .picks .pic{display:block;overflow:hidden;background:var(--sea);border-radius:2px}.picks .pic>*{width:100%;height:100%;object-fit:cover;display:block}
 .picks b{display:block;font:700 17px/1.35 var(--d);margin-top:4px}
 .tag{position:absolute;z-index:2;font:700 13px/1.15 var(--d);white-space:nowrap;text-align:center;box-shadow:0 2px 5px rgba(20,34,40,.35)}
-.tag.hot,.tag.been{padding:5px 9px 4px;border-radius:12px;color:#fff}.tag.hot{background:#c8400e}.tag.been{background:var(--green)}
+.tag.hot,.tag.been,.tag.home{padding:5px 9px 4px;border-radius:12px;color:#fff}.tag.hot{background:#c8400e}.tag.been,.tag.home{background:var(--green)}
 .tag.pick{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#f7941e;color:#3a1c05;transform:rotate(-8deg);white-space:pre}
 .tag.pick::before{content:"";position:absolute;left:21px;top:-7px;width:17px;height:10px;background:#3f7a3a;border-radius:0 100% 0 100%}
-.picks .tag{left:-7px;top:-9px}.picks .tag.pick{left:-13px;top:-15px}
-.row button{position:relative}.row .tag{left:7px;top:7px}.row .tag.pick{top:9px}.cover .tag{left:12px;top:14px}
+/* 사진 위 자리: 농부 추천은 왼쪽 위, HOT은 오른쪽 위, 직접 다녀옴은 사진 왼쪽 아래 */
+.tag.hot{right:7px;top:7px}.tag.pick{left:7px;top:9px}.row button{position:relative}.row .tag.been,.row .tag.home{left:7px;top:123px}
+.picks .tag.pick{left:-13px;top:-15px}.picks .tag.hot{right:-7px;top:-9px}.picks .tag.been,.picks .tag.home{left:10px;bottom:38px;font-size:12px;padding:4px 7px 3px}
+.cover .t .tag{position:static;display:inline-block;margin:0 6px 6px 0;vertical-align:middle}.cover .t .tag.pick{position:relative;left:auto;top:auto;display:inline-grid}
 /* 휴대폰 첫 화면: 사이트 주소로 바로 들어오면 바닷가 표지를 먼저 보여 줍니다 (?trip= 링크는 건너뜀) */
 @media(max-width:899px){
   .hello .phones,.hello .intro .go>:first-child{display:none}
@@ -235,10 +237,10 @@ if(!/[?&]trip=/.test(location.search)&&!(history.state&&history.state.app))docum
   <p class="cost">한 화면 홈페이지 <b>49,000원</b>부터, 여행사 샘플 구성은 <b>99,000원</b> (부가세 포함)</p>
   <a class="btn o" href="https://kis4323-png.github.io/jejusns/#contact" target="_blank" rel="noopener">제작 문의하기</a><button class="btn o" type="button" data-close>닫기</button></dialog>
 <div class="toast" id="toast" role="status"></div>
-<script src="data.js?v=202612221605"></script><script src="app.js?v=202612221605"></script>
+<script src="data.js?v=202612221615"></script><script src="app.js?v=202612221615"></script>
 <script>
 /* 고칠 때마다 이 값과 위의 ?v=, version.json 을 같은 값으로 바꾸면 예전 화면이 남은 브라우저가 스스로 새로 열립니다 */
 (async()=>{try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.json()).v,u=new URL(location.href);
-if(v!=="202612221605"&&u.searchParams.get("v")!==v){u.searchParams.set("v",v);location.replace(u)}}catch(e){/* 연결이 없으면 그대로 봅니다 */}})();
+if(v!=="202612221615"&&u.searchParams.get("v")!==v){u.searchParams.set("v",v);location.replace(u)}}catch(e){/* 연결이 없으면 그대로 봅니다 */}})();
 </script>
 </body></html>
