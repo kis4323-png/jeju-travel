@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>샘플여행사 | 제주로 오는 길, 제주에서 떠나는 길</title>
+<meta name="description" content="제주 여행사 홈페이지 제작 샘플입니다. 실제 예약은 받지 않습니다.">
+<style>
+@font-face{font-family:"Jeju Gothic";src:url(fonts/JejuGothic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Pretendard;font-weight:400;src:url(fonts/Pretendard-Regular.subset.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Pretendard;font-weight:700;src:url(fonts/Pretendard-Bold.subset.woff2) format("woff2");font-display:swap}
+:root{--main:#0b5a7d;--on:#fff;--on2:#cfe4ec;--land:#dcebcf;--hill:#b9d3a4;--accent:#ff8a2b;--onacc:#2a1400;--deep:#0b4a67;--soft:#e9f3f7;--line:#c9dce4;--text:#14262e;--mute:#516670;--d:"Jeju Gothic",Pretendard,sans-serif}
+[data-theme=citrus]{--main:#f59a2f;--on:#2b1500;--on2:#4a2800;--land:#fff1cf;--hill:#f7d58f;--accent:#0b5a7d;--onacc:#fff;--deep:#8f4300;--soft:#fff3e2;--line:#f0d5b0;--text:#2a1c10;--mute:#6f5a47}
+[data-theme=oreum]{--main:#2c5b3c;--on:#fff;--on2:#d3e4d5;--land:#eaf0cd;--hill:#c6d69a;--accent:#ffc233;--onacc:#2a1d00;--deep:#264f34;--soft:#ecf3e8;--line:#cfdfca;--text:#18261c;--mute:#526156}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 17px/1.65 Pretendard,"Apple SD Gothic Neo",sans-serif;color:var(--text);background:#fff;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.3;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,42px);color:var(--deep)}
+h3{font-size:22px}
+p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.w{max-width:1180px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:8px;border:0;background:var(--accent);color:var(--onacc);font-weight:700;text-decoration:none}
+.btn.line{background:none;border:2px solid var(--deep);color:var(--deep)}
+/* 시안 안내 */
+.band{background:var(--text);color:#fff;font-size:15px}
+.band .w{display:flex;gap:8px 20px;align-items:center;justify-content:space-between;min-height:48px;padding-top:6px;padding-bottom:6px}
+.band button{flex:none;border:1px solid #fff;background:none;color:#fff;border-radius:6px;min-height:36px;padding:0 14px;font-weight:700}
+/* 머리글 */
+header{position:sticky;top:0;z-index:20;background:var(--main);color:var(--on)}
+header .w{display:flex;align-items:center;gap:28px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font:400 22px/1.2 var(--d);text-decoration:none;min-width:0;margin-right:auto}
+.logo svg{flex:none;width:38px}
+.logo span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+nav{display:flex;gap:24px}
+nav a{text-decoration:none;white-space:nowrap}
+nav a:hover{text-decoration:underline;text-underline-offset:6px}
+header .btn{min-height:42px;padding:0 18px;flex:none}
+/* 첫 화면 */
+.hero{background:var(--main);color:var(--on);overflow:hidden}
+.hero .w{display:grid;grid-template-columns:minmax(300px,4fr) 7fr;gap:12px 36px;align-items:center;padding-top:28px;padding-bottom:44px}
+h1{font-size:clamp(32px,3.7vw,46px);line-height:1.3}
+.hero .sub{margin:18px 0 26px;color:var(--on2);max-width:26em}
+.way{display:grid;gap:10px;margin-bottom:22px}
+.way button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;min-height:58px;padding:8px 18px;border-radius:8px;border:2px solid var(--on2);background:none;color:var(--on);font-weight:700}
+.way button small{font-weight:400;font-size:15px}
+.way button[aria-pressed=true]{background:var(--on);color:var(--main);border-color:var(--on)}
+[data-theme=citrus] .way button[aria-pressed=true]{color:#fff}
+.map{width:100%;height:auto;display:block;overflow:visible}
+.isle{fill:var(--land);transition:transform .7s ease;transform-origin:480px 300px}
+.isle.far{transform:scale(.5)}
+.cmap{background:var(--main);border-radius:8px;padding:22px 26px 10px;margin-bottom:26px}
+.hill{fill:none;stroke:var(--hill);stroke-width:5}
+.hl{fill:var(--deep);font:400 19px var(--d);text-anchor:middle}
+.route{fill:none;stroke:var(--accent);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.route.go{stroke-dasharray:1;stroke-dashoffset:1;animation:go 1.3s ease-out forwards}
+@keyframes go{to{stroke-dashoffset:0}}
+.pin circle{fill:var(--accent);stroke:#fff;stroke-width:4}
+.pin .n{fill:var(--onacc);font:700 21px Pretendard;text-anchor:middle}
+.pin .l{fill:var(--text);font:700 23px Pretendard;paint-order:stroke;stroke:var(--land);stroke-width:7;stroke-linejoin:round}
+.pin.out .l{fill:var(--on);stroke:var(--main);font:400 32px var(--d)}
+/* 상품 */
+section{padding:84px 0}
+.course{display:grid;grid-template-columns:minmax(260px,4fr) 7fr;gap:48px}
+.pick{display:grid;gap:0;margin-top:26px;border-top:2px solid var(--deep)}
+.pick button{display:grid;grid-template-columns:1fr auto;gap:0 12px;text-align:left;padding:18px 14px;border:0;border-bottom:1px solid var(--line);background:none}
+.pick b{font:400 21px/1.4 var(--d)}
+.pick span{color:var(--mute);font-size:16px}
+.pick em{font-style:normal;align-self:start;padding-top:3px}
+.pick button[aria-pressed=true]{background:var(--soft);box-shadow:inset 5px 0 var(--accent)}
+.days{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.days button{min-height:44px;padding:0 20px;border-radius:22px;border:1px solid var(--deep);background:#fff;color:var(--deep);font-weight:700}
+.days button[aria-pressed=true]{background:var(--deep);color:#fff}
+.stops{list-style:none;margin:0;padding:0}
+.stops li{display:grid;grid-template-columns:40px 1fr auto;gap:2px 16px;padding:0 0 26px;position:relative}
+.stops li:not(:last-child)::before{content:"";position:absolute;left:18px;top:36px;bottom:0;width:4px;background:var(--accent)}
+.stops i{grid-row:span 2;width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--onacc);display:grid;place-items:center;font-style:normal;font-weight:700}
+.stops b{font-size:20px;line-height:1.5}
+.stops a{font-size:15px;color:var(--deep);padding:6px 0}
+.stops p{color:var(--mute);grid-column:2/4}
+.buy{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;background:var(--soft);padding:22px 24px;border-radius:8px;margin-top:6px}
+.buy strong{font:400 27px var(--d);color:var(--deep)}
+.buy small{display:block;font-size:15px;color:var(--mute)}
+/* 해외 탑승권 */
+.over{background:var(--soft)}
+.passes{display:grid;gap:18px;margin-top:34px}
+.pass{display:grid;grid-template-columns:270px 1fr 250px;background:#fff;border-radius:14px}
+.pass>div{padding:26px 28px}
+.pass>div+div{border-left:3px dotted var(--line)}
+.pass .fly{display:flex;align-items:center;gap:12px;font:400 34px var(--d);color:var(--deep)}
+.pass .fly svg{flex:1;height:20px;min-width:40px}
+.pass .fly+p{color:var(--mute);font-size:16px;margin-top:6px}
+.pass ul{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:2px 22px;color:var(--mute)}
+.pass .end{display:grid;gap:10px;align-content:center}
+.pass .end strong{font:400 23px var(--d)}
+.pass .end a{color:var(--deep);font-weight:700}
+.pass .end .btn{color:var(--onacc);min-height:44px}
+/* 일정표 체험 */
+.live{display:grid;grid-template-columns:1fr 372px;gap:40px 72px;align-items:center}
+.live .lead{margin:16px 0 28px;color:var(--mute);max-width:34em}
+form{display:grid;gap:18px}
+label,.lab{display:grid;gap:6px;font-weight:700}
+input,select{min-height:50px;border:1px solid #7f939c;border-radius:8px;padding:0 14px;background:#fff;width:100%;font-weight:400;font-size:17px}
+.desk{border:2px solid var(--deep);border-radius:10px;padding:24px;max-width:520px}
+.desk h3{color:var(--deep)}
+.phone{background:#101a1f;border-radius:44px;padding:13px;width:372px;max-width:100%;margin:0 auto}
+.scr{background:#fff;border-radius:32px;overflow:hidden;height:640px;display:flex;flex-direction:column}
+.ph{background:var(--main);color:var(--on);padding:22px 20px 14px}
+.ph b{font:400 20px var(--d);display:block}
+.ph p{font-size:15px;color:var(--on2)}
+.pt{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);flex:none}
+.pt button{min-height:48px;border:0;background:none;color:var(--mute);font-weight:700}
+.pt button[aria-pressed=true]{color:var(--deep);box-shadow:inset 0 -4px var(--accent)}
+.pb{flex:1;overflow:auto;padding:16px 20px;font-size:16px}
+.pb li{padding:11px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:62px 1fr}
+.pb ul{list-style:none;margin:0;padding:0}
+.pb li p{color:var(--mute);font-size:15px;grid-column:2}
+.pb .new{background:var(--soft);margin:0 -20px;padding:11px 20px;box-shadow:inset 5px 0 var(--accent)}
+.pb .st{color:var(--deep);font-size:15px;font-weight:700;margin-bottom:6px}
+.pb.g{padding:0;overflow:hidden}
+.pb iframe{border:0;width:100%;height:100%;display:block}
+.pcall{border:0;background:var(--accent);color:var(--onacc);font-weight:700;min-height:54px;flex:none}
+/* 견적 */
+.quote{background:var(--main);color:var(--on)}
+.quote h2{color:var(--on)}
+.quote .w{display:grid;grid-template-columns:1fr 1fr;gap:36px 64px}
+.quote .lead{color:var(--on2);margin-top:12px}
+.quote form{margin-top:26px;grid-template-columns:1fr 1fr}
+.quote form .f{grid-column:1/-1}
+.quote input,.quote select{border:0;color:#14262e}
+.note{background:#fff;color:#14262e;border-radius:8px;padding:28px;align-self:center}
+.note pre{font:inherit;white-space:pre-wrap;margin:14px 0 22px}
+.note .row{display:flex;flex-wrap:wrap;gap:10px}
+.note small{display:block;margin-top:14px;font-size:15px;color:#516670}
+/* 제휴 */
+.dis{margin-top:14px;padding:12px 16px;background:var(--soft);border-radius:8px;max-width:48em}
+.aff{display:grid;grid-template-columns:repeat(3,1fr);margin-top:28px;border-top:2px solid var(--deep)}
+.aff a,.aff button{display:block;text-align:left;text-decoration:none;border:0;background:none;padding:24px 24px 24px 0}
+.aff>*+*{border-left:1px solid var(--line)!important;padding-left:24px!important}
+.aff b{display:block;font:400 22px/1.5 var(--d)}
+.aff span{display:block;color:var(--mute)}
+.aff u{display:block;margin-top:14px;font-weight:700;color:var(--deep);text-underline-offset:5px}
+/* 회사 */
+.about{padding-top:0}
+.about .w{display:grid;grid-template-columns:5fr 6fr;gap:52px;align-items:center}
+.about img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block}
+.about p{margin-top:16px}
+footer{background:var(--text);color:#d7e0e3;font-size:15px;padding:40px 0 44px}
+footer b{color:#fff;font:400 20px var(--d)}
+footer p{margin-top:10px}
+.bar{display:none}
+dialog{border:0;border-radius:12px;padding:28px;width:min(460px,calc(100vw - 32px));color:var(--text)}
+dialog::backdrop{background:rgba(10,25,32,.65)}
+dialog form{margin-top:18px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border:0;padding:0;margin:0}
+.cols label{position:relative;display:grid;place-items:center;min-height:62px;border-radius:8px;cursor:pointer}
+.cols input{position:absolute;opacity:0;inset:0;min-height:0}
+.cols label:has(:checked){outline:3px solid #14262e;outline-offset:2px}
+.toast{position:fixed;left:50%;bottom:96px;translate:-50% 0;background:#14262e;color:#fff;padding:14px 22px;border-radius:8px;z-index:50;width:max-content;max-width:calc(100vw - 40px);visibility:hidden;opacity:0;transition:opacity .2s}
+.toast.on{visibility:visible;opacity:1}
+@media(max-width:1000px){nav{display:none}.pass{grid-template-columns:1fr 1fr}.pass .end{grid-column:1/-1;border-left:0!important;border-top:3px dotted var(--line)}}
+@media(max-width:820px){
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  .w{padding:0 20px}section{padding:60px 0}
+  header .btn{display:none}
+  .hero .w,.course,.live,.quote .w,.about .w{grid-template-columns:minmax(0,1fr)}
+  .hero .w{padding-top:18px;padding-bottom:32px}
+  .hero .sub{margin:12px 0 18px}
+  .map{width:calc(100% + 16px);margin:0 -8px}
+  .pin .l{font-size:34px;stroke-width:10}.pin.out .l{font-size:42px}.pin .n{font-size:28px}.hl{font-size:26px}.cmap{padding:12px 14px 4px}.cmap .map{width:100%;margin:0}
+  .pass{grid-template-columns:1fr}.pass>div{padding:20px}.pass>div+div{border-left:0;border-top:3px dotted var(--line)}
+  .aff{grid-template-columns:1fr}.aff>*{padding:18px 0!important}.aff>*+*{border-left:0!important;border-top:1px solid var(--line)!important}
+  .bar{position:fixed;inset:auto 0 0;z-index:30;display:grid;grid-template-columns:1fr 1fr;background:#fff;padding:7px 10px calc(7px + env(safe-area-inset-bottom));gap:8px;border-top:1px solid var(--line)}
+  .band .w{font-size:14px}
+}
+@media(max-width:480px){.quote form{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.route.go{animation:none;stroke-dashoffset:0}.isle{transition:none}.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="band" id="band"><div class="w"><span id="bandText"></span><button type="button" id="openSet">우리 회사 이름으로 보기</button></div></div>
+<header><div class="w">
+  <a class="logo" href="#top"><svg viewBox="0 0 38 26" aria-hidden="true"><path d="M0 24C8 22 10 8 15 5c3-1.500 5-1.500 8 0 5 3 7 17 15 19z" fill="currentColor"/><circle cx="31" cy="6" r="5" fill="var(--accent)"/></svg><span data-an></span></a>
+  <nav aria-label="주요 메뉴"><a href="#jeju">제주 여행</a><a href="#over">해외여행</a><a href="#live">손님 일정표</a><a href="#company">회사 소개</a></nav>
+  <a class="btn" href="#quote">견적 문의</a>
+</div></header>
+<main id="top">
+<div class="hero"><div class="w">
+  <div>
+    <h1>제주로 오는 길,<br>제주에서 떠나는 길</h1>
+    <p class="sub">제주에 있는 <span id="who"></span> 일정부터 차량, 돌아오는 날까지 직접 챙깁니다.</p>
+    <div class="way" role="group" aria-label="여행 방향">
+      <button type="button" data-way="in">제주로 오는 여행 <small id="wayIn"></small></button>
+      <button type="button" data-way="out">제주에서 떠나는 여행 <small id="wayOut"></small></button>
+    </div>
+  </div>
+  <svg class="map" id="map" viewBox="0 0 960 590" role="img" aria-labelledby="mapT"><title id="mapT">제주 여행 지도</title>
+    <defs><g id="isle"><path d="M899 117L896 120L897 124L904 123L908 124L912 128L912 133L908 144L910 151L906 155L901 155L899 163L903 167L910 166L908 167L910 174L920 180L926 176L926 181L921 186L923 188L922 193L924 199L929 196L933 187L929 183L931 176L930 175L938 174L938 167L939 187L949 193L950 198L947 200L941 197L937 192L934 193L923 208L923 221L926 227L933 229L939 235L931 244L924 239L926 234L924 228L916 229L918 238L913 243L914 247L910 251L910 257L907 267L900 273L906 278L904 287L878 298L872 308L864 314L863 316L867 316L867 319L860 325L862 328L860 329L861 339L856 346L851 349L850 356L848 354L847 357L847 361L840 364L839 363L833 368L832 374L834 378L839 379L837 381L838 386L832 387L823 401L808 406L801 403L791 411L788 406L785 409L773 409L765 405L756 404L750 413L743 415L741 424L736 426L733 430L725 434L723 440L716 444L713 444L705 439L703 443L697 442L691 446L682 446L666 453L651 455L642 454L641 459L633 453L627 454L624 449L619 449L622 456L607 457L601 460L600 464L602 466L598 470L598 472L591 474L590 477L585 476L584 481L575 483L575 491L573 494L557 498L552 503L545 501L542 498L542 495L536 491L532 493L527 489L516 492L514 496L519 502L515 506L518 502L508 496L507 492L505 498L509 498L511 503L495 494L487 498L483 494L475 497L461 495L459 500L455 501L449 509L435 511L433 507L427 506L418 512L411 513L411 518L409 519L404 518L393 508L394 504L393 500L388 494L379 494L371 500L366 497L361 503L356 503L350 500L343 491L332 490L306 503L294 505L291 510L284 508L284 511L280 507L278 500L276 504L271 501L264 503L258 501L239 507L248 503L246 497L239 495L226 501L224 506L220 507L217 515L214 515L217 513L214 513L205 520L196 544L199 547L201 555L193 557L190 550L179 553L181 556L175 559L163 552L166 544L165 538L156 537L157 540L161 542L157 541L149 526L151 524L147 527L139 521L131 503L125 502L114 492L104 492L95 488L72 469L68 457L56 448L56 437L49 432L47 426L49 419L55 415L50 404L56 390L54 381L49 379L49 373L52 370L48 366L54 360L54 354L56 356L60 354L56 354L56 351L59 350L57 352L61 354L69 349L72 333L77 332L87 322L92 324L98 319L99 314L107 310L110 306L109 300L114 297L119 289L132 290L134 282L138 283L141 278L150 274L151 270L148 270L151 268L152 263L157 265L159 263L158 260L155 263L153 254L156 258L160 253L164 252L162 244L159 246L159 251L158 252L152 252L159 251L158 246L161 241L163 244L166 243L163 228L165 225L176 227L183 217L188 216L190 214L198 216L203 210L207 211L214 203L219 193L216 185L222 179L232 184L243 180L246 183L251 183L254 178L265 174L269 168L276 166L286 168L296 159L299 159L306 152L312 152L316 160L323 161L326 157L331 158L334 152L346 150L345 148L353 143L352 145L354 146L369 143L374 139L381 141L384 137L382 134L384 132L392 131L395 133L395 128L399 130L398 126L418 123L421 114L430 109L436 110L438 114L454 116L458 111L474 114L476 112L473 108L478 110L486 106L485 97L490 104L498 104L498 106L491 108L495 109L505 106L508 100L512 104L517 100L519 102L522 103L522 103L523 99L527 99L525 100L529 103L535 103L540 98L541 92L549 86L556 89L566 88L568 85L592 88L594 82L591 80L592 76L597 75L603 61L609 64L607 70L611 70L613 65L622 75L629 79L637 76L638 70L642 65L645 66L649 71L655 71L666 65L686 64L689 58L697 58L701 54L708 58L711 62L719 61L718 58L712 58L713 55L733 59L738 57L738 48L742 47L746 48L745 49L753 48L753 54L758 47L760 50L763 48L764 51L774 55L780 62L792 58L798 55L798 53L814 56L812 63L816 68L813 72L815 78L824 84L829 91L841 93L845 99L853 103L856 102L857 98L864 95L876 97L878 101L889 101L904 109L898 113ZM125 259L129 262L127 267L122 270L118 267L118 260ZM170 655L172 657L173 666L170 672L166 664ZM120 251L120 248L122 248L119 255L118 251L120 246Z"/>
+    <g id="hills"></g></g></defs><use href="#isle" class="isle" id="big"/><g id="draw"></g>
+  </svg>
+</div></div>
+
+<section id="jeju"><div class="w course">
+  <div><h2>제주 여행 코스</h2><div class="pick" id="pick"></div></div>
+  <div><div class="days" id="days" role="group" aria-label="일차 선택"></div><div class="cmap"><svg class="map" id="cmap" viewBox="0 0 960 590" role="img" aria-labelledby="cmapT"><title id="cmapT">코스 지도</title><use href="#isle" class="isle"/><g id="cdraw"></g></svg></div><ol class="stops" id="stops"></ol><div class="buy" id="buy"></div></div>
+</div></section>
+
+<section id="over" class="over"><div class="w"><h2>제주에서 떠나는 해외여행</h2><div class="passes" id="passes"></div></div></section>
+
+<section id="live"><div class="w live">
+  <div>
+    <h2>일정이 바뀌면 손님 휴대폰의 일정표도 바뀝니다</h2>
+    <p class="lead">계약하신 손님께 링크 하나를 보내 드립니다. 일정과 현지 가이드가 한곳에 있고, 바뀐 내용은 같은 링크에서 바로 보입니다.</p>
+    <form class="desk" id="desk">
+      <h3>여행사 담당자 화면 체험</h3>
+      <label>집합 시간<select name="t"><option>09:30</option><option selected>10:00</option><option>10:30</option><option>11:00</option></select></label>
+      <label>집합 장소<select name="p"><option>호텔 1층 로비</option><option>호텔 정문 버스 앞</option><option>수영장 옆 출입구</option></select></label>
+      <label>손님께 전할 말<input name="m" maxlength="40" value="비 소식이 있으니 우산을 챙겨 주세요"></label>
+      <button class="btn">손님 일정표에 반영</button>
+    </form>
+  </div>
+  <div class="phone"><div class="scr">
+    <div class="ph"><b data-an></b><p>다낭 3박 5일, 2일차</p></div>
+    <div class="pt" role="group" aria-label="일정표 화면"><button type="button" data-pt="plan" aria-pressed="true">오늘 일정</button><button type="button" data-pt="guide" aria-pressed="false">현지 가이드</button></div>
+    <div class="pb" id="pb" aria-live="polite"></div>
+    <button class="pcall" type="button" data-call>담당자에게 전화</button>
+  </div></div>
+</div></section>
+
+<section class="quote" id="quote"><div class="w">
+  <div><h2>어떤 여행을 원하세요?</h2><p class="lead">고르시면 문의 내용이 정리됩니다. 이름과 연락처는 이 페이지에 저장하지 않습니다.</p>
+    <form id="qf">
+      <label class="f">여행 상품<select name="c" id="qc"></select></label>
+      <label>출발일<input type="date" name="d"></label>
+      <label>인원<input type="number" name="n" min="1" max="200" value="10" inputmode="numeric"></label>
+      <label>차량<select name="v"><option>추천해 주세요</option><option>승합차</option><option>25인승 버스</option><option>45인승 버스</option><option>필요 없음</option></select></label>
+      <label>중요한 점<select name="w"><option>여유로운 일정</option><option>맛있는 식사</option><option>아이와 함께</option><option>어르신과 함께</option><option>합리적인 비용</option></select></label>
+    </form></div>
+  <div class="note"><h3>이렇게 문의합니다</h3><pre id="msg"></pre><div class="row"><button class="btn" type="button" id="send">문의 내용 복사</button><button class="btn line" type="button" data-call>전화 상담</button></div><small id="sendNote">복사한 뒤 카카오톡 상담창에 붙여 넣어 주세요.</small></div>
+</div></section>
+
+<section id="prep"><div class="w"><h2>출발 전에 챙길 것</h2><p class="dis" id="dis"></p><div class="aff" id="aff"></div></div></section>
+
+<section class="about" id="company"><div class="w">
+  <img src="citrus.jpg" alt="제주 하우스에서 자라는 귤" loading="lazy" width="1000" height="750">
+  <div><h2>제주에 사무실이 있는 여행사입니다</h2><p>예약한 뒤에도 같은 담당자가 안내합니다. 날씨나 항공편이 바뀌면 일정을 다시 맞추고 손님 일정표에 반영합니다.</p><p>이 자리에는 대표 인사말, 사무실 사진과 오시는 길이 들어갑니다.</p></div>
+</div></section>
+</main>
+<footer><div class="w"><b data-an></b><p id="biz"></p><p id="terms"></p><p>홈페이지 제작: <a href="https://kis4323-png.github.io/jejusns/" target="_blank" rel="noopener">제주소셜농부</a></p></div></footer>
+<div class="bar"><button class="btn line" type="button" data-call>전화 상담</button><a class="btn" href="#quote">견적 문의</a></div>
+<dialog id="set" aria-labelledby="setT"><h3 id="setT">우리 회사 이름으로 보기</h3><form id="sf">
+  <label>여행사 이름<input name="an" maxlength="20" required placeholder="예: 우리여행사"></label>
+  <label>대표 전화 (선택)<input name="at" type="tel" maxlength="16" placeholder="064-000-0000"></label>
+  <div class="lab">대표 색<fieldset class="cols" aria-label="대표 색"><label style="background:#0b5a7d;color:#fff"><input type="radio" name="theme" value="sea">바다</label><label style="background:#f59a2f;color:#2b1500"><input type="radio" name="theme" value="citrus">감귤</label><label style="background:#2c5b3c;color:#fff"><input type="radio" name="theme" value="oreum">오름</label></fieldset></div>
+  <button class="btn">바꿔 보기</button><button class="btn line" type="button" id="copyLink">시안 링크 복사</button><button class="btn line" type="button" id="closeSet">닫기</button>
+</form></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body></html>
