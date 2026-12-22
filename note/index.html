@@ -108,7 +108,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .chips button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
 .biz{background:var(--green);color:#fff;border-radius:16px;padding:20px;margin-bottom:26px}.biz p{color:#e2efeb;margin-bottom:14px}.in .biz h3{margin-bottom:6px}.biz .btn{background:#fff;color:var(--green);width:100%}
 .mapchips{padding:0 18px}.mapchips .chips{margin-bottom:0;padding-bottom:12px}
-.day{font:700 20px/1.4 var(--d);margin-bottom:16px}.wide{height:180px;border-radius:12px;margin-bottom:20px}
+.day{font:700 20px/1.4 var(--d);margin-bottom:16px}.wide{height:180px;border-radius:12px}figure{margin:0 0 20px}figcaption{color:var(--mute);font-size:14px;margin-top:6px}
 .pin .dot{stroke-width:2}.pin .hit{fill:transparent;stroke:none}
 #agency>*+*{margin-top:14px}#agency .btn,#apps>.btn{width:100%}.cost{background:var(--wash);border-radius:10px;padding:10px 14px}
 /* 아래 메뉴 */
@@ -237,10 +237,10 @@ if(!/[?&]trip=/.test(location.search)&&!(history.state&&history.state.app))docum
   <p class="cost">한 화면 홈페이지 <b>49,000원</b>부터, 여행사 샘플 구성은 <b>99,000원</b> (부가세 포함)</p>
   <a class="btn o" href="https://kis4323-png.github.io/jejusns/#contact" target="_blank" rel="noopener">제작 문의하기</a><button class="btn o" type="button" data-close>닫기</button></dialog>
 <div class="toast" id="toast" role="status"></div>
-<script src="data.js?v=202612221615"></script><script src="app.js?v=202612221615"></script>
+<script src="data.js?v=202612221630"></script><script src="app.js?v=202612221630"></script>
 <script>
 /* 고칠 때마다 이 값과 위의 ?v=, version.json 을 같은 값으로 바꾸면 예전 화면이 남은 브라우저가 스스로 새로 열립니다 */
 (async()=>{try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.json()).v,u=new URL(location.href);
-if(v!=="202612221615"&&u.searchParams.get("v")!==v){u.searchParams.set("v",v);location.replace(u)}}catch(e){/* 연결이 없으면 그대로 봅니다 */}})();
+if(v!=="202612221630"&&u.searchParams.get("v")!==v){u.searchParams.set("v",v);location.replace(u)}}catch(e){/* 연결이 없으면 그대로 봅니다 */}})();
 </script>
 </body></html>
