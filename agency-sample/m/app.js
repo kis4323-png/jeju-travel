@@ -7,7 +7,7 @@
   const cleanTel = (t) => (t || "").replace(/[^0-9+\-]/g, "").slice(0, 16);
   const subject = (w) => { const c = w.charCodeAt(w.length - 1) - 0xAC00; return w + (c >= 0 && c <= 11171 && c % 28 ? "이" : "가"); };
   const store = { get(k) { try { return localStorage.getItem("note-" + k) || ""; } catch (e) { return ""; } }, set(k, v) { try { localStorage.setItem("note-" + k, v); } catch (e) { /* 저장이 막힌 브라우저 */ } } };
-  let trip = T.find((t) => t.id === Q.get("trip")) || T[0], day = 0, tab = "home", scope = "", stop = 0, proposal = false;
+  let trip = T.find((t) => t.id === Q.get("trip")) || T.find((t) => t.id === "jeju") || T[0], day = 0, tab = "home", scope = "", stop = 0, proposal = false;
   const changes = {}; // 담당자 화면 체험에서 바꾼 일정. 새로 고치면 사라집니다.
 
   const wide = matchMedia("(min-width:900px)");
@@ -23,17 +23,20 @@
   }
   const head = (title, sub, h) => `<div class="top"><${h || "h2"}>${esc(title)}${sub ? `<small>${esc(sub)}</small>` : ""}</${h || "h2"}><button class="call" type="button" data-call aria-label="전화 상담">${icon("call")}</button></div>`;
   function guideUrl(t) { const u = new URL(t.guide); u.searchParams.set("an", A.name); if (A.tel) u.searchParams.set("at", A.tel); return u.href; }
+  const TAGS = { pick: "추천\n상품", hot: "HOT" };
+  const tag = (t) => (window.TAGS[t.id] || []).map((k) => `<span class="tag ${k}">${TAGS[k]}</span>`).join("");
+  const short = (t) => t.name.split("·")[0];
   const screen = (n, html) => { $(`#s-${n} .in`).innerHTML = html; };
 
   function home() {
     const c = trip.credit;
     screen("home", head(A.name, "", "h1") +
-      `<div class="cover">${pic(trip, trip.name)}${c ? `<a class="credit" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(c[2])}" target="_blank" rel="noopener">사진 ${esc(c[0])}, ${esc(c[1])}</a>` : ""}<div class="t"><h2>${esc(trip.name)}</h2><p>${esc(trip.line)}</p></div></div>
+      `<div class="cover">${pic(trip, trip.name)}${c ? `<a class="credit" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(c[2])}" target="_blank" rel="noopener">사진 ${esc(c[0])}, ${esc(c[1])}</a>` : ""}<div class="t">${tag(trip)}<h2>${esc(trip.name)}</h2><p>${esc(trip.line)}</p></div></div>
       <div class="nums"><button type="button" data-tab="plan">${icon("plan")}<b>${esc(trip.span)}</b>일정 보기</button><button type="button" data-tab="map">${icon("map")}<b>가는 길</b>지도 보기</button><button type="button" data-tab="gate">${icon("gate")}<b>${E[trip.entry].todo.length}가지</b>떠날 준비</button></div>
       <div class="price"><div><b>${trip.price.toLocaleString("ko-KR")}원부터</b><small>1인 예시 가격</small></div><button class="btn" type="button" data-ask>이 여행 문의</button></div>
-      <h3>다른 여행</h3><div class="row">${T.filter((t) => t !== trip).map((t) => `<button type="button" data-trip="${t.id}"><span class="pic">${pic(t)}</span><b>${esc(t.name)}</b><small>${esc(t.span)}</small></button>`).join("")}</div>${affiliate()}
+      <h3>다른 여행</h3><div class="row">${T.filter((t) => t !== trip).map((t) => `<button type="button" data-trip="${t.id}"><span class="pic">${pic(t)}</span>${tag(t)}<b>${esc(t.name)}</b><small>${esc(t.span)}</small></button>`).join("")}</div>${affiliate()}
       <p class="fine">대표 ${esc(A.ceo)}, ${esc(A.address)}. 전화 ${esc(A.tel || "064-000-0000 (예시)")}. 사업자등록번호 ${esc(A.bizNo)}, 관광사업등록 ${esc(A.tourNo)}, 통신판매업신고 ${esc(A.mailOrderNo)}, ${esc(A.insurance)}</p>
-      ${S.sample ? '<p class="fine">상품, 일정, 가격, 등록 정보는 모두 예시입니다.</p>' : ""}
+      ${S.sample ? '<p class="fine">상품, 추천 표시, 일정, 가격, 등록 정보는 모두 예시입니다.</p>' : ""}
       <p class="fine">사진: ${T.filter((t) => t.credit).map((t) => `${esc(t.name)} ${esc(t.credit[0])} (${esc(t.credit[1])}, 위키미디어 공용)`).join(", ")}</p>`);
   }
   function affiliate() {
@@ -75,11 +78,11 @@
   }
   function gate() {
     const g = E[trip.entry], date = store.get("date"), done = store.get("todo-" + trip.entry).split(",");
-    screen("gate", head(trip.entry === "kr" ? "떠날 준비" : "출입국 준비", trip.name) +
-      `<div class="gate"><h3>${esc(g.title)}</h3><p class="must">${esc(g.must)}</p><dl>${g.facts.map((f) => `<dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd>`).join("")}</dl>${g.url ? `<a class="btn" href="${esc(g.url)}" target="_blank" rel="noopener">공식 사이트에서 작성</a>` : ""}</div>
+    screen("gate", '<div class="half">' + head(trip.entry === "kr" ? "떠날 준비" : "출입국 준비", trip.name) +
+      `<div class="gate"><h3>${esc(g.title)}</h3><p class="must">${esc(g.must)}</p><dl>${g.facts.map((f) => `<dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd>`).join("")}</dl>${g.url ? `<a class="btn" href="${esc(g.url)}" target="_blank" rel="noopener">공식 사이트에서 작성</a>` : ""}</div></div><div class="half">
       <div class="when"><label for="date">출발일</label><input type="date" id="date" value="${esc(date)}"><p id="dday">${dday(g, date)}</p></div>
       <h3>챙길 것</h3><ul class="todo">${g.todo.map((t, i) => `<li><label><input type="checkbox" data-todo="${i}" ${done.includes(String(i)) ? "checked" : ""}><span>${esc(t)}</span></label></li>`).join("")}</ul>
-      <p class="fine">출발일과 체크는 이 휴대폰에만 저장됩니다.${g.url ? ` 여권 정보는 ${esc(g.site)} 공식 사이트에만 입력하세요. 규정은 바뀔 수 있으니 출발 전에 다시 확인해 주세요. (확인일 ${esc(E.checked)})` : ""}</p>`);
+      <p class="fine">출발일과 체크는 이 휴대폰에만 저장됩니다.${g.url ? ` 여권 정보는 ${esc(g.site)} 공식 사이트에만 입력하세요. 규정은 바뀔 수 있으니 출발 전에 다시 확인해 주세요. (확인일 ${esc(E.checked)})` : ""}</p></div>`);
   }
   function dday(g, v) {
     const d = v && new Date(v + "T00:00"); if (!d || isNaN(d)) return "날짜를 넣으면 남은 날을 알려 드립니다.";
@@ -98,9 +101,10 @@
       bar.innerHTML = M.map(([id, l]) => id === "ask" ? `<button type="button" class="ask" data-ask><i>${icon("ask")}</i>${l}</button>` : `<button type="button" data-tab="${id}" ${id === n ? 'aria-current="page"' : ""}>${icon(id)}${l}</button>`).join("");
     });
   }
-  function all() { home(); plan(); map(); gate(); tabs(); }
+  function pass() { const e = $("#passTo"), n = trip.id === "jeju" ? "성산" : short(trip); e.textContent = n; e.setAttribute("font-size", Math.min(27, 81 / n.length)); }
+  function all() { home(); plan(); map(); gate(); tabs(); pass(); }
   /* 넓은 화면에서 누른 휴대폰을 정면으로 세웁니다 */
-  function front(s) { $$(".screen").forEach((x) => x.classList.toggle("front", x === s)); }
+  function front(s) { const d = s && (s.closest(".fold") || s); $$(".phones>*").forEach((x) => x.classList.toggle("front", x === d)); }
   function go(n) {
     $("#toast").classList.remove("on");
     tab = n; $$(".screen").forEach((s) => s.classList.toggle("on", s.id === "s-" + n));
@@ -143,8 +147,18 @@
   $("#ideas").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) nameF.an.value = b.textContent; });
   $("#openName").addEventListener("click", () => { nameF.an.value = proposal ? A.name : ""; nameF.at.value = A.tel; $("#name").showModal(); });
   const link = () => { const u = new URL(location.href.split(/[?#]/)[0]), t = cleanTel(nameF.at.value); u.searchParams.set("an", nameF.an.value.trim()); if (t) u.searchParams.set("at", t); if (Q.get("aff") === "0") u.searchParams.set("aff", "0"); return u.href; };
-  nameF.addEventListener("submit", (e) => { e.preventDefault(); if (!nameF.an.value.trim()) return; brand(nameF.an.value, nameF.at.value); try { history.replaceState(null, "", link()); } catch (x) { /* 미리보기 창에서는 주소를 바꿀 수 없습니다 */ } $("#name").close(); });
+  nameF.addEventListener("submit", (e) => { e.preventDefault(); if (!nameF.an.value.trim()) return; brand(nameF.an.value, nameF.at.value); try { history.replaceState(history.state, "", link()); } catch (x) { /* 미리보기 창에서는 주소를 바꿀 수 없습니다 */ } $("#name").close(); });
   $("#copyLink").addEventListener("click", () => { if (nameF.reportValidity() && nameF.an.value.trim()) copy(link(), "시안 링크를 복사했습니다."); });
+
+  /* ---- 휴대폰 첫 화면 ---- */
+  function enter() {
+    if (!document.body.classList.contains("hello")) return;
+    try { history.pushState({ app: 1 }, ""); } catch (e) { /* 미리보기 창에서는 기록을 남길 수 없습니다 */ }
+    document.body.classList.remove("hello"); scrollTo(0, 0); $("#s-home h1").tabIndex = -1; $("#s-home h1").focus({ preventScroll: true });
+  }
+  $("#picks").innerHTML = window.PICKS.map((id) => T.find((t) => t.id === id)).map((t) => `<button type="button" data-trip="${t.id}"><span class="pic">${pic(t)}</span>${tag(t)}<b>${esc(short(t))}</b></button>`).join("");
+  $("#start").addEventListener("click", enter);
+  addEventListener("popstate", () => { document.body.classList.toggle("hello", !(history.state && history.state.app) && !/[?&]trip=/.test(location.search)); scrollTo(0, 0); });
 
   /* ---- 누르기 ---- */
   function press(e) {
@@ -152,7 +166,7 @@
     if (at || (!b && !e.target.closest("dialog,a"))) front(at);
     if (!b) return; const d = b.dataset;
     if (d.tab) go(d.tab);
-    else if (d.trip) { choose(d.trip); all(); $("#s-home .in").scrollTop = 0; go("home"); }
+    else if (d.trip) { enter(); choose(d.trip); all(); $("#s-home .in").scrollTop = 0; go("home"); }
     else if (d.day) { day = +d.day; stop = 0; keep(() => { plan(); map(); }, `[data-day="${day}"]`); }
     else if (d.scope) { scope = d.scope; keep(map, `[data-scope="${scope}"]`); }
     else if (d.pin) { choose(d.pin); scope = "sea"; keep(all, `[data-pin="${d.pin}"]`); }

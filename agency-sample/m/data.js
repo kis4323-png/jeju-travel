@@ -63,3 +63,7 @@ window.ENTRY = {
     facts: [["신분증", "국내선도 탑승할 때 신분증을 확인합니다"], ["아이와 함께라면", "나이를 확인할 수 있는 서류를 챙겨 주세요"]],
     todo: ["신분증", "아이 서류", "바람막이 겉옷", "편한 신발"] }
 };
+/* 표지와 여행 목록에 붙이는 표시(예시). pick = 추천 상품, hot = HOT */
+window.TAGS = { jeju: ["pick"], qingdao: ["hot"] };
+/* 표지에 사진으로 올릴 여행 세 곳 */
+window.PICKS = ["jeju", "qingdao", "fukuoka"];
