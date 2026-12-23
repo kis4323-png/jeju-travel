@@ -50,7 +50,8 @@
       <h3>직접 만든 여행 앱</h3><ul class="apps">${appRows()}</ul>
       <div class="biz"><h3>여행사 대표님께</h3><p>이 화면을 여행사 이름과 상품으로 만들어 드립니다.</p><button class="btn" type="button" data-open="agency">우리 회사 이름으로 보기</button></div>
       <p class="fine">여행 정보를 모은 개인 사이트입니다. 여행상품을 팔거나 예약을 받지 않습니다. 일정은 추천 일정이니 영업시간과 요금은 출발 전에 확인해 주세요.</p>
-      <p class="fine">제주와 칭다오, 연태 사진은 직접 찍었습니다. 다른 도시 사진은 위키미디어 공용 사진이며 출처는 각 표지에 있습니다.</p>`);
+      <p class="fine">제주와 칭다오, 연태 사진은 직접 찍었습니다. 다른 도시 사진은 위키미디어 공용 사진이며 출처는 각 표지에 있습니다.</p>
+      <p class="fine copy"><b>© 2026 제주소셜농부. 무단 복제 금지</b><br>직접 쓴 글과 직접 찍은 사진, 화면 디자인을 허락 없이 복사하거나 다른 곳에 올리지 말아 주세요. 위키미디어 사진은 각 사진의 라이선스를 따릅니다.</p>`);
   }
   function book() {
     if (!trip.book) return "";
@@ -62,7 +63,7 @@
       `<div class="days" role="group" aria-label="일차">${trip.days.map((_, i) => `<button type="button" data-day="${i}" aria-pressed="${i === day}">${i + 1}일차</button>`).join("")}</div>
       <h3 class="day">${esc(d.title)}</h3>${d.photo ? `<figure><img class="wide" src="photos/${d.photo[0]}.jpg" alt=""><figcaption>${esc(d.photo[1])}${trip.mine ? ", 직접 찍은 사진" : ""}</figcaption></figure>` : ""}
       <ol class="line">${d.stops.map((s) => `<li>${s[0] ? `<time>${esc(s[0])}</time>` : ""}<b>${esc(s[1])}</b>${s[2] ? `<p>${esc(s[2])}</p>` : ""}</li>`).join("")}</ol>
-      <div class="end"><a class="btn" href="${esc(trip.guide)}" ${out}>${esc(trip.name)} ${trip === J ? "지도 플래너" : "현지 가이드"} 열기</a><a class="btn o" href="../planner/" ${out}>내 일정으로 짜 보기</a></div>`);
+      <div class="end"><a class="btn" href="${esc(trip.guide)}" ${out}>${esc(trip.name)} ${trip === J ? "지도 플래너" : "현지 가이드"} 열기</a><a class="btn o" href="../planner/" ${out}>내 일정으로 짜 보기</a></div><p class="fine copy">© 2026 제주소셜농부. 무단 복제 금지</p>`);
   }
   /* 지역마다 보이는 범위. 핀과 이름표가 화면 비율에 맞게 들어가도록 여유를 둡니다 */
   function frame(list) {
