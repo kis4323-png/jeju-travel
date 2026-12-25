@@ -501,7 +501,7 @@ const CITIES_DATA = [
       },
 {
         id: "hongkong", name: "홍콩", chineseName: "香港 (Hēunggóng)", tag: "홍콩", icon: "🌃",
-        slogan: "백만 불짜리 야경과 딤섬, 영화 속 그 거리",
+        slogan: "빌딩 숲에 돛을 단 도시",
         hotel: "침사추이 또는 센트럴 인근 호텔 (MTR·스타페리 편리)",
         transit: "공항철도(AEL)로 홍콩역 약 24분. 시내는 MTR(지하철)과 옥토퍼스 카드, 트램과 스타페리도 꼭 타 보세요",
         spots: [
@@ -634,7 +634,7 @@ const CITIES_DATA = [
       },
 {
         id: "tokyo", name: "도쿄", chineseName: "東京 · とうきょう", tag: "간토", icon: "🗼",
-        slogan: "전통과 최첨단 트렌드가 교차하는 거대한 수도",
+        slogan: "골목마다 설레는 도시",
         flightDep: "[도착] 1일차 11:00", flightArr: "[귀국] 4일차 18:30",
         hotel: "신주쿠 또는 우에노 인근 호텔 (공항 이동·전철 환승 편리)",
         transit: "나리타는 스카이라이너(우에노 약 45분), 하네다는 게이큐선·모노레일. 시내는 JR 야마노테선 순환선이 기본, 교통카드(Suica) 필수",
@@ -1102,15 +1102,13 @@ const PHRASES = { tw:PHRASES_TW, hk:PHRASES_HK, sg:PHRASES_SG, cn:PHRASES_CN, jp
 const GROUPS = ["전체", "대만", "홍콩·마카오", "싱가포르", "중국", "일본"];
 
 /* =====================================================================
-   도시 대표 사진 (위키미디어 공용 · 출처 표시) — photos/credits.json 과 같은 내용. 상하이는 펜화(ART)를 써서 여기서 뺌
+   도시 대표 사진 (위키미디어 공용 · 출처 표시) — photos/credits.json 과 같은 내용. 펜화(ART)를 쓰는 도시는 여기서 뺌
    ===================================================================== */
 const PHOTOS = {
-  tokyo:    { artist:"Kakidai", license:"CC BY-SA 4.0", file:"Tokyo Tower at night 7.JPG" },
   fukuoka:  { artist:"STA3816", license:"CC BY-SA 3.0", file:"Nakasu01.jpg" },
   taipei: {"artist": "CEphoto, Uwe Aranas", "license": "CC BY-SA 3.0", "file": "Taipei Taiwan Taipei-101-Tower-01.jpg"},
   kaohsiung: {"artist": "CEphoto, Uwe Aranas", "license": "CC BY-SA 3.0", "file": "Kaohsiung Taiwan Dragon-and-Tiger-Pagodas-01.jpg"},
   taichung: {"artist": "AngMoKio", "license": "CC BY-SA 3.0", "file": "Taichung 2013 nightmarket 2 amk.jpg"},
-  hongkong: {"artist": "Base64, retouched by CarolSpears", "license": "CC BY-SA 3.0", "file": "Hong Kong Night Skyline.jpg"},
   macau: {"artist": "Diego Delso", "license": "CC BY-SA 3.0", "file": "Restos de la Catedral de San Pablo, Macao, 2013-08-08, DD 41.jpg"},
   singapore: {"artist": "Basile Morin", "license": "CC BY-SA 4.0", "file": "Marina Bay Sands and illuminated polyhedral building Louis Vuitton over the water at blue hour with pink clouds in Singapore.jpg"},
   hangzhou: {"artist": "DXR", "license": "CC BY-SA 3.0", "file": "West Lake Pavilion and Water Lilies, Hangzhou 120529 1.jpg"}
@@ -1118,7 +1116,7 @@ const PHOTOS = {
 
 function photoSrc(id){ return `photos/${id}.jpg`; }
 /* 펜화 대표 그림: photos/art/도시id-hero·wide·card·strip.jpg 네 장을 넣고 여기에 도시를 추가 */
-const ART = { shanghai: "펜으로 그린 상하이 동방명주와 황푸강" };
+const ART = { shanghai: "펜으로 그린 상하이 동방명주와 황푸강", hongkong: "펜으로 그린 홍콩 빅토리아 하버와 돛단배", tokyo: "펜으로 그린 도쿄타워와 주택가" };
 function artSrc(id, kind){ return `photos/art/${id}-${kind}.jpg`; }
 function heroImg(c){
   if (!ART[c.id]) return `<img src="${photoSrc(c.id)}" alt="${esc(c.name)} 풍경" onerror="this.remove()">`;
