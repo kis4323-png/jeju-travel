@@ -426,7 +426,7 @@ button.app-t{font:inherit;color:inherit;cursor:pointer}
 const CITIES_DATA = [
 {
         id: "taipei", name: "타이베이", chineseName: "台北 (Táiběi)", tag: "대만 북부", icon: "🧋",
-        slogan: "야시장 불빛과 101타워, 정 많은 골목의 도시",
+        slogan: "야시장이 깨어나는 도시",
         hotel: "타이베이역 또는 시먼딩 인근 호텔 (공항 MRT·지하철 환승 편리)",
         transit: "타오위안공항 → 타이베이역 공항 MRT 약 40분. 시내는 MRT(지하철)와 이지카드(悠遊卡)면 충분하고, 지우펀은 버스나 택시 투어",
         spots: [
@@ -451,7 +451,7 @@ const CITIES_DATA = [
       },
 {
         id: "kaohsiung", name: "가오슝", chineseName: "高雄 (Gāoxióng)", tag: "대만 남부", icon: "⚓",
-        slogan: "따뜻한 남쪽 항구, 예술 창고와 바다 노을",
+        slogan: "용의 입으로 들어가는 도시",
         hotel: "메이리다오역 또는 보얼 예술특구 인근 호텔 (MRT 교차역)",
         transit: "공항 → 시내 MRT 레드라인 직결(약 15분). 시내는 MRT·경전철(LRT), 치진섬은 페리 5분. 교통카드는 이지카드·아이패스(一卡通) 모두 돼요",
         spots: [
@@ -476,7 +476,7 @@ const CITIES_DATA = [
       },
 {
         id: "taichung", name: "타이중", chineseName: "台中 (Táizhōng)", tag: "대만 중부", icon: "🌈",
-        slogan: "버블티가 태어난 도시, 무지개 마을과 일월담",
+        slogan: "노을에 물드는 도시",
         hotel: "타이중역 또는 펑자 야시장 인근 호텔",
         transit: "타이중공항은 시내까지 버스·택시로 약 40분. 시내는 버스와 MRT 녹색선, 이지카드 사용. 일월담은 버스로 약 2시간",
         spots: [
@@ -526,7 +526,7 @@ const CITIES_DATA = [
       },
 {
         id: "macau", name: "마카오", chineseName: "澳門 (Oumún)", tag: "마카오", icon: "🎰",
-        slogan: "포르투갈 골목과 화려한 리조트가 공존하는 작은 도시",
+        slogan: "유럽을 품은 골목 도시",
         hotel: "코타이 리조트 또는 세나도 광장 인근 호텔",
         transit: "공항에서 리조트 무료 셔틀버스가 가장 편해요. 시내는 버스·경전철(LRT)·택시. 마카오 돈(파타카)과 홍콩달러 모두 쓰이지만 거스름돈은 파타카로 줘요",
         spots: [
@@ -551,7 +551,7 @@ const CITIES_DATA = [
       },
 {
         id: "singapore", name: "싱가포르", chineseName: "新加坡 · Singapore", tag: "싱가포르", icon: "🦁",
-        slogan: "정원 속 미래 도시, 호커센터 미식의 천국",
+        slogan: "사자가 물을 뿜는 도시",
         hotel: "마리나베이 또는 부기스·시티홀 인근 호텔 (MRT 편리)",
         transit: "창이공항 → 시내 MRT 약 30~40분. MRT·버스는 해외 신용카드(컨택리스) 터치로 바로 탈 수 있어요. 택시는 그랩(Grab) 앱이 편해요",
         spots: [
@@ -609,7 +609,7 @@ const CITIES_DATA = [
       },
 {
         id: "hangzhou", name: "항저우", chineseName: "杭州 (Hángzhōu)", tag: "중국 저장성", icon: "🍵",
-        slogan: "하늘엔 천당, 땅엔 항저우 — 서호와 룽징 녹차",
+        slogan: "호수가 시가 되는 도시",
         hotel: "서호 동쪽 후빈(湖滨) 인근 호텔 (호수 산책·지하철 편리)",
         transit: "공항 → 시내 지하철 19호선 약 40분. 시내는 지하철과 알리페이 승차코드, 서호 주변은 공유자전거·유람선이 편해요",
         spots: [
@@ -660,7 +660,7 @@ const CITIES_DATA = [
       },
 {
         id: "fukuoka", name: "후쿠오카", chineseName: "福岡 · ふくおか", tag: "규슈", icon: "🍜",
-        slogan: "공항에서 시내까지 10분, 라멘과 포장마차의 도시",
+        slogan: "포장마차가 불 밝히는 도시",
         flightDep: "[도착] 1일차 09:30", flightArr: "[귀국] 4일차 19:00",
         hotel: "하카타역 또는 텐진 인근 호텔 (공항 지하철 직통)",
         transit: "공항 → 하카타역 지하철 5분, 텐진 11분. 시내는 지하철·니시테쓰 버스로 충분하고 다자이후는 니시테쓰 전철",
@@ -1105,18 +1105,11 @@ const GROUPS = ["전체", "대만", "홍콩·마카오", "싱가포르", "중국
    도시 대표 사진 (위키미디어 공용 · 출처 표시) — photos/credits.json 과 같은 내용. 펜화(ART)를 쓰는 도시는 여기서 뺌
    ===================================================================== */
 const PHOTOS = {
-  fukuoka:  { artist:"STA3816", license:"CC BY-SA 3.0", file:"Nakasu01.jpg" },
-  taipei: {"artist": "CEphoto, Uwe Aranas", "license": "CC BY-SA 3.0", "file": "Taipei Taiwan Taipei-101-Tower-01.jpg"},
-  kaohsiung: {"artist": "CEphoto, Uwe Aranas", "license": "CC BY-SA 3.0", "file": "Kaohsiung Taiwan Dragon-and-Tiger-Pagodas-01.jpg"},
-  taichung: {"artist": "AngMoKio", "license": "CC BY-SA 3.0", "file": "Taichung 2013 nightmarket 2 amk.jpg"},
-  macau: {"artist": "Diego Delso", "license": "CC BY-SA 3.0", "file": "Restos de la Catedral de San Pablo, Macao, 2013-08-08, DD 41.jpg"},
-  singapore: {"artist": "Basile Morin", "license": "CC BY-SA 4.0", "file": "Marina Bay Sands and illuminated polyhedral building Louis Vuitton over the water at blue hour with pink clouds in Singapore.jpg"},
-  hangzhou: {"artist": "DXR", "license": "CC BY-SA 3.0", "file": "West Lake Pavilion and Water Lilies, Hangzhou 120529 1.jpg"}
 };
 
 function photoSrc(id){ return `photos/${id}.jpg`; }
 /* 펜화 대표 그림: photos/art/도시id-hero·wide·card·strip.jpg 네 장을 넣고 여기에 도시를 추가 */
-const ART = { shanghai: "펜으로 그린 상하이 동방명주와 황푸강", hongkong: "펜으로 그린 홍콩 빅토리아 하버와 돛단배", tokyo: "펜으로 그린 도쿄타워와 주택가" };
+const ART = { shanghai: "펜으로 그린 상하이 동방명주와 황푸강", hongkong: "펜으로 그린 홍콩 빅토리아 하버와 돛단배", tokyo: "펜으로 그린 도쿄타워와 주택가", taipei: "펜으로 그린 타이베이 101", kaohsiung: "펜으로 그린 가오슝 용호탑", taichung: "펜으로 그린 타이중 고미습지", singapore: "펜으로 그린 싱가포르 머라이언과 마리나베이", hangzhou: "펜으로 그린 항저우 서호와 뇌봉탑", fukuoka: "펜으로 그린 후쿠오카 포장마차 거리", macau: "펜으로 그린 마카오 세인트폴 성당 유적" };
 function artSrc(id, kind){ return `photos/art/${id}-${kind}.jpg`; }
 function heroImg(c){
   if (!ART[c.id]) return `<img src="${photoSrc(c.id)}" alt="${esc(c.name)} 풍경" onerror="this.remove()">`;
