@@ -4,9 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>제주 동쪽 2박3일 플래너</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="제주 동쪽 2박3일 플래너">
+<meta property="og:description" content="구좌·성산·표선 가족 여행 일정을 지도에서 보고 바꿔 보세요.">
+<meta property="og:url" content="https://kis4323-png.github.io/jeju-travel/east-planner/">
+<meta property="og:image" content="https://kis4323-png.github.io/jeju-travel/east-planner/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="제주 동쪽(구좌·성산·표선) 2박 3일 가족 여행 인터랙티브 지도 플래너. 일자별 탭, 확대·드래그 되는 일러스트 지도 위 번호 핀과 동선, 장소 카드(네이버 평점, 이용시간, 아이랑 좋은 점, 단점)를 보고 순서 변경·일자 이동·삭제·추가할 수 있다. 네이버 지도·구글 지도 경로 열기와 KML 저장을 지원하는 여행 일정표, 관광 지도 리플릿 같은 화면.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
 /* VOICE everyday travel, warm and practical for a family of four
    IDEA a Jeju island tourist leaflet map: sea turquoise, field green, basalt ink, tangerine
@@ -23,10 +31,16 @@ h1,h2,h3{font-family:"Do Hyeon","Noto Sans KR",sans-serif;font-weight:400;letter
 button,select,input{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--d1);outline-offset:2px}
-.top{background:linear-gradient(180deg,var(--sea1),color-mix(in srgb,var(--sea1) 30%,var(--bg)));padding:22px max(4vw,16px) 14px}
-.hd{max-width:1320px;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between}
-.hd h1{font-size:clamp(30px,4vw,46px);line-height:1.05;text-wrap:balance}
-.meta{color:var(--mute);font-size:14px;margin-top:6px}
+.hero{position:relative;overflow:hidden;background:#fcf8ee;color:#1d1b1a;height:clamp(330px,32vw,480px)}
+.hero img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.hero .ht{position:absolute;top:clamp(24px,3vw,46px);left:max(4vw,16px,calc((100% - 1320px)/2))}
+.hero h1{font-family:"Black Han Sans","Do Hyeon",sans-serif;font-size:clamp(58px,7.4vw,108px);line-height:1;letter-spacing:0}
+.hero .en{font-size:clamp(11px,1vw,14px);letter-spacing:.14em;margin-top:8px}
+.hero .kr{font-family:"Do Hyeon","Noto Sans KR",sans-serif;font-size:clamp(18px,1.8vw,25px);line-height:1.3;margin-top:8px}
+@media(max-width:760px){.hero{height:auto;aspect-ratio:1080/1240;max-height:480px;width:100%}.hero .ht{top:20px;left:20px}.hero h1{font-size:62px}.hero .en{margin-top:4px}.hero .kr{margin-top:4px}}
+.top{background:light-dark(#fcf8ee,#172a2d);padding:16px max(4vw,16px) 14px}
+.hd{max-width:1320px;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}
+.meta{color:var(--mute);font-size:14px}
 .acts{display:flex;flex-wrap:wrap;gap:8px}
 .btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);white-space:nowrap}
 .btn:hover{border-color:var(--ink)}
@@ -106,17 +120,22 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:14px;display:none;gap:12px;align-items:center;font-size:14px;z-index:9;max-width:calc(100% - 24px)}
 .toast button{background:transparent;border:1px solid currentColor;border-radius:8px;padding:4px 10px;color:inherit;font-weight:700}
 @media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.mapbox{position:relative;top:0}.fig{height:58vh;min-height:340px}}
-@media(max-width:600px){.hd h1{font-size:30px}.pc{grid-template-columns:minmax(0,1fr)}.acts .btn{flex:1 1 auto;justify-content:center}.legend{font-size:12px}}
+@media(max-width:600px){.pc{grid-template-columns:minmax(0,1fr)}.acts .btn{flex:1 1 auto;justify-content:center}.legend{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
 </style>
 </head>
 <body>
+<section class="hero">
+  <picture><source media="(max-width:760px)" srcset="hero-m.jpg"><img src="hero-pc.jpg" alt="펜으로 그린 성산일출봉과 돌담, 귤나무, 해녀"></picture>
+  <div class="ht">
+    <h1>제주 동쪽</h1>
+    <div class="en">EAST JEJU TRAVEL EDITION</div>
+    <div class="kr">구좌·성산·표선 2박 3일 가족 지도 플래너</div>
+  </div>
+</section>
 <header class="top">
   <div class="hd">
-    <div>
-      <h1>제주 동쪽 2박 3일, 구좌·성산·표선 가족 지도 플래너</h1>
-      <div class="meta">어른 2 · 초등학생 2 · 렌터카 · 네이버 평점 4점대 이상 · 하루 운전 짧게</div>
-    </div>
+    <div class="meta">어른 2 · 초등학생 2 · 렌터카 · 네이버 평점 4점대 이상 · 하루 운전 짧게</div>
     <div class="acts">
       <a class="btn nv" id="nvRoute" href="#" target="_blank" rel="noopener">네이버 지도 경로</a>
       <a class="btn gg" id="ggRoute" href="#" target="_blank" rel="noopener">구글 지도 경로</a>
