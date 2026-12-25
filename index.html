@@ -17,7 +17,7 @@
 <meta name="theme-color" content="#f4f2ed">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+TC:wght@500;700;900&family=Noto+Sans+SC:wght@500;700;900&family=Noto+Sans+JP:wght@500;700;900&family=Noto+Serif+TC:wght@700;900&family=JetBrains+Mono:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+TC:wght@500;700;900&family=Noto+Sans+SC:wght@500;700;900&family=Noto+Sans+JP:wght@500;700;900&family=Noto+Serif+TC:wght@700;900&family=JetBrains+Mono:wght@500;700;800&display=swap">
 <style>
 /* Layout: 제주 출발 여행 저널 — 현무암 점무늬 바탕, 감귤(주황) 포인트와 에메랄드 바다색 보조, 사진 히어로 위 세로쓰기 지명 */
 :root{
@@ -92,6 +92,21 @@ body.is-home .cities{display:none}
 .btn.glass{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.35);color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .credit{position:absolute;z-index:1;right:10px;bottom:6px;font-size:9px;color:rgba(255,255,255,.7)}
 .credit:hover{color:#fff}
+/* 펜화 대표 그림 (ART 에 있는 도시) */
+.hero.art,.banner-ph.art{background:#fbf7ec;color:#1d1b1a}
+.hero.art::after,.banner-ph.art::after{display:none}
+.hero.art picture{position:absolute;inset:0}
+.hero.art img{object-position:50% 40%}
+.hero.art .hero-top span{background:rgba(29,27,26,.08);backdrop-filter:none;-webkit-backdrop-filter:none}
+.hero.art .hero-in{inset:0;padding-top:58px;gap:6px}
+.hero.art h2{font-family:"Black Han Sans",var(--f-display);font-weight:400;font-size:clamp(50px,14vw,72px);letter-spacing:0;text-shadow:none}
+.hero.art p.slogan{max-width:11em;font-size:16px;word-break:keep-all;opacity:1}
+.hero.art .hero-cta{margin-top:auto}
+.hero.art .btn.glass{background:#1d1b1a;color:#fff;border-color:#1d1b1a}
+.banner-ph.art img{left:auto;right:0;width:auto;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%)}
+.banner-ph.art h2{font-family:"Black Han Sans",var(--f-display);font-weight:400}
+.banner-ph.art p{opacity:1}
+.hero.art .vjp{color:#1d1b1a;text-shadow:none}
 
 /* Photo city cards */
 .citycards{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:6px 16px 6px;scroll-snap-type:x mandatory;scroll-padding:0 16px}
@@ -565,7 +580,7 @@ const CITIES_DATA = [
         chineseName: "上海 (Shànghǎi)",
         tag: "직할시",
         icon: "🏙️",
-        slogan: "동서양의 미학이 융합된 화려한 글로벌 메가시티",
+        slogan: "밤이 더 빛나는 미래도시",
         subSlogan: "황푸강을 사이에 둔 황금빛 와이탄과 초고층 루자쭈이 빌딩숲!",
         badge: "3박 4일 와이탄 야경 · 디즈니 · 미식 코스",
         flightDep: "[출국] 1일차 09:00",
@@ -1087,10 +1102,9 @@ const PHRASES = { tw:PHRASES_TW, hk:PHRASES_HK, sg:PHRASES_SG, cn:PHRASES_CN, jp
 const GROUPS = ["전체", "대만", "홍콩·마카오", "싱가포르", "중국", "일본"];
 
 /* =====================================================================
-   도시 대표 사진 (위키미디어 공용 · 출처 표시) — photos/credits.json 과 같은 내용
+   도시 대표 사진 (위키미디어 공용 · 출처 표시) — photos/credits.json 과 같은 내용. 상하이는 펜화(ART)를 써서 여기서 뺌
    ===================================================================== */
 const PHOTOS = {
-  shanghai: { artist:"钉钉", license:"CC BY-SA 4.0", file:"The_Bund_2.jpg" },
   tokyo:    { artist:"Kakidai", license:"CC BY-SA 4.0", file:"Tokyo Tower at night 7.JPG" },
   fukuoka:  { artist:"STA3816", license:"CC BY-SA 3.0", file:"Nakasu01.jpg" },
   taipei: {"artist": "CEphoto, Uwe Aranas", "license": "CC BY-SA 3.0", "file": "Taipei Taiwan Taipei-101-Tower-01.jpg"},
@@ -1103,6 +1117,13 @@ const PHOTOS = {
 };
 
 function photoSrc(id){ return `photos/${id}.jpg`; }
+/* 펜화 대표 그림: photos/art/도시id-hero·wide·card·strip.jpg 네 장을 넣고 여기에 도시를 추가 */
+const ART = { shanghai: "펜으로 그린 상하이 동방명주와 황푸강" };
+function artSrc(id, kind){ return `photos/art/${id}-${kind}.jpg`; }
+function heroImg(c){
+  if (!ART[c.id]) return `<img src="${photoSrc(c.id)}" alt="${esc(c.name)} 풍경" onerror="this.remove()">`;
+  return `<picture><source media="(min-width:600px)" srcset="${artSrc(c.id, "wide")}"><img src="${artSrc(c.id, "hero")}" alt="${esc(ART[c.id])}" onerror="this.remove()"></picture>`;
+}
 function photoCredit(id){
   const p = PHOTOS[id]; if (!p) return "";
   return `<a class="credit" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(p.file)}" target="_blank" rel="noopener">Photo: ${esc(p.artist)} · ${esc(p.license)}</a>`;
@@ -1110,8 +1131,8 @@ function photoCredit(id){
 function heroHtml(c){
   const K = C();
   return `
-  <section class="hero" aria-label="${esc(c.name)} 대표 사진">
-    <img src="${photoSrc(c.id)}" alt="${esc(c.name)} 풍경" onerror="this.remove()">
+  <section class="hero ${ART[c.id] ? "art" : ""}" aria-label="${esc(c.name)} 대표 사진">
+    ${heroImg(c)}
     <div class="hero-top"><span>${K.en} TRIP</span><span>${nightsLabel(S.days)} · 제주 → ${esc(c.name)}</span></div>
     <span class="vjp" aria-hidden="true">${esc(c.cn)}</span>
     <div class="hero-in">
@@ -1142,7 +1163,7 @@ function cityCardsHtml(){
   <div class="citycards ${cityGrid ? "grid" : ""}" id="cityCards" tabindex="0" aria-label="도시 목록">
     ${list.map(x => `
       <button class="ccard ${x.id === S.city ? "on" : ""}" data-city="${x.id}" aria-pressed="${x.id === S.city}">
-        <span class="ph"><img src="${photoSrc(x.id)}" alt="" loading="lazy" onerror="this.remove()"></span>
+        <span class="ph"><img src="${ART[x.id] ? artSrc(x.id, "card") : photoSrc(x.id)}" alt="" loading="lazy" onerror="this.remove()"></span>
         <b>${esc(x.name)}</b><small>${COUNTRY[(EXTRA[x.id]||{}).country||"cn"].flag} ${esc(x.tag)}</small>
       </button>`).join("")}
   </div>`;
@@ -1151,8 +1172,8 @@ function bannerHtml(c){
   const t = { schedule:["나의 일정", `${nightsLabel(S.days)} 맞춤 일정표`], route:["동선 & 주소", "택시카드로 쉽게 이동하기"],
               food:["미식 & 카페", "꼭 가볼 맛집과 카페"], phrases:["필수 회화", `${C().langName} · 말하기 버튼으로 바로 통하는 문장`] }[S.tab] || ["", ""];
   return `
-  <section class="banner-ph">
-    <img src="${photoSrc(c.id)}" alt="" onerror="this.remove()">
+  <section class="banner-ph ${ART[c.id] ? "art" : ""}">
+    <img src="${ART[c.id] ? artSrc(c.id, "strip") : photoSrc(c.id)}" alt="" onerror="this.remove()">
     <div><p>${C().flag} ${esc(c.name)} · ${esc(c.chineseName)}</p><h2>${t[0]}</h2><p>${t[1]}</p></div>
     ${photoCredit(c.id)}
   </section>`;
