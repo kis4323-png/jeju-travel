@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>고성로터리 맛집 지도</title>
+<meta name="description" content="성산읍 고성환승정류장에서 걸어서, 버스로 가는 맛집 20곳과 카페 10곳">
+<meta name="theme-color" content="#0b6f80">
+<meta property="og:title" content="고성로터리 맛집 지도">
+<meta property="og:description" content="성산 맛집 20곳과 카페 10곳, 고성환승정류장에서 몇 분 걸리는지 한눈에">
+<meta property="og:image" content="https://kis4323-png.github.io/jeju-travel/seongsan-food/icon-512.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="성산맛집">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--sea:#0b6f80;--sea2:#d9eef0;--food:#d9480f;--cafe:#5b3fa8;--ink:#16282b;--mute:#566669;--line:#d8e1e2;--soft:#f2f6f6}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{font:16px/1.55 "Noto Sans KR",system-ui,"Apple SD Gothic Neo",sans-serif;color:var(--ink);background:#fff;display:flex;flex-direction:column;height:100dvh;overflow:hidden;-webkit-tap-highlight-color:transparent;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,.dh{font-family:"Do Hyeon","Noto Sans KR",sans-serif;font-weight:400;margin:0}
+p{margin:0}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+[hidden]{display:none!important}
+header{background:var(--sea);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap;flex:none}
+header h1{font-size:23px;line-height:1.2}
+header p{font-size:13px}
+main{flex:1;display:flex;flex-direction:column;min-height:0}
+#map{position:relative;height:42%;flex:none;background:#cfe6ea;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#tiles{position:absolute;inset:0;filter:saturate(.75) brightness(1.04)}#tiles img{position:absolute;width:256.6px;height:256.6px;transform-origin:0 0}
+#ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#pins{position:absolute;inset:0;pointer-events:none}
+.pin{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;background:none;padding:0;pointer-events:auto;display:grid;place-items:center}
+.pin i{font-style:normal;font-weight:700;font-size:14px;min-width:28px;height:28px;padding:0 5px;border-radius:14px;display:grid;place-items:center;background:var(--food);color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.pin.c i{background:var(--cafe);border-radius:8px}
+.pin.g i{background:#fff;color:var(--ink);border-color:var(--ink);height:34px;min-width:34px;border-radius:17px}
+.pin.on{z-index:5}.pin.on i{min-width:36px;height:36px;border-radius:18px;font-size:17px;border-width:3px}.pin.c.on i{border-radius:10px}
+.pin b{position:absolute;top:37px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;line-height:1.3;background:#fff;padding:1px 6px;border-radius:5px;box-shadow:0 1px 3px rgba(0,0,0,.25);pointer-events:none}
+.pin.st{pointer-events:none}.pin.st::before{content:"";width:16px;height:16px;border-radius:50%;background:#fff;border:4px solid #16282b}.pin.st i{pointer-events:auto;position:absolute;right:33px;top:9px;background:#16282b;border-radius:6px;font-size:12px;height:26px;white-space:nowrap;padding:0 8px}
+.zm{position:absolute;right:10px;top:10px;display:grid;gap:6px;z-index:8}
+.zm button{width:44px;height:44px;border:1px solid var(--line);background:#fff;border-radius:10px;font-size:22px;line-height:1;display:grid;place-items:center}
+.zm .t{white-space:nowrap;padding:0;font-size:12px;font-weight:700}
+.attr{position:absolute;right:0;bottom:0;font-size:11px;background:rgba(255,255,255,.85);padding:1px 6px;z-index:6}.attr a{color:inherit}
+#off{pointer-events:none;position:absolute;left:10px;bottom:26px;background:#fff;font-size:13px;padding:6px 10px;border-radius:8px;z-index:6}
+#panel{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:env(safe-area-inset-bottom)}
+.bar{position:sticky;top:0;background:#fff;z-index:3;border-bottom:1px solid var(--line);padding:10px 16px}
+.seg{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:none;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:#fff;font-size:15px;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sub{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;font-size:14px}
+.sub select{min-height:40px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:0 8px}
+.row{display:grid;grid-template-columns:34px 1fr;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 16px}
+.row:hover{background:var(--soft)}
+.no{width:32px;height:32px;border-radius:16px;background:var(--food);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}
+.no.c{background:var(--cafe);border-radius:9px}
+.row h3{font-size:20px;line-height:1.25}
+.row .mn{font-size:15px}
+.row .mt{font-size:14px;color:var(--mute);margin-top:2px}
+.rt{font-weight:700;color:var(--ink)}
+.det{padding:0 16px 20px}
+.back{min-height:44px;border:0;background:none;padding:0;font-weight:700;font-size:15px;color:var(--sea)}
+.det h2{font-size:28px;line-height:1.2;display:flex;gap:10px;align-items:center}
+.det .menu{font-size:18px;font-weight:700;margin-top:6px}
+.det .desc{margin-top:6px}
+.warn{font-size:15px;color:var(--mute);margin-top:4px}
+.score{display:flex;gap:8px 20px;flex-wrap:wrap;margin-top:12px;align-items:baseline}
+.score .big{font-family:"Do Hyeon";font-size:30px;line-height:1}
+.score span{font-size:14px}
+.acts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px}
+.btn{min-height:46px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink);padding:4px 10px;text-align:center}
+.btn.nv{background:#007a37;border-color:#007a37;color:#fff}
+/* 노선도 */
+.line{margin:16px 0 0;padding:0;list-style:none;position:relative}
+.line li{position:relative;padding:0 0 16px 32px}
+.line li::before{content:"";position:absolute;left:5px;top:5px;width:16px;height:16px;border-radius:50%;border:4px solid var(--k,#16282b);background:#fff;z-index:1}
+.line li:not(:last-child)::after{content:"";position:absolute;left:11px;top:12px;bottom:-8px;width:4px;background:var(--sea)}
+.line li:last-child{padding-bottom:0}
+.line b{display:block;line-height:1.45}.line small{font-size:14px;color:var(--mute);display:block;line-height:1.5}
+.line .leg{display:block;font-size:15px;margin-top:6px}
+.h{font-size:20px;margin:20px 0 8px}
+.near{display:grid;gap:8px}
+.near button{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;min-height:56px}
+.near button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.near small{display:block;color:var(--mute);font-size:14px}
+.open2{border:0;background:none;color:var(--sea);font-weight:700;min-height:44px;padding:0;font-size:15px}
+.nvbox{margin-top:16px;background:var(--soft);border-radius:10px;padding:12px 14px;font-size:15px}
+.nvbox form{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.nvbox label{flex:1 1 90px;font-size:14px}
+.nvbox input{width:100%;min-height:44px;border:1px solid #a9b8ba;border-radius:8px;padding:0 10px;background:#fff;font-size:16px}
+.nvbox .btn{align-self:flex-end}
+dl{display:grid;grid-template-columns:72px 1fr;gap:4px 10px;margin:16px 0 0;font-size:15px}dt{color:var(--mute)}dd{margin:0}
+.foot{padding:16px;font-size:14px;color:var(--mute)}.foot .btn{margin-top:10px;width:100%}
+@media(min-width:860px){main{flex-direction:row-reverse}#map{height:auto;flex:1}#panel{flex:0 0 420px;border-right:1px solid var(--line)}}
+@media(max-height:560px) and (min-width:600px){main{flex-direction:row-reverse}#map{height:auto;flex:1}#panel{flex:0 0 50%}}
+</style>
+</head>
+<body>
+<header><h1>고성로터리 맛집 지도</h1><p>고성환승정류장에서 가는 맛집 20곳, 카페 10곳</p></header>
+<main>
+<div id="map" aria-label="성산 맛집 지도">
+ <div id="tiles"></div><svg id="ov" aria-hidden="true"></svg><div id="pins"></div>
+ <div class="zm"><button id="zi" aria-label="확대">+</button><button id="zo" aria-label="축소">−</button><button id="zs" class="t">정류장</button><button id="za" class="t">전체</button></div>
+ <div id="off" hidden>지도 그림을 불러오지 못했어요. 인터넷 연결을 확인하세요.</div>
+ <div class="attr"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></div>
+</div>
+<div id="panel"></div>
+</main>
+<script>
+const STOP=[33.447212, 126.913703];
+const P=[{"id":"dosaegi","t":"f","c":"pork","n":"도새기상회 성산 흑돼지","la":33.447262,"ln":126.914422,"r":5.0,"k":227,"m":"흑돼지 오겹살, 김치찌개","d":"정류장에서 1분 거리예요. 사장님이 직접 구워 주고 구운 김치와 고사리 조합이 좋아요.","w":"저녁 6시 반쯤에는 10분 정도 기다렸다는 후기가 있어요.","a":"성산읍 일출로 14-1","p":"010-2779-2947","h":[["16:00","22:00"]],"o":{"4":[]},"b":null,"g":90,"x":"1"},{"id":"buttumak","t":"f","c":"fish","n":"성산 부뚜막식당","la":33.445113,"ln":126.913578,"r":4.5,"k":387,"m":"갈치조림(갈치구이 함께), 성게미역국","d":"갈치조림을 시키면 갈치구이가 함께 나와요. 둘이 먹기 좋은 양이고 가성비 칭찬이 많아요.","w":"가게가 작고 낡은 편이라 자리가 없을 때가 있어요.","a":"성산읍 고성오조로 11","p":"064-782-8941","h":[["10:00","20:00"]],"o":{},"b":null,"g":300,"x":"2"},{"id":"matna","t":"f","c":"fish","n":"맛나식당","la":33.448587,"ln":126.916078,"r":4.3,"k":1667,"m":"갈치조림·고등어조림 섞어서","d":"현지인도 많이 찾는 조림집이에요. 값이 부담스럽지 않고 아침 식사로도 좋아요.","w":"갈치조림만 따로는 안 팔고 고등어와 섞어서 나와요. 새벽부터 대기표를 받았다는 후기가 있어요.","a":"성산읍 동류암로 41","p":"064-782-4771","h":[["8:30","14:30"]],"o":{},"b":null,"g":350,"x":"3"},{"id":"mama","t":"f","c":"etc","n":"마마카레","la":33.445512,"ln":126.911641,"r":5.0,"k":122,"m":"치킨난반 정식, 카레우동 정식","d":"공간이 넓고 깨끗한 일본식 카레집이에요. 채식 카레가 있고 아이와 가기 편해요.","w":"일·월·수요일은 쉬어요.","a":"성산읍 고성리 1048","p":"064-782-4879","h":[["11:00","14:30"],["17:00","19:30"]],"o":{"0":[],"1":[],"3":[]},"b":null,"g":350,"x":"4"},{"id":"beomhada","t":"f","c":"sea","n":"범하다","la":33.449962,"ln":126.914703,"r":4.6,"k":159,"m":"고등어회, 딱새우회, 전복버터구이","d":"새벽 1시까지 여는 해산물 술집이에요. 고등어회에 한잔하기 좋아요.","w":"양이 적은 편이라 2차로 알맞다는 후기가 있어요.","a":"성산읍 고성동서로56번길 15","p":"010-2063-4785","h":[["16:30","25:00"]],"o":{},"b":null,"g":410,"x":"5"},{"id":"namyang","t":"f","c":"sea","n":"남양수산","la":33.450088,"ln":126.914172,"r":4.5,"k":415,"m":"고등어회, 참돔회, 맑은 지리탕","d":"부담 없는 값에 회를 먹는 집이에요. 회 다음에 나오는 지리탕 칭찬이 특히 많아요.","w":"테이블이 6개 정도라 기다릴 수 있어요. 오후 2시에 열어요.","a":"성산읍 고성동서로56번길 9","p":"064-782-6618","h":[["14:00","20:00"]],"o":{},"b":null,"g":420,"x":"6"},{"id":"jieun","t":"f","c":"rice","n":"지은이네밥상","la":33.451988,"ln":126.912109,"r":4.5,"k":596,"m":"비빔밥, 청국장, 김치찜","d":"도민이 점심 먹으러 많이 오는 집밥 식당이에요. 1만 원 안쪽 메뉴가 많고 양이 넉넉해요.","w":"","a":"성산읍 고성오조로97번길 17","p":"064-784-2915","h":[["8:30","15:00"],["17:00","20:00"]],"o":{"6":[["8:30","15:00"]],"0":[]},"b":null,"g":720,"x":"7"},{"id":"deureukumda","t":"c","c":"view","n":"드르쿰다 제주 성산점","la":33.444862,"ln":126.918953,"r":4.3,"k":954,"m":"음료를 사면 사진 공간 입장","d":"회전목마와 테마 방이 있어 사진 찍으러 가는 카페예요. 아이와 시간을 보내기 좋아요.","w":"2026년 12월 초에 바닷가 쪽이 공사 중이었다는 후기가 있어요.","a":"성산읍 섭지코지로25번길 64","p":"064-901-2197","h":[["9:00","21:00"]],"o":{},"b":null,"g":720,"x":"A"},{"id":"yeoljeong","t":"f","c":"pork","n":"열정돈","la":33.454162,"ln":126.913359,"r":4.8,"k":185,"m":"흑돼지 한판, 국수","d":"밤 12시까지 열어서 늦은 저녁에 가기 좋아요. 반찬을 직접 만들어요.","w":"","a":"성산읍 고성오조로 119","p":"064-784-1500","h":[["16:00","24:00"]],"o":{"3":[]},"b":null,"g":1000,"x":"8"},{"id":"horang","t":"c","c":"view","n":"카페호랑호랑","la":33.449387,"ln":126.921609,"r":4.2,"k":528,"m":"아메리카노, 한라봉주스","d":"고성로터리에서 걸어갈 수 있는 바다 앞 카페예요. 일출봉이 보이고 밤 10시까지 열어요.","w":"야외 자리는 깔끔함이 아쉽다는 후기가 있어요.","a":"성산읍 일출로 86","p":"064-783-9799","h":[["8:00","22:00"]],"o":{},"b":null,"g":1000,"x":"B"},{"id":"haewat","t":"f","c":"fish","n":"해왓","la":33.438488,"ln":126.917234,"r":4.5,"k":948,"m":"갈치조림, 전복물회, 성게미역국","d":"갈치·고등어·물회를 한자리에서 먹는 한식당이에요. 내부가 깔끔하고 상차림이 정갈해요.","w":"맛은 무난했다는 후기도 있어요.","a":"성산읍 신고로 30-1","p":"064-782-5689","h":[["9:00","21:00"]],"o":{"3":[]},"b":null,"g":1330,"x":"9"},{"id":"cheonghaewon","t":"f","c":"fish","n":"제주로운청해원","la":33.436662,"ln":126.920641,"r":4.8,"k":1382,"m":"갈치조림, 간장게장, 옥돔구이","d":"솥밥과 함께 한 상 가득 나오는 집이에요. 섭지코지 들어가는 길에 있어 아침 식사로 들르기 좋아요.","w":"","a":"성산읍 신양로 101","p":"064-782-7008","h":[["8:00","21:30"]],"o":{},"b":"D","g":1740,"x":"10"},{"id":"mangoday","t":"c","c":"dessert","n":"망고데이","la":33.436437,"ln":126.920609,"r":4.4,"k":444,"m":"생망고빙수, 수제 망고에이드","d":"필리핀풍으로 꾸민 디저트 카페예요. 망고가 듬뿍 올라간 빙수가 인기예요.","w":"","a":"성산읍 신양로 102","p":"064-782-6006","h":[["9:00","21:00"]],"o":{},"b":"D","g":1760,"x":"C"},{"id":"ildo","t":"f","c":"pork","n":"제주일도 흑돼지 성산본점","la":33.436787,"ln":126.921359,"r":4.7,"k":373,"m":"숙성 흑돼지 모둠, 점심특선","d":"숙성한 흑돼지를 직원이 구워 줘요. 섭지코지 가는 길에 있어요.","w":"구글 지도에 영업시간이 없어 전화로 확인하세요.","a":"성산읍 신양로 107","p":"010-3404-1568","h":null,"o":{},"b":"D","g":1770,"x":"11"},{"id":"seogwipian","t":"c","c":"bread","n":"서귀피안 베이커리","la":33.435187,"ln":126.922234,"r":4.7,"k":1753,"m":"말차크루아상, 티라미수크루아상","d":"신양 바다가 보이는 베이커리 카페예요. 이 지도 카페 중 후기가 두드러지게 많아요.","w":"구글 지도에 영업시간이 없어 전화로 확인하세요.","a":"성산읍 신양로122번길 17","p":"064-783-7884","h":null,"o":{},"b":"D","g":2020,"x":"D"},{"id":"fritz","t":"c","c":"bread","n":"프릳츠 제주 성산","la":33.459513,"ln":126.930172,"r":4.6,"k":390,"m":"카페라테, 페이스트리","d":"옛 식당 건물을 고친 카페예요. 큰 창으로 바다와 일출봉이 보여요.","w":"","a":"성산읍 일출로 222","p":"064-782-2045","h":[["8:00","19:00"]],"o":{},"b":"C","g":2670,"x":"E"},{"id":"jeonmang","t":"f","c":"sea","n":"전망좋은횟집&흑돼지 성산본점","la":33.460738,"ln":126.932453,"r":4.4,"k":1694,"m":"활어회 한상, 흑돼지","d":"성산일출봉을 가까이 두고 회와 흑돼지를 같이 먹을 수 있어요. 숙소 픽업을 받았다는 후기가 있어요.","w":"1층 실내에서는 일출봉이 안 보이고, 흑돼지가 질겼다는 후기도 있어요.","a":"성산읍 성산리 399-8","p":"064-784-1568","h":[["12:00","22:00"]],"o":{},"b":"A","g":2990,"x":"12"},{"id":"galchimat","t":"f","c":"fish","n":"성산갈치맛집","la":33.468463,"ln":126.917516,"r":4.5,"k":383,"m":"통갈치구이, 갈치조림, 전복돌솥밥","d":"매장과 주차장이 넓고 일출봉이 보여 부모님 모시고 가기 좋아요. 황게장과 보리물김치가 곁들여 나와요.","w":"오후 3시부터 4시까지 쉬어요.","a":"성산읍 한도로 90","p":"064-782-7799","h":[["9:00","15:00"],["16:00","21:00"]],"o":{},"b":"B","g":3100,"x":"13"},{"id":"mulgogi","t":"f","c":"sea","n":"물고기자리","la":33.461188,"ln":126.933297,"r":4.8,"k":201,"m":"모둠회 한 상 (1인 3만 원쯤)","d":"해산물, 모둠회, 구이, 튀김이 정해진 값에 차례로 나와요.","w":"예약하고 가라는 후기가 있어요.","a":"성산읍 성산리 145-6","p":"064-900-9642","h":[["12:00","21:00"]],"o":{"1":[]},"b":"A","g":3110,"x":"14"},{"id":"suma","t":"c","c":"view","n":"수마","la":33.460938,"ln":126.933859,"r":4.6,"k":211,"m":"연유쿠키라테","d":"일출봉 바로 앞인데 붐비지 않고 조용해요.","w":"","a":"성산읍 일출로 264-6","p":"050-71435-2902","h":[["10:00","17:00"]],"o":{"3":[["10:00","18:00"]],"4":[["10:00","18:00"]],"5":[["10:00","18:00"]]},"b":"A","g":3140,"x":"F"},{"id":"haena","t":"c","c":"bread","n":"성산 해나 카페","la":33.462513,"ln":126.932953,"r":4.9,"k":168,"m":"에그타르트, 호박파이","d":"에그타르트로 이름난 작은 카페예요. 뒤편에 공영주차장이 있어요.","w":"기다렸다는 후기가 있어요.","a":"성산읍 성산중앙로 30-1","p":"050-71331-2820","h":[["11:00","20:00"]],"o":{"0":[["11:00","17:00"]]},"b":"A","g":3210,"x":"G"},{"id":"willala","t":"f","c":"etc","n":"윌라라","la":33.462838,"ln":126.932984,"r":4.5,"k":774,"m":"달고기 피시앤칩스, 콤보","d":"달고기와 상어고기를 바삭하게 튀겨 내는 피시앤칩스집이에요. 포장하는 사람도 많아요.","w":"오후 3시 30분이면 닫아요.","a":"성산읍 성산중앙로 33","p":"050-71404-5120","h":[["10:00","15:30"]],"o":{},"b":"A","g":3240,"x":"15"},{"id":"galchiwang","t":"f","c":"fish","n":"갈치왕 성산점","la":33.463688,"ln":126.932328,"r":4.8,"k":265,"m":"가시 없는 갈치조림, 갈치구이","d":"갈치 가시를 발라 먹기 좋게 내줘서 아이나 어른과 가기 편해요. 1인 메뉴도 있어요.","w":"오후 3시 30분부터 5시까지 쉬어요.","a":"성산읍 성산중앙로37번길 9","p":"064-805-1166","h":[["10:00","15:30"],["17:00","21:00"]],"o":{"4":[]},"b":"A","g":3270,"x":"16"},{"id":"geumdot","t":"f","c":"pork","n":"금돗 성산 흑돼지","la":33.465263,"ln":126.932516,"r":4.9,"k":2187,"m":"흑돼지구이, 점심특선","d":"이 지도에서 후기가 가장 많은 집이에요. 직원이 구워 줘서 아이와 함께 먹기 편해요.","w":"","a":"성산읍 성산등용로 17","p":"010-7553-8655","h":[["11:00","23:00"]],"o":{},"b":"A","g":3460,"x":"17"},{"id":"eoureum","t":"f","c":"noodle","n":"어우름 고기국수 성산일출봉본점","la":33.463663,"ln":126.934953,"r":4.7,"k":870,"m":"고기국수, 비빔국수, 돔베고기","d":"국물이 진한 고기국수집이에요. 아침 8시 10분에 열어서 일출봉에 오른 뒤 먹기 좋아요.","w":"가게 앞 주차는 6대 정도예요.","a":"성산읍 일출로 292","p":"050-71375-7568","h":[["8:10","19:00"]],"o":{},"b":"A","g":3490,"x":"18"},{"id":"cozy","t":"c","c":"bread","n":"제주카페코지","la":33.468312,"ln":126.929141,"r":4.4,"k":420,"m":"브런치 세트, 쌀빵, 당근주스","d":"아침 7시 30분에 여는 브런치 카페예요. 자리가 넓어 단체도 편해요.","w":"일요일은 쉬어요.","a":"성산읍 한도로 200","p":"064-784-1005","h":[["7:30","21:00"]],"o":{"0":[]},"b":"K","g":3570,"x":"H"},{"id":"thelight","t":"c","c":"view","n":"카페더라이트","la":33.465713,"ln":126.936047,"r":4.4,"k":363,"m":"아인슈페너, 아메리카노","d":"2층에서 바다를 내려다보는 카페예요. 커피 마시고 앞길을 걷기 좋아요.","w":"일요일은 쉬어요.","a":"성산읍 한도로 269","p":"064-784-0080","h":[["9:00","19:00"]],"o":{"0":[]},"b":"A","g":3790,"x":"I"},{"id":"saebyeok","t":"f","c":"pork","n":"새벽숯불가든","la":33.473888,"ln":126.910891,"r":4.4,"k":439,"m":"흑돼지 오겹살, 냉면","d":"숯불에 굽는 흑돼지집이에요. 넓힌 매장에서 성산일출봉이 보여요.","w":"예전보다 고기가 뻑뻑했다는 최근 후기가 있어요.","a":"성산읍 해맞이해안로 2660","p":"064-783-9589","h":[["11:30","21:30"]],"o":{"0":[["17:00","21:30"]],"4":[]},"b":"H","g":3860,"x":"19"},{"id":"hailey","t":"c","c":"view","n":"해일리 베이커리 카페","la":33.468863,"ln":126.935453,"r":4.7,"k":235,"m":"프레시 레몬에이드, 베이커리","d":"일출봉과 우도가 함께 보이는 카페예요. 그네와 계단이 있어 사진 찍기 좋아요.","w":"","a":"성산읍 한도로 269-37","p":"064-784-0099","h":[["9:00","19:30"]],"o":{},"b":"A","g":4080,"x":"J"},{"id":"siheung","t":"f","c":"sea","n":"시흥해녀의집","la":33.477938,"ln":126.908391,"r":4.3,"k":759,"m":"조개죽, 전복죽, 문어숙회","d":"리소토처럼 꾸덕한 조개죽으로 유명해요. 아침 7시부터 열어요.","w":"정류장에서 멀어 차로 가는 편이 나아요.","a":"성산읍 시흥하동로 114","p":"064-782-9230","h":[["7:00","20:00"]],"o":{},"b":"G","g":4480,"x":"20"}];
+const DATE='2027년 1월 1일';
+/* 버스: 구글 지도 대중교통 길찾기(월요일 오전 11시 출발)로 확인한 값. min=탄 뒤 도착까지, walk=내려서 걷기 */
+const BUS={
+ A:{no:'201 · 101 · 722-1',min:'7~9분',walk:'내려서 걷는 시간(2~9분) 포함',fare:'201번 1,150원, 101번 2,000원'},
+ B:{no:'101 · 201 · 722-1',min:'약 11분',walk:'내려서 걷기 2분 포함',fare:'101번 2,000원'},
+ C:{no:'201 · 212 · 101',min:'약 10분',walk:'내려서 걷기 3분 포함',fare:'201번 1,150원'},
+ K:{no:'101 · 201 · 722-1',min:'약 8분',walk:'내려서 걷기 1분 포함',fare:'101번 2,000원'},
+ D:{no:'201',min:'약 19분',walk:'내려서 18분을 걸어요. 처음부터 걷거나 택시가 편해요',fare:'201번 1,150원'},
+ G:{no:'101 · 201 · 722-1',min:'약 31분',walk:'내려서 22분을 걸어요. 차로 가는 편이 편해요',fare:'101번 2,000원'},
+ H:{no:'101 · 201 · 722-1',min:'약 23분',walk:'내려서 걷기 14분 포함',fare:'101번 2,000원'}};
+const CATS=[['all','전체'],['f','맛집'],['c','카페'],['near','걸어서 15분'],['fish','갈치·생선조림'],['pork','흑돼지'],['sea','회·해산물'],['rice','밥·국수·그 밖']];
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='seongsan-naver-v1';let NV={};try{NV=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+let cat='all',sort='g',sel=null,pair=null,lastScroll=0;
+const mins=m=>Math.max(1,Math.round(m/67)),km=m=>m<1000?m+'m':(m/1000).toFixed(1)+'km';
+const walkM=(a,b)=>Math.round(Math.hypot((a.la-b.la)*110950,(a.ln-b.ln)*92880)*1.3/10)*10;
+const walkT=m=>m<=3000?`걸어서 약 ${mins(m)}분`:'걷기엔 멀어요';
+const near=(p,t)=>P.filter(q=>q.t===t&&q.id!==p.id).map(q=>({q,m:walkM(p,q)})).sort((a,b)=>a.m-b.m).slice(0,3);
+/* 영업시간 (한국 시각) */
+const DN='일월화수목금토',toM=s=>{const[a,b]=s.split(':');return a*60+ +b};
+const fmt=s=>{let[a,b]=s.split(':').map(Number);const n=a>=24;a%=24;const ap=n?(a?'새벽':'밤'):a<12?'오전':'오후';const h=a%12||12;return `${ap} ${h}시${b?` ${b}분`:''}`};
+const hrs=(p,d)=>!p.h?null:(p.o[d]!==undefined?p.o[d]:p.h);
+const hT=l=>l.length?l.map(x=>`${fmt(x[0])}~${fmt(x[1])}`).join(', '):'쉬는 날';
+function now(){const k=new Date(Date.now()+9*36e5);return{d:k.getUTCDay(),m:k.getUTCHours()*60+k.getUTCMinutes()}}
+function status(p){if(!p.h)return'영업시간 전화 확인';const{d,m}=now();
+ const y=hrs(p,(d+6)%7).find(x=>toM(x[1])>1440&&m<toM(x[1])-1440);if(y)return'영업 중';
+ const t=hrs(p,d);if(!t.length)return'오늘 쉬는 날';
+ if(t.some(x=>m>=toM(x[0])&&m<toM(x[1])))return'영업 중';
+ const n=t.find(x=>m<toM(x[0]));return n?`${fmt(n[0])}에 열어요`:'오늘 영업 끝'}
+function allHours(p){if(!p.h)return'구글 지도에 없어요. 전화로 확인하세요.';const g=[];for(const d of[1,2,3,4,5,6,0]){const t=hT(hrs(p,d)),l=g[g.length-1];if(l&&l.t===t)l.d.push(d);else g.push({t,d:[d]})}
+ return g.length===1?'매일 '+g[0].t:g.map(x=>`${x.d.length>2?DN[x.d[0]]+'~'+DN[x.d[x.d.length-1]]:x.d.map(i=>DN[i]).join('·')} ${x.t}`).join('<br>')}
+/* 목록 */
+function list(){let L=P.filter(p=>cat==='all'||(cat==='near'?mins(p.g)<=15:cat==='rice'?p.t==='f'&&['rice','noodle','etc'].includes(p.c):p.t===cat||p.c===cat));
+ const N=p=>NV[p.id]||{};
+ const f={g:(a,b)=>a.g-b.g,r:(a,b)=>b.r-a.r||b.k-a.k,k:(a,b)=>b.k-a.k,n:(a,b)=>(N(b).r||0)-(N(a).r||0)||(N(b).k||0)-(N(a).k||0)||b.r-a.r}[sort];return L.sort(f)}
+const score=p=>{const n=NV[p.id];return(n&&n.r?`<span class="rt">네이버 ★${n.r.toFixed(2)}</span>${n.k?` 리뷰 ${n.k.toLocaleString()}`:''}, `:'')+`<span class="rt">구글 ★${p.r.toFixed(1)}</span> 리뷰 ${p.k.toLocaleString()}`};
+const go=p=>mins(p.g)<=20||!p.b?`걸어서 약 ${mins(p.g)}분`:p.b==='D'?`걸어서 약 ${mins(p.g)}분`:`버스 ${BUS[p.b].min}`;
+function renderList(){const L=list();
+ $('panel').innerHTML=`<div class="bar"><div class="seg">${CATS.map(([k,n])=>`<button data-cat="${k}" aria-pressed="${k===cat}">${n}</button>`).join('')}</div>
+ <div class="sub"><span>${L.length}곳</span><select id="so" aria-label="정렬">${[['g','정류장에서 가까운 순'],['r','평점 높은 순 (구글)'],['k','리뷰 많은 순 (구글)'],['n','내가 적은 네이버 평점 순']].map(([k,n])=>`<option value="${k}" ${k===sort?'selected':''}>${n}</option>`).join('')}</select></div></div>
+ ${L.map(p=>`<button class="row" data-id="${p.id}"><span class="no ${p.t}">${p.x}</span><span><h3>${esc(p.n)}</h3><p class="mn">${esc(p.m)}</p><p class="mt">${score(p)}</p><p class="mt">${go(p)}, ${status(p)}</p></span></button>`).join('')}
+ <div class="foot"><p>평점과 리뷰 수는 ${DATE} 구글 지도에서 확인한 값입니다. 네이버 평점은 가게를 눌러 네이버 지도에서 보고 적어 둘 수 있어요. 적은 숫자는 이 휴대폰에만 저장됩니다.</p><p style="margin-top:8px">걷는 시간은 직선거리에 30%를 더해 계산한 어림값이고, 영업시간은 바뀔 수 있으니 가기 전에 확인하세요.</p>${Object.keys(NV).length?'<button class="btn" id="cp">적은 네이버 평점 모두 복사</button>':''}</div>`;
+ const c=$('panel').querySelector('.seg [aria-pressed=true]');if(c)c.parentNode.scrollLeft=c.offsetLeft-60}
+/* 가게 화면 */
+function renderDet(){const p=byId[sel],o=p.t==='f'?'c':'f',N=near(p,o),q=pair&&byId[pair],n=NV[p.id]||{},b=p.b&&BUS[p.b];
+ const leg=b?(p.b==='D'?`걸어서 약 ${mins(p.g)}분 (${km(p.g)})<small>버스 ${b.no}번은 탄 뒤 ${b.min}. ${b.walk}</small>`:`버스 ${b.no}번, 탄 뒤 ${b.min}<small>${b.walk}. ${b.fare}. 걸어가면 약 ${km(p.g)}</small>`):`걸어서 약 ${mins(p.g)}분 (${km(p.g)})`;
+ const qm=q?walkM(p,q):0;
+ $('panel').innerHTML=`<div class="det"><button class="back" id="bk">‹ 목록으로</button>
+ <h2><span class="no ${p.t}" style="flex:none">${p.x}</span>${esc(p.n)}</h2>
+ <p class="menu">${esc(p.m)}</p><p class="desc">${esc(p.d)}</p>${p.w?`<p class="warn">${esc(p.w)}</p>`:''}
+ <div class="score">${n.r?`<span><span class="big">${n.r.toFixed(2)}</span> 네이버${n.k?`, 리뷰 ${n.k.toLocaleString()}개`:''}</span>`:''}<span><span class="big">${p.r.toFixed(1)}</span> 구글, 리뷰 ${p.k.toLocaleString()}개</span></div>
+ <div class="acts"><a class="btn nv" target="_blank" rel="noopener" href="https://map.naver.com/p/search/${encodeURIComponent((p.n.includes('성산')?'':'성산 ')+p.n)}">네이버 평점·리뷰 보기</a><a class="btn" href="tel:${p.p.replace(/-/g,'')}">전화하기</a></div>
+ <h3 class="h">정류장에서 ${p.t==='f'?'밥 먹고 카페까지':'가는 길'}</h3>
+ <ol class="line"><li><b>고성환승정류장 (고성리회전교차로)</b><span class="leg">${leg}</span></li>
+ <li style="--k:var(--${p.t==='f'?'food':'cafe'})"><b>${esc(p.n)}</b>${q?`<span class="leg">${qm<=3000?`걸어서 약 ${mins(qm)}분 (${km(qm)})`:`${km(qm)}, 차로 이동하세요`}</span>`:''}</li>
+ ${q?`<li style="--k:var(--${q.t==='f'?'food':'cafe'})"><b>${esc(q.n)}</b><small>${esc(q.m)}</small><button class="open2" data-id="${q.id}">${q.t==='f'?'이 맛집':'이 카페'} 자세히 보기</button></li>`:''}</ol>
+ <div class="acts"><a class="btn" style="grid-column:1/-1" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=${STOP}&destination=${p.la},${p.ln}&travelmode=transit">지금 버스 시간 보기 (구글 지도)</a></div>
+ <h3 class="h">${o==='c'?'이어서 가기 좋은 카페':'근처 맛집'}</h3>
+ <div class="near">${N.map(({q,m})=>`<button data-pair="${q.id}" aria-pressed="${q.id===pair}"><span class="no ${q.t}">${q.x}</span><span><b>${esc(q.n)}</b><small>구글 ★${q.r.toFixed(1)}, ${status(q)}</small></span><small>${m<=3000?`약 ${mins(m)}분`:km(m)}</small></button>`).join('')}</div>
+ <dl><dt>영업시간</dt><dd><b>${status(p)}</b><br>${allHours(p)}</dd><dt>주소</dt><dd>${esc(p.a)}</dd><dt>전화</dt><dd>${p.p}</dd></dl>
+ <div class="nvbox"><b>네이버 평점 적어 두기</b><p>네이버 지도에서 본 숫자를 적으면 목록에 함께 보이고 순서도 바꿀 수 있어요.</p>
+ <form id="nf"><label>평점<input name="r" inputmode="decimal" placeholder="4.50" value="${n.r||''}"></label><label>리뷰 수<input name="k" inputmode="numeric" placeholder="1200" value="${n.k||''}"></label><button class="btn">저장</button></form><p id="nm" role="status"></p></div>
+ <p class="foot" style="padding:12px 0 0">구글 평점은 ${DATE} 기준입니다. 버스 소요시간은 구글 지도 길찾기로 확인했고 기다리는 시간은 빠져 있어요. 배차가 뜸하니 버스 시간을 먼저 확인하세요. 지도 위의 선은 가는 순서를 이은 것이라 실제 길과 달라요.</p></div>`}
+function open(id,move){if(!sel)lastScroll=$('panel').scrollTop;const p=byId[id];sel=id;pair=near(p,p.t==='f'?'c':'f')[0].q.id;renderDet();$('panel').scrollTop=0;if(move!==false)frame()}
+function close(){sel=pair=null;renderList();$('panel').scrollTop=lastScroll;fitAll()}
+$('panel').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.cat){cat=t.dataset.cat;renderList();$('panel').scrollTop=0;fitAll()}
+ else if(t.dataset.id){if(!sel)history.pushState({d:1},'');open(t.dataset.id)}
+ else if(t.dataset.pair){pair=t.dataset.pair;const s=$('panel').scrollTop;renderDet();$('panel').scrollTop=s;frame()}
+ else if(t.id==='bk')history.back();
+ else if(t.id==='cp'){const s=P.filter(p=>NV[p.id]).map(p=>`${p.n}: ${NV[p.id].r}${NV[p.id].k?` / 리뷰 ${NV[p.id].k}`:''}`).join('\n');(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(()=>t.textContent='복사했어요',()=>prompt('아래 글을 복사하세요',s))}});
+$('panel').addEventListener('change',e=>{if(e.target.id==='so'){sort=e.target.value;renderList();$('panel').scrollTop=0}});
+$('panel').addEventListener('submit',e=>{e.preventDefault();const f=e.target,r=parseFloat(f.r.value.replace(',','.')),k=parseInt(f.k.value.replace(/\D/g,''),10)||0;
+ if(!f.r.value.trim()&&!k)delete NV[sel];else if(!(r>0&&r<=5)){$('nm').textContent='평점은 0보다 크고 5 이하인 숫자로 적어 주세요.';return}else NV[sel]={r,k};
+ try{localStorage.setItem(KEY,JSON.stringify(NV))}catch(_){}const s=$('panel').scrollTop;renderDet();$('panel').scrollTop=s;$('nm').textContent='저장했어요.'});
+addEventListener('popstate',()=>{if(sel)close()});
+/* 지도 */
+const M=$('map');let W=1,Hh=1,Z=14,cx,cy;
+const px=(ln,z)=>(ln+180)/360*256*2**z,py=(la,z)=>{const s=Math.sin(la*Math.PI/180);return(.5-Math.log((1+s)/(1-s))/(4*Math.PI))*256*2**z};
+const SX=(la,ln)=>[px(ln,Z)-px(cx,Z)+W/2,py(la,Z)-py(cy,Z)+Hh/2];
+const unY=(y,z)=>{const n=Math.PI*(1-2*y/(256*2**z));return Math.atan(Math.sinh(n))*180/Math.PI},unX=(x,z)=>x/(256*2**z)*360-180;
+function fit(pts,max=17){const a=pts.map(p=>p[0]),b=pts.map(p=>p[1]),x0=px(Math.min(...b),0),x1=px(Math.max(...b),0),y0=py(Math.max(...a),0),y1=py(Math.min(...a),0);
+ Z=Math.min(max,Math.max(11,Math.log2(Math.min((W-170)/Math.max(x1-x0,1e-9),(Hh-110)/Math.max(y1-y0,1e-9)))));cx=unX((x0+x1)/2,0);cy=unY((y0+y1)/2,0);draw()}
+const fitAll=()=>fit([STOP,...list().map(p=>[p.la,p.ln])]);
+function frame(){const p=byId[sel],q=byId[pair];fit([STOP,[p.la,p.ln],[q.la,q.ln]])}
+const tiles=new Map();let ok=0;
+function drawTiles(){const z=Math.min(18,Math.max(10,Math.round(Z+(devicePixelRatio>1?.35:0)))),s=2**(Z-z),ox=px(cx,z)-W/2/s,oy=py(cy,z)-Hh/2/s,keep=new Set;
+ for(let i=Math.floor(ox/256);i*256<ox+W/s;i++)for(let j=Math.floor(oy/256);j*256<oy+Hh/s;j++){const k=z+'/'+i+'/'+j;keep.add(k);let t=tiles.get(k);
+  if(!t){t=new Image;t.alt='';t.draggable=false;t.onload=()=>{ok=1;$('off').hidden=true};t.onerror=()=>{if(!t.dataset.a){t.dataset.a=1;t.src=`https://a.tile.openstreetmap.fr/hot/${k}.png`}else{t.style.visibility='hidden';if(!ok)$('off').hidden=false}};t.src=`https://tile.openstreetmap.org/${k}.png`;tiles.set(k,t);$('tiles').append(t)}
+  t.style.transform=`translate(${(i*256-ox)*s}px,${(j*256-oy)*s}px) scale(${s})`}
+ for(const[k,t]of tiles)if(!keep.has(k)){t.remove();tiles.delete(k)}}
+function drawPins(){const L=sel?P:list(),hot=new Set([sel,pair]),G=[];
+ const S=SX(...STOP);
+ for(const p of L){const[x,y]=SX(p.la,p.ln);if(!hot.has(p.id)){const g=Z<17&&G.find(g=>!g.hot&&Math.hypot(g.x-x,g.y-y)<30);if(g){g.p.push(p);continue}}G.push({x,y,p:[p],hot:hot.has(p.id)})}
+ const vis=g=>g.x>-30&&g.y>-30&&g.x<W+30&&g.y<Hh+30;
+ $('pins').innerHTML=(S[0]>-60&&S[0]<W+60?`<button class="pin st" data-st style="transform:translate(${S[0]}px,${S[1]}px)" aria-label="고성환승정류장"><i>정류장</i></button>`:'')+G.filter(vis).map(g=>g.p.length>1?`<button class="pin g" data-g="${g.p.map(p=>p.id)}" style="transform:translate(${g.x}px,${g.y}px)" aria-label="${g.p.length}곳 모여 있음, 눌러서 확대"><i>${g.p.length}곳</i></button>`:`<button class="pin ${g.p[0].t}${g.hot?' on':''}" data-id="${g.p[0].id}" style="transform:translate(${g.x}px,${g.y}px)" aria-label="${esc(g.p[0].n)}"><i>${g.p[0].x}</i>${g.hot||Z>=16.3?`<b>${esc(g.p[0].n.replace(/ 성산.*| 제주 성산.*/,''))}</b>`:''}</button>`).join('');
+ const o=$('ov');if(sel){const a=byId[sel],b=byId[pair],A=SX(a.la,a.ln),B=SX(b.la,b.ln);o.innerHTML=[[S,A,'#0b6f80',''],[A,B,'#5b3fa8','2 9']].map(([m,n,c,d])=>`<line x1="${m[0]}" y1="${m[1]}" x2="${n[0]}" y2="${n[1]}" stroke="#fff" stroke-width="9" stroke-linecap="round"/><line x1="${m[0]}" y1="${m[1]}" x2="${n[0]}" y2="${n[1]}" stroke="${c}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${d}"/>`).join('')}else o.innerHTML=''}
+let raf=0;const draw=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;drawTiles();drawPins()})};
+function zoom(d,x=W/2,y=Hh/2){const wx=unX(px(cx,Z)+x-W/2,Z),wy=unY(py(cy,Z)+y-Hh/2,Z);Z=Math.min(18.5,Math.max(11,Z+d));cx=unX(px(wx,Z)-x+W/2,Z);cy=unY(py(wy,Z)-y+Hh/2,Z);draw()}
+function pan(dx,dy){const nx=px(cx,Z)-dx,ny=py(cy,Z)-dy;cx=unX(nx,Z);cy=unY(ny,Z);draw()}
+const loc=e=>{const r=M.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+const pt=new Map();let mv=0,pd=0,tgt=null;
+M.addEventListener('pointerdown',e=>{if(e.target.closest('.zm,.attr'))return;if(!pt.size){mv=0;tgt=e.target.closest('.pin')}pt.set(e.pointerId,loc(e));M.setPointerCapture(e.pointerId);pd=0});
+M.addEventListener('pointermove',e=>{const a=pt.get(e.pointerId);if(!a)return;const b=loc(e);pt.set(e.pointerId,b);
+ if(pt.size===1){mv+=Math.hypot(b[0]-a[0],b[1]-a[1]);if(mv>5)pan(b[0]-a[0],b[1]-a[1])}
+ else{mv=99;const[m,n]=[...pt.values()],d=Math.hypot(m[0]-n[0],m[1]-n[1]);if(pd)zoom(Math.log2(d/pd),(m[0]+n[0])/2,(m[1]+n[1])/2);pd=d}});
+function tap(t){if(t.dataset.g){fit(t.dataset.g.split(',').map(i=>[byId[i].la,byId[i].ln]),17.2)}
+ else if(t.dataset.id){if(!sel)history.pushState({d:1},'');open(t.dataset.id)}else toStop()}
+const end=e=>{if(!pt.delete(e.pointerId))return;pd=0;if(!pt.size&&mv<=5&&tgt&&e.type==='pointerup')tap(tgt)};
+M.addEventListener('pointerup',end);M.addEventListener('pointercancel',end);
+M.addEventListener('keydown',e=>{const t=e.target.closest('.pin');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tap(t)}});
+M.addEventListener('click',e=>{const t=e.target.closest('.pin');if(t&&e.detail===0)tap(t)});
+M.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?.35:-.35,...loc(e))},{passive:false});
+function toStop(){[cy,cx]=STOP;Z=15.6;draw()}
+$('zi').onclick=()=>zoom(.8);$('zo').onclick=()=>zoom(-.8);$('zs').onclick=toStop;$('za').onclick=fitAll;
+let first=1;new ResizeObserver(()=>{W=M.clientWidth;Hh=M.clientHeight;if(first){first=0;fitAll()}else draw()}).observe(M);
+renderList();
+</script></body></html>
